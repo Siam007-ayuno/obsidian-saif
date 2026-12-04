@@ -743,6 +743,25 @@
   .cf-dot.active{width:34px;background:linear-gradient(160deg,var(--gold-2),var(--gold));border-color:transparent}
   .cf-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:16px auto 0;max-width:560px;padding:0 22px}
   .cf-hint b{color:var(--ink-2)}
+  /* Desktop coverflow readability: the front card is fully opaque (no
+     neighbour text can show through its glass), and side cards keep only
+     their icon and outline — every line of side-card text fades out, so
+     the only readable words on stage are the front card's. Combined with
+     the wider 96% step in the script, side cards no longer sit on top of
+     the front card at all. Phones keep their separate 2D slide rules. */
+  @media (min-width:761px){
+    .cf-card.is-active .cf-card-inner{
+      background:
+        radial-gradient(420px 300px at 85% -10%,rgba(220,178,110,.32),transparent 62%),
+        linear-gradient(165deg,#38311f,#1b1811 48%,#0f0d0a);
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+    .cf-card .cf-card-inner h3,.cf-card .cf-card-inner p,.cf-card .cf-card-inner .cf-chips,.cf-card .cf-card-inner .cf-num{transition:opacity .4s ease}
+    .cf-card:not(.is-active) .cf-card-inner h3,
+    .cf-card:not(.is-active) .cf-card-inner p,
+    .cf-card:not(.is-active) .cf-card-inner .cf-chips,
+    .cf-card:not(.is-active) .cf-card-inner .cf-num{opacity:0}
+  }
   @media (max-width:620px){
     .chooser{padding:52px 0 60px}
     .cf-stage{height:442px}
@@ -2880,7 +2899,7 @@
         card.style.transform = 'translate(-50%,-50%) translateX(' + (off * stepX + dragX) + 'px)';
         card.style.opacity = '1';
       } else {
-        var x = off * 62;
+        var x = off * 96;
         var z = -abs * 130;
         var s = abs === 0 ? 1 : (abs === 1 ? 0.86 : 0.72);
         var ry = off === 0 ? 0 : (off > 0 ? -16 : 16);
