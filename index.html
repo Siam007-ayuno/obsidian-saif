@@ -106,6 +106,11 @@
         },
         {
           "@type": "Question",
+          "name": "Do you offer a free audit of my website and business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — the Free Website & Business Audit is free with no obligation. We check speed, mobile experience, SEO basics, Google presence and your WhatsApp / enquiry flow, then deliver your top 5 fixes in priority order within 24–48 hours. Claim it on WhatsApp or through the brief builder with Free Audit pre-selected. The $49 Website Health Check remains the deeper paid option, with hands-on button-by-button testing, credited toward any build you start afterwards." }
+        },
+        {
+          "@type": "Question",
           "name": "Can you fix or redesign my existing website?",
           "acceptedAnswer": { "@type": "Answer", "text": "That is some of our best work. We audit what is there — design, speed, search visibility, whether every button actually works — then rebuild what matters and keep what already earns its place." }
         },
@@ -1732,6 +1737,35 @@
   .sitemap-row b{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);flex:none}
   .sitemap-row a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;padding:6px 2px}
   .sitemap-row a:hover{color:var(--gold-2);text-decoration:underline}
+
+  /* ---------- Free Website & Business Audit ---------- */
+  .audit-band{
+    --ink:#f4f1ea;--ink-2:#c9c4b8;--muted:#9a958a;--gold:#dcb26e;--gold-2:#f0d49a;
+    border:1px solid rgba(220,178,110,.6);border-radius:6px;
+    background:#14110b;color:#f4f1ea;padding:36px 34px;
+    box-shadow:0 28px 60px rgba(0,0,0,.35);
+  }
+  .audit-band .kicker{color:#dcb26e}
+  .audit-band h2,.audit-band h3{font-family:var(--font-d);letter-spacing:-.015em;color:#f4f1ea;margin:0}
+  .audit-band h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;font-weight:700}
+  .audit-band h3{font-size:clamp(22px,2.8vw,30px);line-height:1.18;font-weight:700}
+  .audit-band h2 em,.audit-band h3 em{font-style:italic;color:#f0d49a}
+  .audit-lede{color:#c9c4b8;font-size:16.5px;line-height:1.65;margin:12px 0 0;max-width:720px}
+  .audit-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:26px 0 0;padding:22px 0 0;border-top:1px solid rgba(220,178,110,.28)}
+  .audit-check{border-top:2px solid rgba(220,178,110,.55);padding-top:12px}
+  .audit-check b{font-family:var(--font-d);font-size:15.5px;display:block;color:#f4f1ea;margin-bottom:5px}
+  .audit-check p{color:#9a958a;font-size:13.5px;line-height:1.6;margin:0}
+  .audit-meta{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .audit-meta span{font-size:12.5px;font-weight:700;color:#f0d49a;border:1px solid rgba(220,178,110,.45);border-radius:999px;padding:6px 12px;background:rgba(220,178,110,.08)}
+  .audit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+  .audit-actions .btn-wa{background:#25d366;color:#052e16}
+  .audit-actions .btn-wa:hover{background:#3be077;transform:translateY(-1px)}
+  .audit-note{color:#9a958a;font-size:13.5px;line-height:1.6;margin:18px 0 0;max-width:760px}
+  .audit-note b{color:#f4f1ea}
+  .audit-note a{color:#f0d49a;font-weight:700}
+  .audit-compact{padding:28px 28px}
+  @media (max-width:960px){.audit-checks{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.audit-band{padding:28px 22px}.audit-checks{grid-template-columns:1fr}.audit-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -1797,7 +1831,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="/work">See our work</a>
+          <a class="btn btn-ghost" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Get a free audit</a>
         </div>
+        <p style="margin:16px 0 0;color:var(--ink-2);font-size:14.5px;max-width:520px">Already have a website? Start with a <strong style="color:var(--gold-2)">free Website &amp; Business Audit</strong> — speed, mobile, SEO, Google presence and enquiry flow checked, with your top 5 fixes delivered in 24–48 hours. No obligation.</p>
         <div class="hero-proof">
           <div class="proof-item proof-statement"><strong>Projects designed, built &amp; shipped</strong></div>
           <div class="proof-item"><strong>From $180</strong><span>Standard package · 6-day delivery</span></div>
@@ -1832,6 +1868,30 @@
       <span>Business Websites</span><span>Online Stores</span><span>Web Apps</span><span>Landing Pages</span><span>SEO &amp; Speed</span><span>Redesigns</span><span>Business Websites</span><span>Online Stores</span><span>Web Apps</span><span>Landing Pages</span><span>SEO &amp; Speed</span><span>Redesigns</span>
     </div>
   </div>
+<!-- FREE AUDIT -->
+  <section id="free-audit" style="padding:64px 0 8px">
+    <div class="wrap">
+      <div class="audit-band reveal">
+        <span class="kicker">Free — No Obligation</span>
+        <h2>Free Website &amp; <em>Business Audit</em></h2>
+        <p class="audit-lede">Not sure if your website is helping or quietly losing you customers? Send us your site and we will check it properly — then tell you, in plain language, exactly what to fix first. No charge, no obligation, and no pressure to buy anything afterwards.</p>
+        <div class="audit-checks">
+          <div class="audit-check"><b>Speed</b><p>How fast your pages load on a real phone — and what is slowing them down.</p></div>
+          <div class="audit-check"><b>Mobile experience</b><p>How the site looks and works on phones, where most of your customers meet you.</p></div>
+          <div class="audit-check"><b>SEO basics</b><p>Titles, structure and the essentials Google needs to index and show your site.</p></div>
+          <div class="audit-check"><b>Google presence</b><p>Your Google Business presence and whether local customers can actually find you.</p></div>
+          <div class="audit-check"><b>WhatsApp &amp; enquiry flow</b><p>Whether a visitor can reach you in one tap — and where enquiries leak away.</p></div>
+          <div class="audit-check"><b>Your top 5 fixes</b><p>The five changes that matter most, in priority order — fix them with us or anyone else.</p></div>
+        </div>
+        <div class="audit-meta"><span>Delivered in 24–48 hours</span><span>$0 — completely free</span><span>No obligation</span><span>For existing sites &amp; businesses</span></div>
+        <div class="audit-actions">
+          <a class="btn btn-wa" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20free%20Website%20%26%20Business%20Audit.%20My%20website%20is%3A%20" target="_blank" rel="noopener">Claim free audit on WhatsApp</a>
+          <a class="btn btn-gold" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Request via the 2-min brief</a>
+        </div>
+        <p class="audit-note">On WhatsApp, just add your website address after the pre-written message. Via the brief, <b>Free Audit is pre-selected</b> — add your business name and your website address in the notes. Want a deeper, hands-on check afterwards? The <a href="/order">$49 Website Health Check</a> goes further — full button-by-button testing and a detailed fix-first report — and the $49 is credited toward any build you start with us.</p>
+      </div>
+    </div>
+  </section>
 <!-- SECTION CHOOSER: GLASSY COVERFLOW -->
   <div class="chooser" aria-label="Choose a section">
     <div class="wrap">
@@ -2424,6 +2484,17 @@
         <h2>Clear prices. No surprises.</h2>
         <p>Priced highest to lowest. Above them all sits Elite, our flagship 3D build. Premium is our founding price, Standard is the anchor most businesses choose, and the Landing Pilot is a strict-scope paid pilot — a first step, not a full website. Already have a website? SEO Growth is our SEO-only package, below the website packages. The price, delivery time and revisions below are exactly what you get.</p>
       </div>
+      <div class="audit-band audit-compact reveal" style="margin-bottom:26px">
+        <span class="kicker">Start Free — Before You Spend Anything</span>
+        <h3>Free Website &amp; <em>Business Audit</em> — $0</h3>
+        <p class="audit-lede">Already have a website, or not sure which package you need? Start free. We check <strong style="color:#f4f1ea">speed, mobile, SEO basics, Google presence and your WhatsApp / enquiry flow</strong>, then send your <strong style="color:#f4f1ea">top 5 fixes</strong> in priority order.</p>
+        <div class="audit-meta"><span>Delivered in 24–48 hours</span><span>No obligation</span><span>No card required</span></div>
+        <div class="audit-actions">
+          <a class="btn btn-wa" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20free%20Website%20%26%20Business%20Audit.%20My%20website%20is%3A%20" target="_blank" rel="noopener">Claim free audit on WhatsApp</a>
+          <a class="btn btn-gold" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Request via the brief — audit pre-selected</a>
+        </div>
+        <p class="audit-note">The free audit tells you what to fix first. The <b>$49 Health Check</b> (on the Order page) is the deeper paid option — a full hands-on audit with button-by-button testing — credited toward any build you start afterwards.</p>
+      </div>
       <div class="pkg elite reveal">
         <div class="elite-head">
           <div>
@@ -2674,6 +2745,17 @@
         <h2>Order direct here — or on Fiverr. Your choice.</h2>
         <p>Two routes, same packages and prices. Either way it starts with a short brief, a free discovery call, and a written fixed quote within 24–48 hours — and Fiverr stays available for anyone who prefers its escrow protection.</p>
       </div>
+      <div class="audit-band audit-compact reveal" style="margin-bottom:26px">
+        <span class="kicker">Free First Step — $0</span>
+        <h3>Free Website &amp; <em>Business Audit</em></h3>
+        <p class="audit-lede">Before you order anything, let us look at what you have. We check <strong style="color:#f4f1ea">speed, mobile, SEO basics, Google presence and your WhatsApp / enquiry flow</strong> — then deliver your <strong style="color:#f4f1ea">top 5 fixes</strong>, in priority order, within <strong style="color:#f4f1ea">24–48 hours</strong>. Completely free, no obligation — use the fixes with us or with anyone else.</p>
+        <div class="audit-meta"><span>Delivered in 24–48 hours</span><span>$0 — no card required</span><span>No obligation</span></div>
+        <div class="audit-actions">
+          <a class="btn btn-wa" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20free%20Website%20%26%20Business%20Audit.%20My%20website%20is%3A%20" target="_blank" rel="noopener">Claim free audit on WhatsApp</a>
+          <a class="btn btn-gold" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Request via the brief — audit pre-selected</a>
+        </div>
+        <p class="audit-note">No website yet? The audit still works — we check your Google and social presence and your enquiry flow, and tell you what a website would need to fix first.</p>
+      </div>
       <div class="order-grid">
         <div class="order-card featured reveal">
           <h3>Order direct — outside Fiverr</h3>
@@ -2708,7 +2790,7 @@
         <div class="order-card reveal">
           <span class="tier" style="font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Quick Win — Fixed Price</span>
           <h3 style="margin-top:10px">Website Health Check — $49</h3>
-          <p>A real audit of your current site: speed, SEO structure, mobile, and whether every button and form actually works — with a fix-first priority list. The $49 is credited toward any build you start with us afterwards.</p>
+          <p>The deeper paid option — beyond the free audit above. A hands-on audit of your current site: speed, SEO structure, mobile, and whether every button and form actually works, tested one by one — with a detailed fix-first priority list. The $49 is credited toward any build you start with us afterwards.</p>
           <a class="btn btn-gold" href="/studio" data-engage="$49 Health Check">Order the $49 Health Check</a>
         </div>
         <div class="order-card reveal">
@@ -3207,6 +3289,10 @@
           <p>Yes — every build is mobile-first and tested on real phones, because most of your customers — wherever they are in the world — will meet you on one. Buttons are sized for thumbs, pages stay light, and nothing important hides behind a slow animation.</p>
         </details>
         <details class="faq reveal">
+          <summary>Do you offer a free audit of my website and business?</summary>
+          <p>Yes — the <strong>Free Website &amp; Business Audit</strong> costs nothing and carries no obligation. Send us your website and we check <strong>speed, mobile experience, SEO basics, your Google presence, and your WhatsApp / enquiry flow</strong>, then deliver your <strong>top 5 fixes</strong> in priority order within <strong>24–48 hours</strong>. Use the fixes with us or with anyone else. Claim it on WhatsApp (+880 1581-979780) or through the brief below — the Free Audit option is pre-selected when you arrive from an audit button. If you want a deeper, hands-on check afterwards, the <strong>$49 Website Health Check</strong> tests every button and form in detail — and the $49 is credited toward any build you start with us.</p>
+        </details>
+        <details class="faq reveal">
           <summary>Can you fix or redesign my existing website?</summary>
           <p>That's some of our best work. We audit what's there — design, speed, search visibility, whether every button actually works — then rebuild what matters and keep what already earns its place.</p>
         </details>
@@ -3267,6 +3353,7 @@
         <div class="field">
           <span>How do you want to work with us?</span>
           <div class="chip-row" id="engageChips">
+            <button type="button" class="chip" data-val="Free Website &amp; Business Audit">Free Audit — $0</button>
             <button type="button" class="chip" data-val="One-off package">One-off package</button>
             <button type="button" class="chip" data-val="Care Plan (monthly)">Care Plan — monthly</button>
             <button type="button" class="chip" data-val="Studio Retainer (contract)">Retainer — contract</button>
@@ -3277,6 +3364,7 @@
         <div class="field">
           <span>Your budget</span>
           <div class="chip-row" id="budgetChips">
+            <button type="button" class="chip" data-val="Free — $0 audit">Free — $0 audit</button>
             <button type="button" class="chip" data-val="Under $100">Under $100</button>
             <button type="button" class="chip" data-val="$100–$350">$100–$350</button>
             <button type="button" class="chip" data-val="$350–$1,000">$350–$1,000</button>
@@ -3308,7 +3396,7 @@
         </div>
         <div class="field">
           <span>Anything we should know? (optional)</span>
-          <textarea id="bizNotes" placeholder="What you sell, who your customers are, a site you like the look of…"></textarea>
+          <textarea id="bizNotes" placeholder="What you sell, who your customers are, a site you like the look of… For a free audit, paste your website address here."></textarea>
         </div>
         <div class="brief-actions">
           <button type="button" class="btn btn-gold" id="buildBrief">Build my brief</button>
@@ -3713,7 +3801,11 @@
     if (time) lines.push('Timeline: ' + time);
     if (notes) lines.push('About the project: ' + notes);
     lines.push('');
-    lines.push('Please send me a plan and a fixed quote.');
+    if (engage === 'Free Website & Business Audit') {
+      lines.push('Please send me my free Website & Business Audit within 24–48 hours — speed, mobile, SEO basics, Google presence and WhatsApp / enquiry flow, with my top 5 fixes. I understand it is free, with no obligation.');
+    } else {
+      lines.push('Please send me a plan and a fixed quote.');
+    }
     lastBrief = lines.join('\n');
     briefOut.textContent = lastBrief;
     briefOut.classList.add('show');
@@ -3834,19 +3926,20 @@
     global: "Yes — Obsidian is a <strong>remote-first studio working with clients worldwide</strong>, across time zones.\n\nEverything runs online: communication in clear English by message and email, design previews you can open from anywhere, and async updates — so progress lands in your inbox without a meeting in the middle of your night. Delivery dates are agreed in writing before we start, and the fixed package price is the same wherever you're based: <strong>Landing Pilot $80</strong>, <strong>Standard $180</strong>, <strong>Premium $350</strong> (founding price).\n\nTell me where you're based and what your business does, and I'll point you to the right package.",
     support: "Launch is not goodbye. You get a plain-language handover summary of everything that was built and what it does, plus a 14-day fix guarantee after launch. Premium includes <strong>30 days of support</strong>; after that, most clients continue on a <strong>Care plan from $79/mo</strong> — hosting included, plus updates, backups, security, monitoring, small edits and a monthly care report in one line. Cancel anytime. Ongoing SEO, campaigns and new features are available as follow-on work whenever you're ready.",
     contract: "Yes — we work on contract too:\n\n<strong>Care — $79/mo</strong>: hosting included, updates tested before they go live, backups, security checks, uptime &amp; speed monitoring, 30 min of small edits, bug fixes, and a plain-English monthly care report.\n<strong>Care Growth — $129/mo</strong>: everything in Care plus 60 min of edits and priority replies in 1–2 business days.\n<strong>Care Partner — $199/mo</strong>: everything in Growth plus 120 min of edits, first in the queue and a quarterly check-in.\n<strong>Studio Retainer — from $300/mo</strong>: 6 hours a month of design, development and SEO as a task queue, with a monthly report. 3-month minimum, then month-to-month.\n\nCare plans are month-to-month and cancel anytime. Redesigns, new features, domain and paid licences are never inside a plan — always quoted separately, in writing. And if you refer a business that signs with us, you choose: 10% of their first project, or one free month of Care. Open the <strong>Care &amp; Contracts</strong> page for the full lists.",
-    order: "You can order two ways — your choice:\n\n<strong>Direct (outside Fiverr)</strong> — fill the 2-minute brief on the Studio &amp; Contact page and pick \"Direct\". You get a free 15–30 min discovery call (no pitch, no obligation) and a <strong>written fixed quote within 24–48 hours</strong>. You pay a deposit to start and the balance only on launch. WhatsApp is fastest; brief and email replies land within 24 hours.\n\n<strong>On Fiverr</strong> — same packages, same prices ($80 / $180 / $350), with Fiverr's escrow protection and our verified reviews there. Pick \"On Fiverr\" in the brief, or open the gig from the link on the Reviews page.\n\nThere's also a true fixed-price starter: the <strong>$49 Website Health Check</strong>, credited toward any build you start afterwards.",
+    order: "You can order two ways — your choice:\n\n<strong>Direct (outside Fiverr)</strong> — fill the 2-minute brief on the Studio &amp; Contact page and pick \"Direct\". You get a free 15–30 min discovery call (no pitch, no obligation) and a <strong>written fixed quote within 24–48 hours</strong>. You pay a deposit to start and the balance only on launch. WhatsApp is fastest; brief and email replies land within 24 hours.\n\n<strong>On Fiverr</strong> — same packages, same prices ($80 / $180 / $350), with Fiverr's escrow protection and our verified reviews there. Pick \"On Fiverr\" in the brief, or open the gig from the link on the Reviews page.\n\nStart free if you prefer: the <strong>Free Website &amp; Business Audit</strong> (top 5 fixes in 24–48 hours, no obligation). There's also the deeper fixed-price <strong>$49 Website Health Check</strong>, credited toward any build you start afterwards.",
     reviews: "Fair question — here's the honest answer. We're a young studio, so instead of a wall of quotes we show <strong>case studies</strong> you can check: Mahi International (supplier site, WhatsApp enquiries) and PAW PAW BD (223-product SEO audit for a live pet store).\n\n<strong>Verified buyer reviews live on our Fiverr profile</strong>, where Fiverr verifies each order — and the Reviews page links straight to the gig. And if you'd like to speak to a past client first, we can arrange a <strong>reference call</strong> with a client who has agreed to take one. Open the <strong>Reviews &amp; Proof</strong> page for the full picture.",
     payment: "Simple, and built to protect you:\n\n<strong>Deposit to start</strong> — that books your project and starts the work. It's all you pay until launch.\n<strong>Balance only on launch</strong> — the rest is due when your site is live and you've seen it working. Never before.\n\nPay by card, PayPal or bank transfer — or order through Fiverr if you'd like escrow holding your payment until you approve the delivery. Every launch also carries a <strong>14-day fix guarantee</strong>.",
     revisions: "Every package includes revision rounds, so the design feels right before launch:\n\n<strong>Landing Pilot — 2 revisions · Standard — 3 · Premium — 5 · Elite — 8.</strong>\n\nA revision is a round of changes on the pages we're building — colours, photos, wording, layout. Most clients spend theirs there. A bigger change of direction mid-build is always quoted in writing first — no surprise bills.",
     hosting: "Hosting, kept simple:\n\n<strong>Included in Care</strong> — every Care plan (from <strong>$79/mo</strong>) includes hosting on our server: SSL, daily backups, security and uptime monitoring in one monthly line.\n<strong>Your domain stays yours</strong> — the domain name itself isn't in the package price (it's registered in your name, so you own it); we set it up and connect it for you.\n<strong>Prefer your own hosting?</strong> We'll build on your provider instead — Namecheap, Hostinger, Bluehost, whoever you like — and hand everything over. No lock-in, ever.",
-    healthcheck: "The <strong>Website Health Check — $49</strong> is the easiest first step if you already have a site:\n\nWe audit speed, SEO structure, the mobile experience, and whether every button and form actually works — then hand you a fix-first priority list: what to fix, in what order, and why.\n\nAnd the $49 is <strong>credited toward any build</strong> you start with us afterwards. Want one? Pick the $49 Health Check in the 2-minute brief, or ask me anything about it here.",
+    freeaudit: "Yes — we offer a <strong>Free Website &amp; Business Audit</strong>, and it really is free: <strong>no charge, no card, no obligation</strong>.\n\nSend us your website and we check:\n\n<strong>Speed</strong> — how fast it loads on a real phone.\n<strong>Mobile</strong> — how it looks and works where most customers meet you.\n<strong>SEO basics</strong> — titles and structure Google needs.\n<strong>Google presence</strong> — whether local customers can find you.\n<strong>WhatsApp &amp; enquiry flow</strong> — whether a visitor can reach you in one tap, and where enquiries leak.\n\nYou get your <strong>top 5 fixes</strong>, in priority order, delivered within <strong>24–48 hours</strong> — use them with us or with anyone else.\n\nClaim it two ways: tap <strong>WhatsApp</strong> below and add your website address, or open the brief — <strong>Free Audit is pre-selected</strong> there.\n\nWant deeper afterwards? The <strong>$49 Health Check</strong> is the paid, hands-on version — every button and form tested one by one — credited toward any build you start with us.",
+    healthcheck: "Start free first if you like: our <strong>Free Website &amp; Business Audit</strong> checks speed, mobile, SEO basics, Google presence and your enquiry flow, with your top 5 fixes in 24–48 hours — no obligation.\n\nThe <strong>Website Health Check — $49</strong> is the deeper paid option if you already have a site:\n\nWe audit speed, SEO structure, the mobile experience, and whether every button and form actually works, tested hands-on — then hand you a detailed fix-first priority list: what to fix, in what order, and why.\n\nAnd the $49 is <strong>credited toward any build</strong> you start with us afterwards. Want one? Pick the $49 Health Check in the 2-minute brief, or ask me anything about it here.",
     sdlc: "We build with a proven <strong>SDLC model</strong> — seven stages, in order, on every project:\n\n<strong>1. Planning &amp; discovery</strong> — plan, fixed quote and delivery date in writing.\n<strong>2. Requirements</strong> — a plain-language spec of exactly what gets built.\n<strong>3. Design</strong> — a real preview of your site, approved by you first.\n<strong>4. Development</strong> — mobile-first build, with progress previews.\n<strong>5. Testing &amp; QA</strong> — every link, form and phone view checked by hand.\n<strong>6. Deployment</strong> — live on your domain, connected to search tools.\n<strong>7. Maintenance &amp; care</strong> — updates and fixes after launch.\n\nIt's why our quotes stay fixed and our dates hold. The Studio page walks through the full model.",
-    seo: "Yes — SEO is built into how we work, not bolted on afterwards:\n\n<strong>Every build</strong> gets clean structure, proper meta tags and mobile-first speed. <strong>Standard</strong> adds basic SEO plus Google Business setup; <strong>Elite</strong> adds advanced SEO with structured data.\n<strong>Standalone SEO work</strong> starts with an audit and a fix-first priority order, then structured data so your products show rich in Google, and Core Web Vitals tuned for real phones. For PAW PAW BD we SEO-fixed 221 of 223 products.\n\nAlready have a site and only want the SEO work? The standalone <strong>SEO Growth package — $149 one-time</strong> covers a full audit, on-page fixes for up to 10 pages, titles and meta descriptions written for you, Google Search Console + sitemap setup, speed quick wins, and a 30-day ranking check — no rebuild, no monthly contract.\n\nOne honest note: solid structure gets you indexed and ready to rank — rankings build over weeks, and anyone promising #1 overnight is selling you something. Want us to look at your site first? The $49 Health Check includes the audit.",
+    seo: "Yes — SEO is built into how we work, not bolted on afterwards:\n\n<strong>Every build</strong> gets clean structure, proper meta tags and mobile-first speed. <strong>Standard</strong> adds basic SEO plus Google Business setup; <strong>Elite</strong> adds advanced SEO with structured data.\n<strong>Standalone SEO work</strong> starts with an audit and a fix-first priority order, then structured data so your products show rich in Google, and Core Web Vitals tuned for real phones. For PAW PAW BD we SEO-fixed 221 of 223 products.\n\nAlready have a site and only want the SEO work? The standalone <strong>SEO Growth package — $149 one-time</strong> covers a full audit, on-page fixes for up to 10 pages, titles and meta descriptions written for you, Google Search Console + sitemap setup, speed quick wins, and a 30-day ranking check — no rebuild, no monthly contract.\n\nOne honest note: solid structure gets you indexed and ready to rank — rankings build over weeks, and anyone promising #1 overnight is selling you something. Want us to look at your site first? Start with the free audit — or the $49 Health Check for the deeper version.",
     chatbot: "Good eye — this chat is an example of one. A small honesty note: I'm a <strong>scripted assistant</strong>, answering from the studio's playbook — the bots we build for clients work the same way, trained on their business.\n\nOn your site, a chatbot answers visitor questions, explains your prices and captures enquiries while you sleep:\n\n<strong>Premium ($350)</strong> and <strong>Elite ($2,999)</strong> include one.\n<strong>Already have a site?</strong> We can add a chatbot to it as a fixed-price quick win — scoped on a free discovery call and quoted in writing before we start.\n\nTell me what your business sells and I'll point you to the right route.",
     industries: "We've designed across a wide range — the Work page has <strong>16 live concept demos</strong> you can open and click through:\n\nLaw firms · restaurants &amp; cafés · clinics &amp; dermatology · gyms · salons · boutiques · real estate · trading &amp; manufacturing · education · industrial suppliers.\n\nReal client work runs from a B2B chemical supplier to an online pet store. The pattern is the same in every industry: premium design, the details buyers decide on, and one-tap enquiries. Which industry is yours?",
     concept: "Here's our favourite part — we work <strong>concept-first</strong>:\n\nBefore you commit to a full build, you see a <strong>real preview of your own homepage</strong> — your name, your products, your colours. Not a generic template. We sent personal concepts to 25 businesses this week alone, because seeing your own business presented at this standard makes the decision easy.\n\nThe full process keeps the same rule: you approve the design preview, then we build the rest. The Work page also has 16 live concept demos if you want to browse the range first. Shall I start yours with the 2-minute brief?",
-    expensive: "Fair question — let me put the price in context:\n\nA DIY builder rents you a template forever, and still leaves the design, copy and SEO to you. A cut-price freelancer is cheaper until they disappear mid-project. Our prices are <strong>fixed, in writing, and split</strong> — deposit to start, balance only when your site is live.\n\nAnd there are gentler ways in:\n<strong>Landing Pilot — $80</strong> — one page, live in 3 days; proof before you commit more.\n<strong>Standard — $180</strong> — where most clients land: a full site in 6 days.\n<strong>$49 Health Check</strong> — already have a site? We fix what's hurting it, and the $49 credits toward a build.\n\nWhich of those feels like the right size for now?",
-    ownsite: "Then you're ahead of most people — the real question is whether your current site is <strong>earning its place</strong>. Two honest options:\n\n<strong>$49 Website Health Check</strong> — we audit design, speed, SEO and whether every button works, and hand you a fix-first priority list. Credited toward any build afterwards.\n<strong>Redesign</strong> — some of our best work. We keep what already earns its place and rebuild what doesn't — like Mahi International, rebuilt into a premium catalogue with one-tap WhatsApp enquiries.\n\nWant to start with the Health Check, or tell me what's bugging you about the current site?",
+    expensive: "Fair question — let me put the price in context:\n\nA DIY builder rents you a template forever, and still leaves the design, copy and SEO to you. A cut-price freelancer is cheaper until they disappear mid-project. Our prices are <strong>fixed, in writing, and split</strong> — deposit to start, balance only when your site is live.\n\nAnd there are gentler ways in:\n<strong>Landing Pilot — $80</strong> — one page, live in 3 days; proof before you commit more.\n<strong>Standard — $180</strong> — where most clients land: a full site in 6 days.\n<strong>Free Audit</strong> — already have a site? We check what's hurting it and send your top 5 fixes, free. The deeper <strong>$49 Health Check</strong> credits toward a build.\n\nWhich of those feels like the right size for now?",
+    ownsite: "Then you're ahead of most people — the real question is whether your current site is <strong>earning its place</strong>. Start with our <strong>Free Website &amp; Business Audit</strong> — speed, mobile, SEO basics, Google presence and enquiry flow, with your top 5 fixes in 24–48 hours, no obligation. Two further options:\n\n<strong>$49 Website Health Check</strong> — the deeper paid audit — we audit design, speed, SEO and whether every button works, and hand you a fix-first priority list. Credited toward any build afterwards.\n<strong>Redesign</strong> — some of our best work. We keep what already earns its place and rebuild what doesn't — like Mahi International, rebuilt into a premium catalogue with one-tap WhatsApp enquiries.\n\nWant to start with the Health Check, or tell me what's bugging you about the current site?",
     own: "Completely yours. On final payment you own <strong>the site, its content and your accounts</strong> — no lock-in, and nothing held hostage if you ever move on. Hosting is included while you're on a Care plan, or take the site to your own hosting and domain. Your choice, always.",
     guarantee: "You're covered three ways:\n\n<strong>Balance only on launch</strong> — you never pay in full before you've seen your site live.\n<strong>14-day fix guarantee</strong> — anything that breaks, or doesn't match what we agreed, within 14 days of launch: we fix it free.\n<strong>Care cancels anytime</strong> — month-to-month, no lock-in, and the site stays yours either way.\n\nWant a marketplace in the middle too? Order through Fiverr and your payment sits in escrow until you approve the delivery.",
     startinfo: "Starting is light — I need very little from you:\n\n<strong>Your business details</strong> — name, what you sell, where you're based.\n<strong>Your products or services</strong> — a simple list is plenty.\n<strong>Any photos you have</strong> — no photos or written content yet? We handle that in the plan, and you approve everything before it goes live.\n\nThe 2-minute brief collects exactly this — then a free discovery call and a written fixed quote within 24–48 hours.",
@@ -3941,7 +4034,7 @@
     }, delay || 750);
   }
 
-  var MAIN_CHIPS = ['What does it cost?','How long does it take?','How does it work?','Packages & care plans','I need a website','Online store','Web app / software','SEO help','See your work','Chat on WhatsApp'];
+  var MAIN_CHIPS = ['Free audit','What does it cost?','How long does it take?','How does it work?','Packages & care plans','I need a website','Online store','Web app / software','SEO help','See your work','Chat on WhatsApp'];
 
   function needFromText(text){
     var t = text.toLowerCase();
@@ -3968,7 +4061,7 @@
     var t = text.toLowerCase().trim();
 
     // If we're waiting for the business description, capture it
-    if (askedBusiness && !lead.business && text !== 'Start my brief' && !needFromText(text) && !/(cost|price|long|process|work|hi|hello|thanks|elite|flagship|3d|expensive|already|health|whatsapp|human|bot|revision|hosting|domain|chatbot|payment|deposit|guarantee|industr|concept|sdlc|own)/.test(t) && text.length > 2) {
+    if (askedBusiness && !lead.business && text !== 'Start my brief' && text !== 'Free audit' && !needFromText(text) && !/(cost|price|long|process|work|hi|hello|thanks|elite|flagship|3d|expensive|already|health|free|audit|whatsapp|human|bot|revision|hosting|domain|chatbot|payment|deposit|guarantee|industr|concept|sdlc|own)/.test(t) && text.length > 2) {
       lead.business = text;
       botSay("Perfect — <strong>" + escapeHtml(text) + "</strong>. Businesses like yours are exactly who we build for.\n\nHere's my honest recommendation: start with the two-minute brief. Packages are fixed — <strong>Standard $180</strong> (6 days, 3 revisions), <strong>Premium $350</strong> (10 days, 5 revisions), the one-page <strong>Landing Pilot $80</strong> (3 days, 2 revisions), or <strong>Elite $2,999</strong> (21 days, 8 revisions) if you want the immersive 3D flagship. Most clients tell us seeing their own name and products in the design is what made the decision easy.", ['What does it cost?','How long does it take?','Start my brief'], true, 800, true);
       return;
@@ -4002,8 +4095,16 @@
       botSay(KB.ownsite, ['Start my brief','What does it cost?'], true, 800, true);
       return;
     }
-    if (/(health check|audit|check my (site|website)|review my (site|website)|49)/.test(t)) {
-      botSay(KB.healthcheck, ['Start my brief','What does it cost?'], true, 800);
+    if (text === 'Free audit' || /(free audit|free website audit|free business audit|free check|free review of my|do you (offer|do) a free)/.test(t)) {
+      botSay(KB.freeaudit, ['Start my brief','What does it cost?'], true, 800, true);
+      return;
+    }
+    if (/(health check|check my (site|website)|review my (site|website)|49)/.test(t)) {
+      botSay(KB.healthcheck, ['Free audit','Start my brief','What does it cost?'], true, 800);
+      return;
+    }
+    if (/\baudit\b/.test(t)) {
+      botSay(KB.freeaudit, ['Start my brief','What does it cost?'], true, 800, true);
       return;
     }
     if (text === 'Packages & care plans') {
@@ -4141,7 +4242,7 @@
     fab.classList.add('hide');
     if (!started) {
       started = true;
-      botSay("Welcome to <strong>Obsidian Studio</strong> — websites, stores and web apps for businesses worldwide, built remotely across time zones.\n\nQuick honesty note: I'm the studio's <strong>scripted assistant</strong> — I answer instantly from our playbook (prices, timelines, process, all of it), and when you're ready for a human, I'll hand you straight to Saif, the founder, on WhatsApp.\n\nWe're now booking projects for <strong>December 2026</strong>. Most clients start with <strong>Standard $180</strong> (6 days, 3 revisions); Premium is $350 (10 days, 5 revisions), there's an $80 one-page Landing Pilot if you want to start small — and Elite ($2,999) is our flagship immersive 3D build.\n\nSo — what are you thinking about?", MAIN_CHIPS, false, 500);
+      botSay("Welcome to <strong>Obsidian Studio</strong> — websites, stores and web apps for businesses worldwide, built remotely across time zones.\n\nQuick honesty note: I'm the studio's <strong>scripted assistant</strong> — I answer instantly from our playbook (prices, timelines, process, all of it), and when you're ready for a human, I'll hand you straight to Saif, the founder, on WhatsApp.\n\nWe're now booking projects for <strong>December 2026</strong>. Already have a site? Start with a <strong>free Website &amp; Business Audit</strong> — top 5 fixes in 24–48 hours, no obligation. Most clients start with <strong>Standard $180</strong> (6 days, 3 revisions); Premium is $350 (10 days, 5 revisions), there's an $80 one-page Landing Pilot if you want to start small — and Elite ($2,999) is our flagship immersive 3D build.\n\nSo — what are you thinking about?", MAIN_CHIPS, false, 500);
     }
     setTimeout(function(){ input.focus(); }, 350);
   }
