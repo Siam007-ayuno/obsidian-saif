@@ -432,27 +432,45 @@
     .elite-list{grid-template-columns:1fr}
   }
 
-  /* ---------- SDG alignment ---------- */
-  .sdg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}
-  .sdg-card{
-    background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:22px 20px;
+  /* ---------- SDLC process timeline ---------- */
+  .sdlc-track{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:8px}
+  .sdlc-track::before{
+    content:"";position:absolute;top:23px;left:calc(100%/14);right:calc(100%/14);height:2px;
+    background:linear-gradient(90deg,rgba(220,178,110,.12),var(--gold-deep) 18%,var(--gold) 50%,var(--gold-deep) 82%,rgba(220,178,110,.12));
   }
-  .sdg-num{
-    width:46px;height:46px;border-radius:11px;display:grid;place-items:center;margin-bottom:15px;
-    font-family:var(--font-d);font-weight:800;font-size:20px;color:#fff;
+  .sdlc-step{position:relative;padding:0 10px;text-align:center}
+  .sdlc-dot{
+    position:relative;z-index:1;width:46px;height:46px;margin:0 auto 16px;border-radius:50%;
+    display:grid;place-items:center;background:#0c0c10;
+    border:1px solid rgba(220,178,110,.55);
+    font-family:var(--font-d);font-weight:800;font-size:17px;color:var(--gold-2);
+    box-shadow:0 0 0 5px #070709,0 10px 24px rgba(0,0,0,.45);
   }
-  .sdg-num.dark{color:#1a1204}
-  .sdg-card h3{font-family:var(--font-d);font-size:15.5px;line-height:1.35;margin:0 0 8px}
-  .sdg-card p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
-  .sdg-note{color:var(--muted);font-size:13.5px;margin:20px 0 0;max-width:760px}
-  .sdg-strip{
+  .sdlc-step h3{font-family:var(--font-d);font-size:14.5px;line-height:1.35;margin:0 0 7px}
+  .sdlc-step p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0}
+  .sdlc-note{
+    margin:30px auto 0;max-width:820px;text-align:center;color:var(--ink-2);font-size:14.5px;line-height:1.7;
+    border:1px solid rgba(220,178,110,.30);border-radius:var(--radius);
+    background:linear-gradient(170deg,rgba(220,178,110,.08),rgba(255,255,255,.02) 60%);padding:20px 26px;
+  }
+  .sdlc-note b{color:var(--gold-2)}
+  @media (max-width:900px){
+    .sdlc-track{grid-template-columns:1fr;gap:26px}
+    .sdlc-track::before{top:10px;bottom:10px;left:23px;right:auto;width:2px;height:auto;
+      background:linear-gradient(180deg,rgba(220,178,110,.12),var(--gold-deep) 18%,var(--gold) 50%,var(--gold-deep) 82%,rgba(220,178,110,.12))}
+    .sdlc-step{display:grid;grid-template-columns:46px 1fr;column-gap:16px;text-align:left;padding:0;align-items:start}
+    .sdlc-dot{margin:0}
+    .sdlc-step h3{margin-top:2px}
+    .sdlc-note{text-align:left}
+  }
+  .sdlc-strip{
     display:flex;gap:20px;align-items:center;flex-wrap:wrap;
     border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);padding:22px 26px;
   }
-  .sdg-strip .sdg-tiles{display:flex;gap:8px;flex:none}
-  .sdg-strip .sdg-num{width:38px;height:38px;font-size:16.5px;margin:0;border-radius:9px}
-  .sdg-strip p{color:var(--ink-2);font-size:14.5px;margin:0;flex:1;min-width:240px}
-  .sdg-strip p b{color:var(--ink)}
+  .sdlc-strip .sdlc-dots{display:flex;gap:6px;flex:none}
+  .sdlc-strip .sdlc-dot{width:34px;height:34px;font-size:14px;margin:0;box-shadow:none}
+  .sdlc-strip p{color:var(--ink-2);font-size:14.5px;margin:0;flex:1;min-width:240px}
+  .sdlc-strip p b{color:var(--ink)}
 
   /* ---------- Guarantee / standard ---------- */
   .guarantee{
@@ -1308,16 +1326,18 @@
   </section>
 <section style="padding-top:0;padding-bottom:0">
     <div class="wrap">
-      <div class="sdg-strip reveal">
-        <div class="sdg-tiles" aria-hidden="true">
-          <span class="sdg-num" style="background:#A21942">8</span>
-          <span class="sdg-num" style="background:#FD6925">9</span>
-          <span class="sdg-num dark" style="background:#FD9D24">11</span>
-          <span class="sdg-num dark" style="background:#BF8B2E">12</span>
-          <span class="sdg-num" style="background:#3F7E44">13</span>
+      <div class="sdlc-strip reveal">
+        <div class="sdlc-dots" aria-hidden="true">
+          <span class="sdlc-dot">1</span>
+          <span class="sdlc-dot">2</span>
+          <span class="sdlc-dot">3</span>
+          <span class="sdlc-dot">4</span>
+          <span class="sdlc-dot">5</span>
+          <span class="sdlc-dot">6</span>
+          <span class="sdlc-dot">7</span>
         </div>
-        <p><b>Built in alignment with the UN Sustainable Development Goals</b> — decent work &amp; economic growth, innovation, sustainable communities, responsible production and climate action guide how we build.</p>
-        <a class="btn btn-ghost btn-sm" href="/studio">See how →</a>
+        <p><b>We build with a proven SDLC model</b> — planning, requirements, design, development, testing, deployment and ongoing care, followed on every project.</p>
+        <a class="btn btn-ghost btn-sm" href="/studio">See the process →</a>
       </div>
     </div>
   </section>
@@ -2129,42 +2149,66 @@
       </div>
     </div>
   </section>
-<!-- SDG ALIGNMENT -->
-  <section id="sdg" style="padding-top:20px">
+<!-- SDLC PROCESS -->
+  <section id="sdlc" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Sustainability</span>
-        <h2>Built in alignment with the UN Sustainable Development Goals</h2>
-        <p>We're a small web studio — not a UN partner, and we claim no certification or endorsement. But the way we work genuinely lines up with five of the UN's Sustainable Development Goals, and we build with them in mind on every project:</p>
+        <span class="kicker">How we build</span>
+        <h2>We build with a proven SDLC model</h2>
+        <p>Every project follows the same software development life cycle — seven stages, in order, no skipped steps. It is why our quotes stay fixed, our dates hold, and nothing reaches you untested. Here is what each stage gives you:</p>
       </div>
-      <div class="sdg-grid">
-        <div class="sdg-card reveal">
-          <span class="sdg-num" style="background:#A21942">8</span>
-          <h3>Decent Work and Economic Growth</h3>
-          <p>A website that wins clients helps a small business grow — and growing businesses hire. That is exactly the work our sites are built to do.</p>
+      <div class="sdlc-track">
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">1</span>
+          <div>
+            <h3>Planning &amp; discovery</h3>
+            <p>You get a clear plan, a fixed quote and a delivery date in writing — before any building starts.</p>
+          </div>
         </div>
-        <div class="sdg-card reveal">
-          <span class="sdg-num" style="background:#FD6925">9</span>
-          <h3>Industry, Innovation and Infrastructure</h3>
-          <p>We give small businesses modern digital infrastructure — a real online presence, stores and tools that used to be enterprise-only.</p>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">2</span>
+          <div>
+            <h3>Requirements analysis</h3>
+            <p>You get a plain-language spec of exactly what will be built — agreed up front, so there are no surprises later.</p>
+          </div>
         </div>
-        <div class="sdg-card reveal">
-          <span class="sdg-num dark" style="background:#FD9D24">11</span>
-          <h3>Sustainable Cities and Communities</h3>
-          <p>Local shops, clinics and services become easier to find and use online — and stronger local businesses make stronger communities.</p>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">3</span>
+          <div>
+            <h3>Design</h3>
+            <p>You get a real preview of your site to approve before we build the rest — what you approve is what you get.</p>
+          </div>
         </div>
-        <div class="sdg-card reveal">
-          <span class="sdg-num dark" style="background:#BF8B2E">12</span>
-          <h3>Responsible Consumption and Production</h3>
-          <p>We build lightweight, fast pages with no bloated templates or plugin pile-ups — less data transferred, less energy used, nothing wasted.</p>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">4</span>
+          <div>
+            <h3>Development</h3>
+            <p>You get progress previews as it comes together — mobile-first, fast, and checked as we go, not at the end.</p>
+          </div>
         </div>
-        <div class="sdg-card reveal">
-          <span class="sdg-num" style="background:#3F7E44">13</span>
-          <h3>Climate Action</h3>
-          <p>Efficient pages keep each site's footprint small, and where there's a choice we recommend the greener hosting option.</p>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">5</span>
+          <div>
+            <h3>Testing &amp; QA</h3>
+            <p>You get a site tested link by link, form by form, on real phones — nothing ships broken.</p>
+          </div>
+        </div>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">6</span>
+          <div>
+            <h3>Deployment</h3>
+            <p>You get your site live on your own domain, connected to search tools, with every account in your name.</p>
+          </div>
+        </div>
+        <div class="sdlc-step reveal">
+          <span class="sdlc-dot">7</span>
+          <div>
+            <h3>Maintenance &amp; care</h3>
+            <p>You get ongoing updates, fixes and a real person to call when something needs changing.</p>
+          </div>
         </div>
       </div>
-      <p class="sdg-note reveal">Alignment, not certification: these goals guide how we design and build. Nothing here is a partnership with, or endorsement by, the United Nations.</p>
+      <p class="sdlc-note reveal"><b>One model, adapted to the project.</b> Bigger builds run in agile iterations — you review working versions in cycles, and priorities can shift as we learn. Small sites run a streamlined flow — the same seven stages, faster, without the ceremony.</p>
     </div>
   </section>
 <!-- FAQ -->
@@ -3004,7 +3048,7 @@
     care: 'Care plans and studio contracts from Obsidian Studio — hosting included, updates, fixes and ongoing design and development on one monthly plan, Care from $79/mo.',
     order: 'Order a website from Obsidian Studio, direct or on Fiverr — send the 2-minute brief, take a free discovery call, and get a fixed quote in writing within 24–48 hours.',
     reviews: 'Reviews and proof from Obsidian Studio — case studies with results you can check, and verified client reviews on Fiverr.',
-    studio: 'Meet Obsidian Studio — founder MD. Saif Siam, the skills behind the work, our UN SDG alignment, answers to common questions, and the 2-minute brief builder.',
+    studio: 'Meet Obsidian Studio — founder MD. Saif Siam, the skills behind the work, the SDLC process behind every build, answers to common questions, and the 2-minute brief builder.',
     contact: 'Contact Obsidian Studio — WhatsApp is fastest, or email obsidian.studio.saif@gmail.com for a reply within 24 hours. Questions, feedback, or a project in mind.',
     portal: 'Client portal demo preview from Obsidian Studio — see how clients follow project progress, milestones and deliverables. Demo preview with sample data.'
   };
