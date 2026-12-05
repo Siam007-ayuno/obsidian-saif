@@ -1,0 +1,1 @@
+{"rewrites": [{"source": "/(work|services|packages|care|order|reviews|studio|contact|portal)", "destination": "/index.html"}]}
