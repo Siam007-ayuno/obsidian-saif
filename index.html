@@ -167,6 +167,7 @@
     --radius:6px;
     --font-d:"Playfair Display",Georgia,"Times New Roman",serif;
     --font-b:"Manrope",system-ui,sans-serif;
+    --font-n:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -285,6 +286,7 @@
   }
   .proof-item strong{
     display:block;font-family:var(--font-d);font-size:24px;font-weight:700;color:var(--ink);line-height:1.15;
+    font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;
   }
   .proof-item span{font-size:13.5px;color:var(--muted);font-weight:600}
   .proof-item.proof-statement{display:flex;align-items:flex-start}
@@ -376,7 +378,7 @@
     padding:28px 26px 26px;border-top:2px solid rgba(220,178,110,.65);
     display:flex;flex-direction:column;
   }
-  .deliver-stat{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);font-size:clamp(36px,4vw,48px);margin:0 0 6px}
+  .deliver-stat{font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink);font-size:clamp(36px,4vw,48px);margin:0 0 6px;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .deliver-stat em{font-style:normal;color:var(--gold)}
   .deliver-stat small{font-size:.52em;font-weight:700;letter-spacing:-.01em;color:var(--ink-2)}
   .deliver-label{font-family:var(--font-d);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
@@ -495,7 +497,7 @@
     margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
     border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);padding:26px 28px;
   }
-  .talent-strip div b{font-family:var(--font-d);font-size:22px;display:block;line-height:1.15;color:var(--ink)}
+  .talent-strip div b{font-family:var(--font-d);font-size:22px;display:block;line-height:1.15;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .talent-strip div b em{font-style:normal;color:var(--gold)}
   .talent-strip div span{font-size:13px;color:var(--muted);font-weight:600}
 
@@ -506,8 +508,8 @@
     background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px 24px;
   }
   .step .num{
-    font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--gold);
-    letter-spacing:.2em;display:block;margin-bottom:16px;
+    font-family:var(--font-n);font-size:13px;font-weight:800;color:var(--gold);
+    letter-spacing:.14em;display:block;margin-bottom:16px;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;
   }
   .step h3{font-family:var(--font-d);font-size:18px;margin:0 0 8px}
   .step p{color:var(--muted);font-size:14.5px;margin:0}
@@ -530,7 +532,7 @@
   .pkg .tier{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .pkg h3{font-family:var(--font-d);font-size:22px;margin:12px 0 8px}
   .pkg-price{display:flex;align-items:baseline;gap:9px;margin:4px 0 6px}
-  .pkg-price strong{font-family:var(--font-d);font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .pkg-price strong{font-family:var(--font-d);font-size:40px;font-weight:800;letter-spacing:-.015em;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .pkg-price span{color:var(--muted);font-size:13.5px;font-weight:700}
   .pkg-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
   .pkg-meta span{font-size:12.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.03)}
@@ -607,8 +609,9 @@
     position:relative;z-index:1;width:46px;height:46px;margin:0 auto 16px;border-radius:50%;
     display:grid;place-items:center;background:#0c0c10;
     border:1px solid rgba(220,178,110,.55);
-    font-family:var(--font-d);font-weight:800;font-size:17px;color:var(--gold-2);
+    font-family:var(--font-n);font-weight:800;font-size:16px;color:var(--gold-2);
     box-shadow:0 0 0 5px #070709,0 10px 24px rgba(0,0,0,.45);
+    font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;
   }
   .sdlc-step h3{font-family:var(--font-d);font-size:14.5px;line-height:1.35;margin:0 0 7px}
   .sdlc-step p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0}
@@ -663,7 +666,7 @@
   /* ---------- Ways to work / care / order / reviews ---------- */
   .ways{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
   .price-line{display:flex;align-items:baseline;gap:8px;margin:2px 0 8px}
-  .price-line strong{font-family:var(--font-d);font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1}
+  .price-line strong{font-family:var(--font-d);font-size:32px;font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .price-line span{color:var(--muted);font-size:13px;font-weight:700}
   .excl{font-size:13px;color:var(--muted);margin:0 0 20px}
   .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
@@ -934,7 +937,7 @@
   .cf-arrow{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(18,18,23,.42) 48%,rgba(12,12,16,.55));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 14px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .18s,border-color .18s,background .18s}
   .cf-arrow:hover{transform:translateY(-2px);border-color:rgba(220,178,110,.55);color:var(--gold-2)}
   .cf-arrow:active{transform:translateY(0) scale(.96)}
-  .cf-counter{font-family:var(--font-d);font-weight:700;font-size:16px;letter-spacing:.14em;color:var(--ink-2);min-width:64px;text-align:center}
+  .cf-counter{font-family:var(--font-n);font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--ink-2);min-width:64px;text-align:center;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
   .cf-counter b{color:var(--ink);font-weight:800}
   .cf-stage{position:relative;height:470px;max-width:1060px;margin:6px auto 0;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   .cf-stage.dragging{cursor:grabbing}
@@ -943,7 +946,7 @@
   .cf-card.is-active .cf-card-inner{border-color:rgba(220,178,110,.42);box-shadow:0 36px 76px rgba(0,0,0,.6),0 0 0 1px rgba(220,178,110,.08),inset 0 1px 0 rgba(255,255,255,.24)}
   .cf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
   .cf-icon{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;color:var(--gold-2);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(220,178,110,.10) 55%,rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-  .cf-num{font-family:var(--font-d);font-weight:700;font-size:17px;color:rgba(244,241,234,.55);letter-spacing:.06em;padding-top:4px}
+  .cf-num{font-family:var(--font-n);font-weight:700;font-size:15px;color:rgba(244,241,234,.55);letter-spacing:.06em;padding-top:4px;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
   .cf-card h3{font-family:var(--font-d);font-weight:700;font-size:25px;line-height:1.18;letter-spacing:-.015em;margin:0 0 10px}
   .cf-card p{color:var(--ink-2);font-size:15.5px;line-height:1.58;margin:0 0 18px}
   .cf-chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -1270,7 +1273,7 @@
   .portal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
   .portal-stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:18px}
   .portal-stat span{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block}
-  .portal-stat strong{font-family:var(--font-d);font-size:24px;display:block;margin-top:5px}
+  .portal-stat strong{font-family:var(--font-d);font-size:24px;display:block;margin-top:5px;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .portal-stat small{color:var(--muted);font-size:13px}
   .portal-proj{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;margin-bottom:14px}
   .portal-proj h3{font-family:var(--font-d);font-size:18px;margin:0 0 6px}
@@ -1305,7 +1308,8 @@
   .form-ok.show{display:block}
   .form-alt{display:none;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
   .form-alt.show{display:flex}
-  .ch-email{font-family:var(--font-d);font-weight:700;color:var(--gold-2);font-size:16.5px;margin:0 0 18px;word-break:break-all}
+  .ch-email{font-family:var(--font-n);font-weight:700;color:var(--gold-2);font-size:16.5px;margin:0 0 18px;word-break:break-all;letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+  .phone-num{font-family:var(--font-n);font-weight:800;letter-spacing:.02em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
   .booking-slot{margin-top:24px;border:1px dashed rgba(220,178,110,.45);border-radius:var(--radius);padding:24px 28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(220,178,110,.04)}
   .booking-slot h3{font-family:var(--font-d);font-size:18px;margin:0 0 4px}
   .booking-slot p{color:var(--ink-2);font-size:14.5px;margin:0}
@@ -1658,7 +1662,7 @@
     transition:background .2s;
   }
   .post-row:hover{background:rgba(220,178,110,.04)}
-  .post-num{font-family:var(--font-d);font-weight:700;font-size:26px;color:rgba(220,178,110,.55);line-height:1.2;padding-top:2px}
+  .post-num{font-family:var(--font-n);font-weight:800;font-size:22px;color:rgba(220,178,110,.55);line-height:1.2;padding-top:2px;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
   .post-main h3{font-family:var(--font-d);font-weight:700;font-size:clamp(21px,2.6vw,27px);line-height:1.22;letter-spacing:-.015em;margin:0 0 10px;color:var(--ink)}
   .post-main p{color:var(--ink-2);font-size:15.5px;line-height:1.62;margin:0 0 14px;max-width:640px}
   .post-meta{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
@@ -1706,7 +1710,7 @@
   .price-row>div{padding:13px 16px;color:var(--ink-2);line-height:1.5}
   .price-row:first-child>div{font-family:var(--font-d);font-weight:700;color:var(--ink);font-size:13.5px;letter-spacing:.04em}
   .price-row>div:first-child{font-weight:700;color:var(--ink)}
-  .price-row .pr{font-family:var(--font-d);font-weight:800;color:var(--gold-2);font-size:17px;white-space:nowrap}
+  .price-row .pr{font-family:var(--font-d);font-weight:800;color:var(--gold-2);font-size:17px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
   .vs-table{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:26px 0 30px;font-size:15px}
   .vs-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line-soft)}
   .vs-row:first-child{border-top:none;background:rgba(220,178,110,.07)}
@@ -3337,7 +3341,7 @@
           <span class="ch-meta">Fastest response</span>
           <h3>WhatsApp</h3>
           <p>Our fastest channel — the one we reply to first, ahead of everything else. Tap below and WhatsApp opens with your first message already written.</p>
-          <p class="ch-email"><a href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" style="color:inherit;text-decoration:none">01581-979780</a></p>
+          <p class="ch-email"><a class="phone-num" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" style="color:inherit;text-decoration:none">+880 1581-979780</a></p>
           <a class="btn btn-ghost" id="waChannel" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Message us on WhatsApp</a>
         </div>
         <div class="channel-card reveal">
@@ -3575,7 +3579,7 @@
 </footer>
 
 <!-- FLOATING WHATSAPP BUTTON -->
-<a class="wa-fab" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat with Obsidian Studio on WhatsApp — 01581-979780">
+<a class="wa-fab" href="https://wa.me/8801581979780?text=Hi%20Obsidian%20Studio%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat with Obsidian Studio on WhatsApp — +880 1581-979780">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 </a>
 
@@ -4733,7 +4737,7 @@
      WhatsApp first, email as the fallback, copy as the last resort.
      The studio's real email address is published on the Contact page,
      so email buttons and the enquiry form address straight to it.
-     The studio's WhatsApp number (+8801581979780, shown as 01581-979780)
+     The studio's WhatsApp number (+880 1581-979780)
      is published too, so WhatsApp links open a chat with the studio
      directly, with the message prefilled. */
   var AGENCY_WA = '8801581979780';
