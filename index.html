@@ -1738,34 +1738,138 @@
   .sitemap-row a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;padding:6px 2px}
   .sitemap-row a:hover{color:var(--gold-2);text-decoration:underline}
 
-  /* ---------- Free Website & Business Audit ---------- */
+  /* ---------- Free Website & Business Audit — HIGHLIGHTED ----------
+     The free audit is the studio's front door, so it is styled to be
+     impossible to miss: a site-wide gold top bar, a highlighted hero
+     callout card, and a glowing audit band with a FREE ribbon, a big
+     $0 price block and oversized claim buttons on every page that
+     carries it. Colours stay inside the black & gold system. */
+  .audit-topbar{max-width:1400px;margin:10px auto 0;padding:0 32px}
+  .audit-topbar a{
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(160deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));
+    color:#1a1204;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.35;
+    border-radius:14px;padding:11px 18px;min-height:46px;text-align:center;
+    box-shadow:0 14px 34px rgba(220,178,110,.30);
+    transition:transform .18s,box-shadow .18s;
+  }
+  .audit-topbar a:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(220,178,110,.42)}
+  .audit-topbar .atb-tag{
+    background:#1a1204;color:var(--gold-2);border-radius:999px;padding:3px 11px;
+    font-size:11.5px;font-weight:800;letter-spacing:.12em;white-space:nowrap;
+  }
+  .audit-topbar .atb-cta{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  header .nav{margin-top:8px}
+  html{scroll-padding-top:148px}
+
+  .btn-audit{
+    background:rgba(220,178,110,.14);color:var(--gold-2);
+    border-color:rgba(240,212,154,.8);
+    box-shadow:0 12px 30px rgba(220,178,110,.20);
+  }
+  .btn-audit:hover{background:rgba(220,178,110,.26);transform:translateY(-2px);box-shadow:0 16px 38px rgba(220,178,110,.30)}
+  .btn-audit .free-pill{
+    background:linear-gradient(160deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));
+    color:#1a1204;border-radius:999px;padding:3px 10px;
+    font-family:var(--font-b);font-size:11.5px;font-weight:800;letter-spacing:.07em;white-space:nowrap;
+  }
+  .hero-audit-card{
+    margin-top:22px;display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;
+    max-width:580px;padding:18px 20px;border-radius:16px;
+    border:1.5px solid rgba(240,212,154,.75);
+    background:linear-gradient(160deg,rgba(240,212,154,.16),rgba(220,178,110,.05) 62%);
+    box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 34px rgba(220,178,110,.12);
+  }
+  .hero-audit-card .hac-badge{
+    flex:none;background:linear-gradient(160deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));
+    color:#1a1204;font-family:var(--font-d);font-weight:800;font-size:15px;letter-spacing:.04em;
+    border-radius:12px;padding:10px 14px;text-align:center;line-height:1.2;
+    box-shadow:0 10px 24px rgba(220,178,110,.35);
+  }
+  .hero-audit-card .hac-text{flex:1 1 250px;min-width:0}
+  .hero-audit-card .hac-text b{font-family:var(--font-d);font-size:17px;display:block;line-height:1.3;margin-bottom:3px}
+  .hero-audit-card .hac-text p{color:var(--ink-2);font-size:14px;line-height:1.55;margin:0}
+  .hero-audit-card .hac-link{
+    flex:none;color:var(--gold-2);font-family:var(--font-d);font-weight:700;font-size:15px;
+    text-decoration:none;border-bottom:1px solid rgba(240,212,154,.55);padding-bottom:2px;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .hero-audit-card .hac-link:hover{color:#fff;border-color:#fff}
+
   .audit-band{
     --ink:#f4f1ea;--ink-2:#c9c4b8;--muted:#9a958a;--gold:#dcb26e;--gold-2:#f0d49a;
-    border:1px solid rgba(220,178,110,.6);border-radius:6px;
-    background:#14110b;color:#f4f1ea;padding:36px 34px;
-    box-shadow:0 28px 60px rgba(0,0,0,.35);
+    position:relative;
+    border:2px solid rgba(240,212,154,.85);border-radius:14px;
+    background:
+      radial-gradient(720px 320px at 92% -25%,rgba(240,212,154,.24),transparent 62%),
+      radial-gradient(520px 280px at -12% 115%,rgba(220,178,110,.15),transparent 55%),
+      linear-gradient(165deg,#1e1809,#14110b 55%,#100d07);
+    color:#f4f1ea;padding:46px 40px 40px;
+    box-shadow:0 32px 74px rgba(0,0,0,.52),0 0 0 1px rgba(240,212,154,.12),0 0 48px rgba(220,178,110,.15),inset 0 1px 0 rgba(240,212,154,.28);
   }
-  .audit-band .kicker{color:#dcb26e}
+  .audit-free-badge{
+    position:absolute;top:-18px;right:30px;z-index:2;
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(160deg,#f0d49a,#dcb26e 55%,#b98d3e);
+    color:#1a1204;font-family:var(--font-d);font-weight:800;font-size:14.5px;letter-spacing:.09em;
+    padding:10px 19px;border-radius:999px;
+    box-shadow:0 14px 30px rgba(220,178,110,.42);
+  }
+  .audit-free-badge.sm{font-size:12.5px;padding:8px 15px;top:-15px;right:22px}
+  @media (prefers-reduced-motion:no-preference){
+    .audit-free-badge{animation:auditPulse 2.8s ease-in-out infinite}
+  }
+  @keyframes auditPulse{
+    0%,100%{box-shadow:0 14px 30px rgba(220,178,110,.38)}
+    50%{box-shadow:0 14px 34px rgba(220,178,110,.62),0 0 0 7px rgba(220,178,110,.16)}
+  }
+  .audit-band .kicker{
+    color:#1a1204;background:linear-gradient(160deg,#f0d49a,#dcb26e 60%,#b98d3e);
+    border-radius:999px;padding:6px 14px;letter-spacing:.16em;
+  }
+  .audit-band .kicker::before{background:#1a1204}
   .audit-band h2,.audit-band h3{font-family:var(--font-d);letter-spacing:-.015em;color:#f4f1ea;margin:0}
-  .audit-band h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;font-weight:700}
-  .audit-band h3{font-size:clamp(22px,2.8vw,30px);line-height:1.18;font-weight:700}
+  .audit-band h2{font-size:clamp(32px,4.2vw,48px);line-height:1.1;font-weight:800}
+  .audit-band h3{font-size:clamp(24px,3vw,32px);line-height:1.16;font-weight:700}
   .audit-band h2 em,.audit-band h3 em{font-style:italic;color:#f0d49a}
-  .audit-lede{color:#c9c4b8;font-size:16.5px;line-height:1.65;margin:12px 0 0;max-width:720px}
-  .audit-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:26px 0 0;padding:22px 0 0;border-top:1px solid rgba(220,178,110,.28)}
-  .audit-check{border-top:2px solid rgba(220,178,110,.55);padding-top:12px}
-  .audit-check b{font-family:var(--font-d);font-size:15.5px;display:block;color:#f4f1ea;margin-bottom:5px}
-  .audit-check p{color:#9a958a;font-size:13.5px;line-height:1.6;margin:0}
-  .audit-meta{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
-  .audit-meta span{font-size:12.5px;font-weight:700;color:#f0d49a;border:1px solid rgba(220,178,110,.45);border-radius:999px;padding:6px 12px;background:rgba(220,178,110,.08)}
-  .audit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
-  .audit-actions .btn-wa{background:#25d366;color:#052e16}
-  .audit-actions .btn-wa:hover{background:#3be077;transform:translateY(-1px)}
-  .audit-note{color:#9a958a;font-size:13.5px;line-height:1.6;margin:18px 0 0;max-width:760px}
+  .audit-head{display:flex;gap:20px 34px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .audit-price{flex:none;text-align:right}
+  .audit-price strong{
+    display:block;font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;line-height:.95;
+    font-size:clamp(46px,5vw,62px);color:#f0d49a;
+    font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;
+  }
+  .audit-price span{display:block;margin-top:7px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c9c4b8}
+  .audit-lede{color:#d8d2c4;font-size:17px;line-height:1.65;margin:14px 0 0;max-width:740px}
+  .audit-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:28px 0 0;padding:24px 0 0;border-top:1px solid rgba(220,178,110,.35)}
+  .audit-check{border-top:2px solid rgba(220,178,110,.7);padding-top:12px}
+  .audit-check b{font-family:var(--font-d);font-size:16.5px;display:block;color:#f4f1ea;margin-bottom:5px}
+  .audit-check p{color:#bdb6a6;font-size:14px;line-height:1.6;margin:0}
+  .audit-meta{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+  .audit-meta span{font-size:13px;font-weight:800;color:#f0d49a;border:1px solid rgba(220,178,110,.6);border-radius:999px;padding:7px 13px;background:rgba(220,178,110,.16)}
+  .audit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .audit-actions .btn{padding:16px 30px;font-size:16.5px;min-height:56px}
+  .audit-actions .btn-wa{background:#25d366;color:#052e16;box-shadow:0 14px 32px rgba(37,211,102,.28)}
+  .audit-actions .btn-wa:hover{background:#3be077;transform:translateY(-2px)}
+  .audit-note{color:#a49e90;font-size:14px;line-height:1.6;margin:20px 0 0;max-width:760px}
   .audit-note b{color:#f4f1ea}
   .audit-note a{color:#f0d49a;font-weight:700}
-  .audit-compact{padding:28px 28px}
+  .audit-compact{padding:34px 30px 30px}
   @media (max-width:960px){.audit-checks{grid-template-columns:1fr 1fr}}
-  @media (max-width:620px){.audit-band{padding:28px 22px}.audit-checks{grid-template-columns:1fr}.audit-actions .btn{width:100%}}
+  @media (max-width:760px){html{scroll-padding-top:158px}}
+  @media (max-width:620px){
+    .audit-topbar{padding:0 16px;margin-top:8px}
+    .audit-topbar a{font-size:13px;padding:8px 12px;gap:7px;min-height:40px;border-radius:12px}
+    .audit-topbar .atb-detail{display:none}
+    .hero{padding-top:136px}
+    .audit-band{padding:38px 22px 30px}
+    .audit-free-badge{right:16px;font-size:13px;padding:9px 15px}
+    .audit-price{text-align:left}
+    .audit-checks{grid-template-columns:1fr}
+    .audit-actions .btn{width:100%}
+    .hero-audit-card{padding:16px}
+    .hero-audit-card .hac-link{flex:1 1 100%}
+  }
 
   /* ============================================================
      CHAT PANEL — COMPACT PASS. The panel used to fill the phone
@@ -1816,6 +1920,13 @@
 <body>
 
 <header>
+  <div class="audit-topbar">
+    <a href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit" aria-label="Claim your free Website and Business Audit — $0, no obligation">
+      <span class="atb-tag">FREE AUDIT</span>
+      <span>Free Website &amp; Business Audit — $0 <span class="atb-detail">· Your top 5 fixes in 24–48 hours · No obligation</span></span>
+      <span class="atb-cta">Claim yours →</span>
+    </a>
+  </div>
   <div class="nav">
     <div class="nav-inner">
       <a class="brand" href="/" aria-label="Obsidian Studio — home">
@@ -1844,6 +1955,7 @@
       </button>
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit" style="color:var(--gold-2);background:rgba(220,178,110,.16);font-weight:800">Free Audit — $0 · No obligation</a>
       <a href="/" data-nav="home">Home</a>
       <a href="/work" data-nav="work">Work</a>
       <a href="/services" data-nav="services">Services</a>
@@ -1876,9 +1988,16 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="/work">See our work</a>
-          <a class="btn btn-ghost" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Get a free audit</a>
+          <a class="btn btn-audit" href="#free-audit">Get a free audit <span class="free-pill">FREE · $0</span></a>
         </div>
-        <p style="margin:16px 0 0;color:var(--ink-2);font-size:14.5px;max-width:520px">Already have a website? Start with a <strong style="color:var(--gold-2)">free Website &amp; Business Audit</strong> — speed, mobile, SEO, Google presence and enquiry flow checked, with your top 5 fixes delivered in 24–48 hours. No obligation.</p>
+        <div class="hero-audit-card">
+          <span class="hac-badge">FREE<br />$0</span>
+          <div class="hac-text">
+            <b>Free Website &amp; Business Audit</b>
+            <p>Already have a website? We check speed, mobile, SEO, Google presence &amp; enquiry flow — your top 5 fixes in 24–48 hours, no obligation.</p>
+          </div>
+          <a class="hac-link" href="#free-audit">Claim yours →</a>
+        </div>
         <div class="hero-proof">
           <div class="proof-item proof-statement"><strong>Projects designed, built &amp; shipped</strong></div>
           <div class="proof-item"><strong>From $180</strong><span>Standard package · 6-day delivery</span></div>
@@ -1914,11 +2033,17 @@
     </div>
   </div>
 <!-- FREE AUDIT -->
-  <section id="free-audit" style="padding:64px 0 8px">
+  <section id="free-audit" style="padding:84px 0 28px">
     <div class="wrap">
       <div class="audit-band reveal">
-        <span class="kicker">Free — No Obligation</span>
-        <h2>Free Website &amp; <em>Business Audit</em></h2>
+        <span class="audit-free-badge">100% FREE — $0</span>
+        <div class="audit-head">
+          <div>
+            <span class="kicker">Free — No Obligation</span>
+            <h2>Free Website &amp; <em>Business Audit</em></h2>
+          </div>
+          <div class="audit-price"><strong>$0</strong><span>Free · No card required</span></div>
+        </div>
         <p class="audit-lede">Not sure if your website is helping or quietly losing you customers? Send us your site and we will check it properly — then tell you, in plain language, exactly what to fix first. No charge, no obligation, and no pressure to buy anything afterwards.</p>
         <div class="audit-checks">
           <div class="audit-check"><b>Speed</b><p>How fast your pages load on a real phone — and what is slowing them down.</p></div>
@@ -2530,6 +2655,7 @@
         <p>Priced highest to lowest. Above them all sits Elite, our flagship 3D build. Premium is our founding price, Standard is the anchor most businesses choose, and the Landing Pilot is a strict-scope paid pilot — a first step, not a full website. Already have a website? SEO Growth is our SEO-only package, below the website packages. The price, delivery time and revisions below are exactly what you get.</p>
       </div>
       <div class="audit-band audit-compact reveal" style="margin-bottom:26px">
+        <span class="audit-free-badge sm">100% FREE — $0</span>
         <span class="kicker">Start Free — Before You Spend Anything</span>
         <h3>Free Website &amp; <em>Business Audit</em> — $0</h3>
         <p class="audit-lede">Already have a website, or not sure which package you need? Start free. We check <strong style="color:#f4f1ea">speed, mobile, SEO basics, Google presence and your WhatsApp / enquiry flow</strong>, then send your <strong style="color:#f4f1ea">top 5 fixes</strong> in priority order.</p>
@@ -2791,6 +2917,7 @@
         <p>Two routes, same packages and prices. Either way it starts with a short brief, a free discovery call, and a written fixed quote within 24–48 hours — and Fiverr stays available for anyone who prefers its escrow protection.</p>
       </div>
       <div class="audit-band audit-compact reveal" style="margin-bottom:26px">
+        <span class="audit-free-badge sm">100% FREE — $0</span>
         <span class="kicker">Free First Step — $0</span>
         <h3>Free Website &amp; <em>Business Audit</em></h3>
         <p class="audit-lede">Before you order anything, let us look at what you have. We check <strong style="color:#f4f1ea">speed, mobile, SEO basics, Google presence and your WhatsApp / enquiry flow</strong> — then deliver your <strong style="color:#f4f1ea">top 5 fixes</strong>, in priority order, within <strong style="color:#f4f1ea">24–48 hours</strong>. Completely free, no obligation — use the fixes with us or with anyone else.</p>
@@ -3750,7 +3877,7 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
     WhatsApp
   </a>
-  <a class="mc-quote" href="/studio">Get a quote</a>
+  <a class="mc-quote" href="/studio" data-engage="Free Website &amp; Business Audit" data-budget="Free — $0 audit">Free Audit · $0</a>
 </div>
 
 <script>
