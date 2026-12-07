@@ -751,7 +751,7 @@
   .field{margin-bottom:20px}
   .field>span{display:block;font-family:var(--font-d);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);margin-bottom:10px;text-transform:uppercase}
   .chip-row{display:flex;gap:8px;flex-wrap:wrap}
-  .brief input[type="text"],.brief textarea{
+  .brief input[type="text"],.brief input[type="email"],.brief input[type="tel"],.brief textarea{
     width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:11px;
     color:var(--ink);font-family:var(--font-b);font-size:15px;padding:12px 14px;
   }
@@ -3536,7 +3536,7 @@
       <div class="reveal">
         <span class="kicker">Start a Project</span>
         <h2>Tell us what you're building. <em>We'll reply with a plan.</em></h2>
-        <p class="lede">Fill the two-minute brief, copy it, and send it to us from anywhere in the world — on WhatsApp (fastest) or by email at <a href="mailto:hello@obsidianhq.studio" style="color:var(--gold-2);font-weight:700">hello@obsidianhq.studio</a>. Order direct here, or choose Fiverr in the brief for escrow protection. Either way you get a free 15–30 minute discovery call and a written fixed quote within 24–48 hours — no vague "let's see".</p>
+        <p class="lede">Fill the two-minute brief, copy it, and send it to us from anywhere in the world — on WhatsApp (fastest) or by email at <a href="mailto:hello@obsidianhq.studio" style="color:var(--gold-2);font-weight:700">hello@obsidianhq.studio</a>. Order direct here, or choose Fiverr in the brief for escrow protection. Prefer that we come to you? Add your email or WhatsApp number in the brief and we'll contact you ourselves — for your free audit or a consultancy chat. Either way you get a free 15–30 minute discovery call and a written fixed quote within 24–48 hours — no vague "let's see".</p>
         <div class="contact-points">
           <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span><strong style="color:var(--ink)">Delivery in 3, 6 or 10 days</strong> — the Pilot in 3 days, Standard in 6 days, Premium in 10 days. Replies within 24 hours; WhatsApp is fastest.</span></div>
           <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg><span><strong style="color:var(--ink)">Fixed prices in writing</strong> — Landing Pilot $80, Standard $180, Premium $350 (founding price), Care from $79/mo with hosting included, Retainer from $300/mo. Deposit to start, balance only on launch — and you own everything at launch.</span></div>
@@ -3604,6 +3604,22 @@
         <div class="field">
           <span>Anything we should know? (optional)</span>
           <textarea id="bizNotes" placeholder="What you sell, who your customers are, a site you like the look of… For a free audit, paste your website address here."></textarea>
+        </div>
+        <div class="field">
+          <span>How should we contact you?</span>
+          <div class="chip-row" id="contactChips">
+            <button type="button" class="chip" data-val="Email">Email me</button>
+            <button type="button" class="chip" data-val="WhatsApp">WhatsApp me</button>
+            <button type="button" class="chip" data-val="Either email or WhatsApp">Either is fine</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Your email address</span>
+          <input type="email" id="contactEmail" placeholder="e.g. you@yourbusiness.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <span>Your WhatsApp number</span>
+          <input type="tel" id="contactWhatsapp" placeholder="e.g. +1 555 123 4567 (with country code)" autocomplete="tel" />
         </div>
         <div class="brief-actions">
           <button type="button" class="btn btn-gold" id="buildBrief">Build my brief</button>
@@ -3979,6 +3995,7 @@
   var getBudget = chipGroup('budgetChips');
   var getRoute = chipGroup('routeChips');
   var getTime = chipGroup('timeChips');
+  var getContact = chipGroup('contactChips');
 
   var briefOut = document.getElementById('briefOut');
   var copyBtn = document.getElementById('copyBrief');
@@ -3990,7 +4007,10 @@
     var time = getTime();
     var name = document.getElementById('bizName').value.trim();
     var notes = document.getElementById('bizNotes').value.trim();
-    if (!type && !name) {
+    var email = document.getElementById('contactEmail').value.trim();
+    var whatsapp = document.getElementById('contactWhatsapp').value.trim();
+    var contactPref = getContact();
+    if (!type && !name && !email && !whatsapp) {
       briefOut.textContent = 'Pick what you need above (and add your business name) — then your brief appears here, ready to copy.';
       briefOut.classList.add('show');
       copyBtn.style.display = 'none';
@@ -4007,11 +4027,23 @@
     if (route) lines.push('Order via: ' + route);
     if (time) lines.push('Timeline: ' + time);
     if (notes) lines.push('About the project: ' + notes);
+    if (email || whatsapp || contactPref) {
+      lines.push('');
+      lines.push('CONTACT ME — please reach out to me directly:');
+      if (contactPref) lines.push('Preferred contact: ' + contactPref);
+      if (email) lines.push('My email: ' + email);
+      if (whatsapp) lines.push('My WhatsApp: ' + whatsapp);
+    }
     lines.push('');
     if (engage === 'Free Website & Business Audit') {
       lines.push('Please send me my free Website & Business Audit within 24–48 hours — speed, mobile, SEO basics, Google presence and WhatsApp / enquiry flow, with my top 5 fixes. I understand it is free, with no obligation.');
-    } else {
+    } else if (engage) {
       lines.push('Please send me a plan and a fixed quote.');
+    } else {
+      lines.push('Please contact me for an audit or a consultancy chat.');
+    }
+    if (email || whatsapp) {
+      lines.push('Please contact me using the email / WhatsApp details above.');
     }
     lastBrief = lines.join('\n');
     briefOut.textContent = lastBrief;
