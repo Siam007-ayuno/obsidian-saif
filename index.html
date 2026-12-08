@@ -172,12 +172,17 @@
 .hero-flame .hero-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 58% 78%,rgba(255,140,30,.20),transparent 70%);mix-blend-mode:screen;animation:flameGlow 3.6s ease-in-out infinite alternate}
 @keyframes flameGlow{from{opacity:.55}to{opacity:1}}
 .hero-flame .hero-logo-caption{opacity:1;z-index:4;text-shadow:0 2px 12px #000}
-.hero-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
-.hero-embers i{position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 12px 3px rgba(255,150,40,.75);opacity:0;animation:emberRise 5.5s linear infinite}
-.hero-embers i:nth-child(1){left:34%;animation-delay:0s}.hero-embers i:nth-child(2){left:48%;animation-delay:1.1s;width:4px;height:4px}.hero-embers i:nth-child(3){left:60%;animation-delay:2s}.hero-embers i:nth-child(4){left:72%;animation-delay:.6s;width:3px;height:3px}.hero-embers i:nth-child(5){left:82%;animation-delay:2.8s}.hero-embers i:nth-child(6){left:42%;animation-delay:3.6s;width:3px;height:3px}.hero-embers i:nth-child(7){left:66%;animation-delay:4.3s;width:4px;height:4px}.hero-embers i:nth-child(8){left:55%;animation-delay:1.7s;width:3px;height:3px}
-@keyframes emberRise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:1}70%{opacity:.85}100%{transform:translate(26px,-340px) scale(.35);opacity:0}}
 @media(max-width:620px){.hero-flame .hero-frame img{aspect-ratio:4/4.1}}
-@media(prefers-reduced-motion:reduce){.hero-flame .hero-frame img,.hero-flame .hero-frame::after,.hero-embers i{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-flame .hero-frame img,.hero-flame .hero-frame::after{animation:none}}
+/* Glassy floating chips + volumetric 3D flame (SAIF Dec 8) */
+.hero-flame .hero-chip{background:linear-gradient(150deg,rgba(255,236,200,.20),rgba(30,22,12,.34) 42%,rgba(10,8,5,.46));backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);border:1px solid rgba(255,214,150,.5);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,180,80,.18),inset 1px 0 0 rgba(255,255,255,.14);text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.hero-flame .hero-chip small{color:rgba(255,244,220,.88)}
+.hero-flame .hero-chip .dot{background:radial-gradient(circle at 35% 30%,#d9ffe2,#4ade80 55%,#16a34a);box-shadow:0 0 0 7px rgba(74,222,128,.18),0 0 18px rgba(74,222,128,.75),inset 0 1px 2px rgba(255,255,255,.8)}
+.hero-flame .chip-b .dot{background:radial-gradient(circle at 35% 30%,#fff7dd,#f5c86e 55%,#d9932c);box-shadow:0 0 0 7px rgba(245,200,110,.18),0 0 18px rgba(245,180,80,.8),inset 0 1px 2px rgba(255,255,255,.85)}
+#flameCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+.hero-flame .hero-frame::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -70px 90px rgba(0,0,0,.55),inset 0 40px 70px rgba(0,0,0,.35),inset 50px 0 80px rgba(0,0,0,.4),inset -50px 0 80px rgba(0,0,0,.4)}
+@media(max-width:620px){.hero-flame .hero-chip{backdrop-filter:blur(14px) saturate(1.6) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.12)}}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -264,7 +269,7 @@
       <div class="hero-visual">
         <div class="hero-frame" id="heroFrame">
           <img src="/assets/obsidian-cracked-flame.webp" alt="Cracked black obsidian monolith with golden flame and embers escaping from its cracks" width="1038" height="934" fetchpriority="high" decoding="async" />
-          <div class="hero-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <canvas id="flameCanvas" aria-hidden="true"></canvas>
           <span class="hero-logo-caption" aria-hidden="true">Cracked obsidian · Golden flame</span>
         </div>
         <div class="hero-chip chip-a">
@@ -681,5 +686,47 @@
 (function(){var f=document.getElementById('heroFrame');if(!f||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(hover: none)').matches)return;var v=f.parentElement;v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg)'});v.addEventListener('pointerleave',function(){f.style.transform=''});f.style.transition='transform .35s ease-out'})();
 </script>
 <script src="/assets/site.25c9920365.js" defer></script>
+
+<script>
+/* Volumetric 3D golden flame: teardrop particles with depth, rising from the cracks */
+(function(){var c=document.getElementById('flameCanvas');if(!c)return;var ctx=c.getContext('2d');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,dpr=1,parts=[],running=true,visible=true,px=0,py=0,tpx=0,tpy=0,t0=performance.now();
+/* teardrop flame sprite: white-gold core -> gold -> orange -> transparent */
+var spr=document.createElement('canvas');spr.width=64;spr.height=160;var s=spr.getContext('2d');
+var g=s.createRadialGradient(32,118,2,32,96,86);g.addColorStop(0,'rgba(255,252,235,1)');g.addColorStop(.22,'rgba(255,224,150,.95)');g.addColorStop(.48,'rgba(255,170,55,.72)');g.addColorStop(.75,'rgba(230,95,18,.30)');g.addColorStop(1,'rgba(180,50,5,0)');
+s.fillStyle=g;s.beginPath();s.moveTo(32,2);s.bezierCurveTo(52,52,62,88,58,118);s.bezierCurveTo(54,146,44,158,32,158);s.bezierCurveTo(20,158,10,146,6,118);s.bezierCurveTo(2,88,12,52,32,2);s.fill();
+/* crack spawn lines (fraction of frame): main diagonal + left crack */
+var cracks=[[.40,.60,.57,.90],[.28,.76,.42,.90],[.58,.72,.66,.90]];
+function spawn(p){var k=cracks[Math.random()<.62?0:(Math.random()<.6?1:2)],u=Math.pow(Math.random(),.7);
+p.x=k[0]+(k[2]-k[0])*u+(Math.random()-.5)*.035;p.y=k[1]+(k[3]-k[1])*u;
+p.z=Math.random()*2-1;p.life=0;p.max=1.4+Math.random()*1.5;p.seed=Math.random()*1000;
+p.vy=.16+Math.random()*.15;p.size=.038+Math.random()*.06;return p}
+function resize(){var r=c.parentElement.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.6);
+W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+var n=W<620?80:125;parts=[];for(var i=0;i<n;i++){var p=spawn({});p.life=Math.random()*p.max;parts.push(p)}}
+function frame(now){requestAnimationFrame(frame);if(!running||!visible||!W)return;
+var t=(now-t0)/1000,dt=Math.min(.05,frame._l?(now-frame._l)/1000:.016);frame._l=now;
+px+=(tpx-px)*.05;py+=(tpy-py)*.05;
+var camX=px+Math.sin(t*.45)*.012,camY=py+Math.cos(t*.38)*.008;
+ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+for(var i=0;i<parts.length;i++){var p=parts[i];p.life+=dt;if(p.life>p.max)spawn(p);
+var u=p.life/p.max;p.y-=p.vy*dt*(1-u*.35);
+var sway=Math.sin(t*3.1+p.seed+u*7)*.018*u+Math.sin(t*7.3+p.seed*2)*.006*u;
+var depth=1+p.z*.38,x=(p.x+sway+camX*p.z)*W,y=(p.y+camY*p.z)*H;
+var w=p.size*W*depth*(0.55+u*.9),hgt=w*2.7*(1-u*.45);
+var a=Math.sin(Math.min(1,u*1.15)*Math.PI)*.26*(0.75+p.z*.25);
+ctx.save();ctx.translate(x,y);ctx.rotate(sway*7+Math.sin(t*5+p.seed)*.07*u);
+ctx.globalAlpha=Math.max(0,a);ctx.drawImage(spr,-w/2,-hgt,w,hgt);ctx.restore()}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+resize();window.addEventListener('resize',resize);
+var v=c.parentElement.parentElement;
+v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();tpx=((e.clientX-r.left)/r.width-.5)*.07;tpy=((e.clientY-r.top)/r.height-.5)*.05});
+v.addEventListener('pointerleave',function(){tpx=0;tpy=0});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(c);
+document.addEventListener('visibilitychange',function(){running=!document.hidden});
+if(reduced){/* one static flame frame */frame._l=0;requestAnimationFrame(function(n){visible=true;frame(n);running=false})}
+else requestAnimationFrame(frame)})();
+</script>
 </body>
 </html>
