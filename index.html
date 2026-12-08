@@ -182,6 +182,11 @@
 #flameCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
 .hero-flame .hero-frame::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -70px 90px rgba(0,0,0,.55),inset 0 40px 70px rgba(0,0,0,.35),inset 50px 0 80px rgba(0,0,0,.4),inset -50px 0 80px rgba(0,0,0,.4)}
 @media(max-width:620px){.hero-flame .hero-chip{backdrop-filter:blur(14px) saturate(1.6) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.12)}}
+/* Chips OUTSIDE the 3D frame (SAIF Dec 8): one above, one below */
+.hero-flame .hero-visual{margin:96px 0}
+.hero-flame .chip-b{top:auto;bottom:calc(100% + 16px);right:8px;z-index:6}
+.hero-flame .chip-a{bottom:auto;top:calc(100% + 16px);left:8px;z-index:6}
+@media(max-width:620px){.hero-flame .hero-visual{margin:92px 0 96px}.hero-flame .chip-b{right:4px}.hero-flame .chip-a{left:4px}}
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
