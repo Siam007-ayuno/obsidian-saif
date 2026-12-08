@@ -43,5 +43,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/case-studies/obsidian-studio-website",
+      "destination": "/case-studies/obsidianhq-website",
+      "permanent": true
+    }
   ]
 }

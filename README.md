@@ -1,7 +1,7 @@
-# Obsidian
+# ObsidianHQ
 
 Premium web development agency — portfolio site by MD. Saif Siam.
 
-Live: https://obsidian-saif.vercel.app
+Live: https://obsidianhq.studio
 
-Static single-page site. Every push to `main` auto-deploys to Vercel.
+Static site, prerendered per route. Every push to `main` auto-deploys to Vercel.
