@@ -26,11 +26,11 @@ module.exports=async(req,res)=>{
       if(r.status<300&&r.data&&r.data.id)return res.status(200).json({ok:true,via:'resend'});
       errors.push('resend:'+r.status);
     }
-    if(process.env.WEB3FORMS_KEY){
-      const r=await postJson('https://api.web3forms.com/submit',{'Content-Type':'application/json','Accept':'application/json'},
-        {access_key:process.env.WEB3FORMS_KEY,subject,from_name:'ObsidianHQ Website',form:kind,message:text});
+    if((process.env.WEB3FORMS_KEY||'').trim()){
+      const r=await postJson('https://api.web3forms.com/submit',{'Content-Type':'application/json','Accept':'application/json','Origin':'https://obsidianhq.studio','Referer':'https://obsidianhq.studio/book','User-Agent':'Mozilla/5.0 ObsidianHQ'},
+        {access_key:(process.env.WEB3FORMS_KEY||'').trim(),subject,from_name:'ObsidianHQ Website',form:kind,message:text});
       if(r.data&&r.data.success)return res.status(200).json({ok:true,via:'web3forms'});
-      errors.push('web3forms:'+r.status);
+      errors.push('web3forms:'+r.status+':'+String(r.data&&r.data.message||'').slice(0,100));
     }
     for(let i=0;i<2;i++){
       const r=await postJson('https://formsubmit.co/ajax/hello@obsidianhq.studio',{'Content-Type':'application/json','Accept':'application/json','Referer':'https://obsidianhq.studio/'},
