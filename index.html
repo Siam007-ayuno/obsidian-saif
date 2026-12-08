@@ -168,7 +168,7 @@
 .hero-flame .hero-visual{perspective:1100px}
 .hero-flame .hero-frame{transform-style:preserve-3d;will-change:transform;border-color:rgba(240,180,90,.55);box-shadow:0 44px 90px rgba(0,0,0,.72),0 0 110px rgba(255,140,30,.14),inset 0 1px 0 rgba(255,220,160,.35);background:#000}
 .hero-flame .hero-frame img{aspect-ratio:4/3.55;object-position:center 42%;transform:scale(1.06);animation:flameDrift 14s ease-in-out infinite alternate}
-@keyframes flameDrift{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.11) translateY(-8px)}}
+@keyframes flameDrift{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.16) translate(-10px,-12px)}}
 .hero-flame .hero-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 58% 78%,rgba(255,140,30,.20),transparent 70%);mix-blend-mode:screen;animation:flameGlow 3.6s ease-in-out infinite alternate}
 @keyframes flameGlow{from{opacity:.55}to{opacity:1}}
 .hero-flame .hero-logo-caption{opacity:1;z-index:4;text-shadow:0 2px 12px #000}
@@ -704,5 +704,22 @@
 <script src="/assets/site.25c9920365.js" defer></script>
 
 <script src="/assets/audit-popup.js" defer></script>
+<script>
+/* BG flame 3D parallax: bg, flame slices and logo move at different depths */
+(function(){var f=document.getElementById('heroFrame');if(!f||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var bg=f.querySelector('img'),logo=f.querySelector('.exact-logo'),slices=f.querySelectorAll('.flame-slice');
+var tx=0,ty=0,cx=0,cy=0;
+function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+if(bg)bg.style.translate=(-cx*14)+'px '+(-cy*10)+'px';
+if(logo)logo.style.translate=(cx*10)+'px '+(cy*7)+'px';
+slices.forEach(function(el,i){el.style.translate=(cx*(i?18:-18))+'px '+(-cy*12)+'px'});
+requestAnimationFrame(loop)}
+var v=f.parentElement;
+v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+v.addEventListener('pointerleave',function(){tx=0;ty=0});
+/* gentle auto-drift so phone (no pointer) still shows depth */
+var t0=performance.now();setInterval(function(){if(window.matchMedia('(hover: none)').matches){var t=(performance.now()-t0)/1000;tx=Math.sin(t*.5)*.35;ty=Math.cos(t*.4)*.22}},80);
+loop()})();
+</script>
 </body>
 </html>
