@@ -163,42 +163,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/site.0b33888a1c.css" />
 <style>
-/* Cracked obsidian + golden flame hero (SAIF-approved preview, Dec 8) */
-.hero-flame{background:radial-gradient(900px 560px at 86% 18%,rgba(255,150,40,.16),transparent 62%),radial-gradient(700px 500px at 8% 30%,rgba(220,178,110,.08),transparent 58%),linear-gradient(180deg,#050403 0%,#000 78%)}
-.hero-flame .hero-visual{perspective:1100px}
-.hero-flame .hero-frame{transform-style:preserve-3d;will-change:transform;border-color:rgba(240,180,90,.55);box-shadow:0 44px 90px rgba(0,0,0,.72),0 0 110px rgba(255,140,30,.14),inset 0 1px 0 rgba(255,220,160,.35);background:#000}
-.hero-flame .hero-frame img{aspect-ratio:4/3.55;object-position:center 42%;transform:scale(1.06);animation:flameDrift 14s ease-in-out infinite alternate}
-@keyframes flameDrift{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.16) translate(-10px,-12px)}}
-.hero-flame .hero-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 58% 78%,rgba(255,140,30,.20),transparent 70%);mix-blend-mode:screen;animation:flameGlow 3.6s ease-in-out infinite alternate}
-@keyframes flameGlow{from{opacity:.55}to{opacity:1}}
-.hero-flame .hero-logo-caption{opacity:1;z-index:4;text-shadow:0 2px 12px #000}
-@media(max-width:620px){.hero-flame .hero-frame img{aspect-ratio:4/4.1}}
-@media(prefers-reduced-motion:reduce){.hero-flame .hero-frame img,.hero-flame .hero-frame::after{animation:none}}
-/* Glassy floating chips + volumetric 3D flame (SAIF Dec 8) */
-.hero-flame .hero-chip{background:linear-gradient(150deg,rgba(255,236,200,.20),rgba(30,22,12,.34) 42%,rgba(10,8,5,.46));backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);border:1px solid rgba(255,214,150,.5);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,180,80,.18),inset 1px 0 0 rgba(255,255,255,.14);text-shadow:0 1px 10px rgba(0,0,0,.65)}
-.hero-flame .hero-chip small{color:rgba(255,244,220,.88)}
-.hero-flame .hero-chip .dot{background:radial-gradient(circle at 35% 30%,#d9ffe2,#4ade80 55%,#16a34a);box-shadow:0 0 0 7px rgba(74,222,128,.18),0 0 18px rgba(74,222,128,.75),inset 0 1px 2px rgba(255,255,255,.8)}
-.hero-flame .chip-b .dot{background:radial-gradient(circle at 35% 30%,#fff7dd,#f5c86e 55%,#d9932c);box-shadow:0 0 0 7px rgba(245,200,110,.18),0 0 18px rgba(245,180,80,.8),inset 0 1px 2px rgba(255,255,255,.85)}
-#flameCanvas{display:block;opacity:1;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,170,60,.22))}
-.hero-flame .hero-frame::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -70px 90px rgba(0,0,0,.55),inset 0 40px 70px rgba(0,0,0,.35),inset 50px 0 80px rgba(0,0,0,.4),inset -50px 0 80px rgba(0,0,0,.4)}
-@media(max-width:620px){.hero-flame .hero-chip{backdrop-filter:blur(14px) saturate(1.6) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.12)}}
-/* Chips OUTSIDE the 3D frame (SAIF Dec 8): one above, one below */
-.hero-flame .hero-visual{margin:96px 0}
-.hero-flame .chip-b{top:auto;bottom:calc(100% + 16px);right:8px;z-index:6}
-.hero-flame .chip-a{bottom:auto;top:calc(100% + 16px);left:8px;z-index:6}
-@media(max-width:620px){.hero-flame .hero-visual{margin:92px 0 96px}.hero-flame .chip-b{right:4px}.hero-flame .chip-a{left:4px}}
-
-
-/* Exact logo (preview structure), small at bottom, blacker + flame slices (SAIF Dec 8) */
-.hero-flame .exact-logo{position:absolute;left:50%;bottom:7%;width:36%;max-width:230px;transform:translateX(-50%);z-index:3;pointer-events:none;perspective:700px}
-.hero-flame .exact-logo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform-origin:center;animation:logoTurn 7s ease-in-out infinite alternate;-webkit-mask-image:radial-gradient(ellipse 95% 92% at 50% 50%,#000 74%,transparent 94%);mask-image:radial-gradient(ellipse 95% 92% at 50% 50%,#000 74%,transparent 94%);filter:brightness(.88) contrast(1.1) drop-shadow(0 14px 26px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(255,170,60,.28))}
-@keyframes logoTurn{from{transform:rotateY(-14deg) rotateX(3deg) translateY(0)}to{transform:rotateY(14deg) rotateX(-2deg) translateY(-7px)}}
-.hero-flame .flame-slice{position:absolute;bottom:2%;width:9%;height:58%;opacity:.7;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(255,120,10,0),rgba(255,170,40,.85) 45%,rgba(255,220,140,.95));clip-path:polygon(50% 0,78% 34%,92% 68%,70% 100%,30% 100%,8% 68%,22% 34%);filter:blur(2px);mix-blend-mode:screen;animation:sliceFlicker 1.6s ease-in-out infinite alternate}
-.hero-flame .slice-l{left:24%;transform:rotate(-9deg)}
-.hero-flame .slice-r{right:24%;transform:rotate(9deg);animation-delay:.5s}
-@keyframes sliceFlicker{from{opacity:.45;scale:.92 1}to{opacity:.95;scale:1.05 1.08}}
-@media(max-width:620px){.hero-flame .exact-logo{width:42%;bottom:8%}.hero-flame .slice-l{left:19%}.hero-flame .slice-r{right:19%}}
-@media(prefers-reduced-motion:reduce){.hero-flame .exact-logo img,.hero-flame .flame-slice{animation:none}}
+/* Chips OUTSIDE the 3D frame + glassy (kept on revert, SAIF Dec 8) */
+.hero .hero-chip{background:linear-gradient(150deg,rgba(255,236,200,.20),rgba(30,22,12,.34) 42%,rgba(10,8,5,.46));backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.12);border:1px solid rgba(255,214,150,.5);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,180,80,.18);text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.hero .hero-chip small{color:rgba(255,244,220,.88)}
+.hero .hero-visual{margin:96px 0}
+.hero .chip-b{top:auto;bottom:calc(100% + 16px);right:8px;z-index:6}
+.hero .chip-a{bottom:auto;top:calc(100% + 16px);left:8px;z-index:6}
+@media(max-width:620px){.hero .hero-visual{margin:92px 0 96px}.hero .chip-b{right:4px}.hero .chip-a{left:4px}.hero .hero-chip{backdrop-filter:blur(14px) saturate(1.6) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.12)}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -260,7 +231,7 @@
 <main id="top">
 <div class="page active" data-page="home">
 <!-- HERO -->
-  <div class="hero hero-flame">
+  <div class="hero">
     <div class="hero-sides" aria-hidden="true"><span class="hero-side hero-side-l"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span><span class="hero-side hero-side-r"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
     <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><span>Home</span></nav></div>
     <div class="wrap hero-grid">
@@ -284,9 +255,15 @@
       </div>
       <div class="hero-visual">
         <div class="hero-frame" id="heroFrame">
-          <img src="/assets/obsidian-cracked-flame.webp" alt="Cracked black obsidian monolith with golden flame and embers escaping from its cracks" width="1038" height="934" fetchpriority="high" decoding="async" />
-          <span class="flame-slice slice-l" aria-hidden="true"></span><span class="flame-slice slice-r" aria-hidden="true"></span><div class="exact-logo" aria-hidden="true"><img src="/assets/obsidian-logo-exact.webp" alt="" width="620" height="733" /></div>
-          <span class="hero-logo-caption" aria-hidden="true">ObsidianHQ</span>
+          <img src="/assets/img-b8acf09691.webp" alt="Polished black obsidian crystal with warm gold light on its edges" width="1440" height="960" fetchpriority="high" decoding="async" />
+          <canvas id="heroCanvas" aria-hidden="true"></canvas>
+          <div class="hero-ground" aria-hidden="true"></div>
+          <span class="hero-logo-caption" aria-hidden="true">Our logo, in 3D — drag to turn it</span>
+          <button class="hero-pause" id="heroPause" type="button" aria-label="Pause the 3D logo animation" aria-pressed="false">
+            <svg class="ic-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+            <svg class="ic-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <span>Pause</span>
+          </button>
         </div>
         <div class="hero-chip chip-a">
           <span class="dot" aria-hidden="true"></span>
@@ -697,29 +674,7 @@
 
 
 
-<script>
-/* Cracked-flame hero: gentle 3D tilt toward the pointer (desktop only) */
-(function(){var f=document.getElementById('heroFrame');if(!f||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(hover: none)').matches)return;var v=f.parentElement;v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg)'});v.addEventListener('pointerleave',function(){f.style.transform=''});f.style.transition='transform .35s ease-out'})();
-</script>
 <script src="/assets/site.25c9920365.js" defer></script>
-
 <script src="/assets/audit-popup.js" defer></script>
-<script>
-/* BG flame 3D parallax: bg, flame slices and logo move at different depths */
-(function(){var f=document.getElementById('heroFrame');if(!f||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var bg=f.querySelector('img'),logo=f.querySelector('.exact-logo'),slices=f.querySelectorAll('.flame-slice');
-var tx=0,ty=0,cx=0,cy=0;
-function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-if(bg)bg.style.translate=(-cx*14)+'px '+(-cy*10)+'px';
-if(logo)logo.style.translate=(cx*10)+'px '+(cy*7)+'px';
-slices.forEach(function(el,i){el.style.translate=(cx*(i?18:-18))+'px '+(-cy*12)+'px'});
-requestAnimationFrame(loop)}
-var v=f.parentElement;
-v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
-v.addEventListener('pointerleave',function(){tx=0;ty=0});
-/* gentle auto-drift so phone (no pointer) still shows depth */
-var t0=performance.now();setInterval(function(){if(window.matchMedia('(hover: none)').matches){var t=(performance.now()-t0)/1000;tx=Math.sin(t*.5)*.35;ty=Math.cos(t*.4)*.22}},80);
-loop()})();
-</script>
 </body>
 </html>
