@@ -179,7 +179,7 @@
 .hero-flame .hero-chip small{color:rgba(255,244,220,.88)}
 .hero-flame .hero-chip .dot{background:radial-gradient(circle at 35% 30%,#d9ffe2,#4ade80 55%,#16a34a);box-shadow:0 0 0 7px rgba(74,222,128,.18),0 0 18px rgba(74,222,128,.75),inset 0 1px 2px rgba(255,255,255,.8)}
 .hero-flame .chip-b .dot{background:radial-gradient(circle at 35% 30%,#fff7dd,#f5c86e 55%,#d9932c);box-shadow:0 0 0 7px rgba(245,200,110,.18),0 0 18px rgba(245,180,80,.8),inset 0 1px 2px rgba(255,255,255,.85)}
-#flameCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+#flameCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,170,60,.22))}
 .hero-flame .hero-frame::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -70px 90px rgba(0,0,0,.55),inset 0 40px 70px rgba(0,0,0,.35),inset 50px 0 80px rgba(0,0,0,.4),inset -50px 0 80px rgba(0,0,0,.4)}
 @media(max-width:620px){.hero-flame .hero-chip{backdrop-filter:blur(14px) saturate(1.6) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.12)}}
 /* Chips OUTSIDE the 3D frame (SAIF Dec 8): one above, one below */
@@ -275,7 +275,7 @@
         <div class="hero-frame" id="heroFrame">
           <img src="/assets/obsidian-cracked-flame.webp" alt="Cracked black obsidian monolith with golden flame and embers escaping from its cracks" width="1038" height="934" fetchpriority="high" decoding="async" />
           <canvas id="flameCanvas" aria-hidden="true"></canvas>
-          <span class="hero-logo-caption" aria-hidden="true">Cracked obsidian · Golden flame</span>
+          <span class="hero-logo-caption" aria-hidden="true">ObsidianHQ · drag to turn the logo</span>
         </div>
         <div class="hero-chip chip-a">
           <span class="dot" aria-hidden="true"></span>
@@ -693,45 +693,115 @@
 <script src="/assets/site.25c9920365.js" defer></script>
 
 <script>
-/* Volumetric 3D golden flame: teardrop particles with depth, rising from the cracks */
-(function(){var c=document.getElementById('flameCanvas');if(!c)return;var ctx=c.getContext('2d');
+/* BG + real 3D logo on top (SAIF Dec 8): cracked-obsidian image stays
+   as background; extruded hexagonal ObsidianHQ mark floats above it,
+   auto-turning, pointer/drag rotates it in true 3D (WebGL geometry). */
+(function(){var c=document.getElementById('flameCanvas');if(!c)return;
+var gl=c.getContext('webgl',{alpha:true,antialias:true,depth:true,stencil:false});
+if(!gl)return;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var W=0,H=0,dpr=1,parts=[],running=true,visible=true,px=0,py=0,tpx=0,tpy=0,t0=performance.now();
-/* teardrop flame sprite: white-gold core -> gold -> orange -> transparent */
-var spr=document.createElement('canvas');spr.width=64;spr.height=160;var s=spr.getContext('2d');
-var g=s.createRadialGradient(32,118,2,32,96,86);g.addColorStop(0,'rgba(255,252,235,1)');g.addColorStop(.22,'rgba(255,224,150,.95)');g.addColorStop(.48,'rgba(255,170,55,.72)');g.addColorStop(.75,'rgba(230,95,18,.30)');g.addColorStop(1,'rgba(180,50,5,0)');
-s.fillStyle=g;s.beginPath();s.moveTo(32,2);s.bezierCurveTo(52,52,62,88,58,118);s.bezierCurveTo(54,146,44,158,32,158);s.bezierCurveTo(20,158,10,146,6,118);s.bezierCurveTo(2,88,12,52,32,2);s.fill();
-/* crack spawn lines (fraction of frame): main diagonal + left crack */
-var cracks=[[.40,.60,.57,.90],[.28,.76,.42,.90],[.58,.72,.66,.90]];
-function spawn(p){var k=cracks[Math.random()<.62?0:(Math.random()<.6?1:2)],u=Math.pow(Math.random(),.7);
-p.x=k[0]+(k[2]-k[0])*u+(Math.random()-.5)*.035;p.y=k[1]+(k[3]-k[1])*u;
-p.z=Math.random()*2-1;p.life=0;p.max=1.4+Math.random()*1.5;p.seed=Math.random()*1000;
-p.vy=.16+Math.random()*.15;p.size=.038+Math.random()*.06;return p}
-function resize(){var r=c.parentElement.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.6);
-W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-var n=W<620?80:125;parts=[];for(var i=0;i<n;i++){var p=spawn({});p.life=Math.random()*p.max;parts.push(p)}}
-function frame(now){requestAnimationFrame(frame);if(!running||!visible||!W)return;
-var t=(now-t0)/1000,dt=Math.min(.05,frame._l?(now-frame._l)/1000:.016);frame._l=now;
-px+=(tpx-px)*.05;py+=(tpy-py)*.05;
-var camX=px+Math.sin(t*.45)*.012,camY=py+Math.cos(t*.38)*.008;
-ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
-for(var i=0;i<parts.length;i++){var p=parts[i];p.life+=dt;if(p.life>p.max)spawn(p);
-var u=p.life/p.max;p.y-=p.vy*dt*(1-u*.35);
-var sway=Math.sin(t*3.1+p.seed+u*7)*.018*u+Math.sin(t*7.3+p.seed*2)*.006*u;
-var depth=1+p.z*.38,x=(p.x+sway+camX*p.z)*W,y=(p.y+camY*p.z)*H;
-var w=p.size*W*depth*(0.55+u*.9),hgt=w*2.7*(1-u*.45);
-var a=Math.sin(Math.min(1,u*1.15)*Math.PI)*.26*(0.75+p.z*.25);
-ctx.save();ctx.translate(x,y);ctx.rotate(sway*7+Math.sin(t*5+p.seed)*.07*u);
-ctx.globalAlpha=Math.max(0,a);ctx.drawImage(spr,-w/2,-hgt,w,hgt);ctx.restore()}
-ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+var mobile=window.matchMedia('(max-width:620px)').matches;
+var VS=['attribute vec3 p;attribute vec3 n;attribute vec3 col;',
+'varying vec3 vN;varying vec3 vC;varying vec3 vW;uniform mat4 uMVP;uniform mat4 uM;',
+'void main(){vec4 w=uM*vec4(p,1.);vW=w.xyz;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*n;vC=col;',
+'gl_Position=uMVP*vec4(p,1.);}'].join('\n');
+var FS=['precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vW;',
+'void main(){vec3 N=normalize(vN);',
+'vec3 L=normalize(vec3(.55,.85,.75));vec3 V=normalize(vec3(0.,.2,4.)-vW);',
+'float dif=max(dot(N,L),0.);',
+'float spec=pow(max(dot(reflect(-L,N),V),0.),42.)*.85;',
+'float rim=pow(1.-max(dot(N,V),0.),3.)*.55;',
+'vec3 col=vC*(.34+.78*dif)+vec3(1.,.86,.58)*spec+vec3(.95,.66,.28)*rim;',
+'gl_FragColor=vec4(col,1.);}'].join('\n');
+function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);
+return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null}
+var pr=gl.createProgram(),a=sh(gl.VERTEX_SHADER,VS),b=sh(gl.FRAGMENT_SHADER,FS);
+if(!a||!b)return;gl.attachShader(pr,a);gl.attachShader(pr,b);gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+/* ---- geometry: extruded hex ring + inner pillar + gold orbit + shards ---- */
+var P=[],N=[],C=[];
+function tri(p1,p2,p3,col){var u=[p2[0]-p1[0],p2[1]-p1[1],p2[2]-p1[2]],
+v=[p3[0]-p1[0],p3[1]-p1[1],p3[2]-p1[2]];
+var n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+var l=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];
+[p1,p2,p3].forEach(function(p){P.push(p[0],p[1],p[2]);N.push(n[0],n[1],n[2]);C.push(col[0],col[1],col[2])})}
+function quad(p1,p2,p3,p4,col){tri(p1,p2,p3,col);tri(p1,p3,p4,col)}
+function hex(r){var pts=[];for(var i=0;i<6;i++){var t=Math.PI/2+i*Math.PI/3;
+pts.push([r*Math.cos(t),r*Math.sin(t)])}return pts}
+var O=hex(1),I=hex(.60),ZF=.19,ZB=-.19;
+/* front segment colours: graphite top, gold right/bottom-right, black left */
+var seg=[[.16,.16,.19],[.24,.24,.28],[.93,.70,.36],[.82,.57,.26],[.10,.10,.12],[.07,.07,.09]];
+for(var i=0;i<6;i++){var j=(i+1)%6;
+quad([O[i][0],O[i][1],ZF],[O[j][0],O[j][1],ZF],[I[j][0],I[j][1],ZF],[I[i][0],I[i][1],ZF],seg[i]);
+quad([O[j][0],O[j][1],ZB],[O[i][0],O[i][1],ZB],[I[i][0],I[i][1],ZB],[I[j][0],I[j][1],ZB],[.08,.08,.10]);
+quad([O[i][0],O[i][1],ZB],[O[j][0],O[j][1],ZB],[O[j][0],O[j][1],ZF],[O[i][0],O[i][1],ZF],
+i===1||i===2?[.98,.78,.42]:[.30,.24,.16]);
+quad([I[j][0],I[j][1],ZB],[I[i][0],I[i][1],ZB],[I[i][0],I[i][1],ZF],[I[j][0],I[j][1],ZF],
+i===1||i===2?[.85,.62,.30]:[.14,.12,.10])}
+/* inner pillar */
+var pil=[[-.23,-.56],[-.23,.04],[0,.34],[.23,.04],[.23,-.56]],PF=.15,PB=-.15;
+for(var k=1;k<pil.length-1;k++)
+tri([pil[0][0],pil[0][1],PF],[pil[k][0],pil[k][1],PF],[pil[k+1][0],pil[k+1][1],PF],[.09,.09,.11]);
+for(var m=0;m<pil.length;m++){var q=(m+1)%pil.length;
+quad([pil[m][0],pil[m][1],PB],[pil[q][0],pil[q][1],PB],[pil[q][0],pil[q][1],PF],[pil[m][0],pil[m][1],PF],
+m===1||m===2?[.95,.72,.38]:[.16,.15,.17])}
+/* gold orbit ring (tilted torus tube) */
+var SEG=84,RR=1.30,TUBE=.014,TILT=1.18;
+function ringPt(t,ph){var x=RR*Math.cos(t),y=RR*Math.sin(t);
+var yy=y*Math.cos(TILT),zz=y*Math.sin(TILT);
+return [x+Math.cos(ph)*TUBE,yy+Math.sin(ph)*TUBE*Math.cos(TILT),zz+Math.sin(ph)*TUBE*Math.sin(TILT)-.05]}
+for(var s2=0;s2<SEG;s2++){var t1=s2/SEG*Math.PI*2,t2=(s2+1)/SEG*Math.PI*2;
+quad(ringPt(t1,0),ringPt(t2,0),ringPt(t2,Math.PI),ringPt(t1,Math.PI),[1.,.80,.44]);
+quad(ringPt(t1,Math.PI),ringPt(t2,Math.PI),ringPt(t2,Math.PI*2),ringPt(t1,Math.PI*2),[.88,.64,.30])}
+/* floating obsidian shards */
+var shards=[[-1.45,.55,-.3,.16],[1.5,.75,-.45,.13],[-1.3,-.55,-.2,.11],[1.42,-.4,-.35,.15],[.9,1.25,-.6,.09]];
+shards.forEach(function(s3,idx){var cx=s3[0],cy=s3[1],cz=s3[2],r=s3[3];
+var v=[[cx,cy+r,cz],[cx-r,cy-r*.7,cz+r*.4],[cx+r,cy-r*.7,cz+r*.4],[cx,cy-r*.4,cz-r]];
+var cols=[[.10,.10,.12],[.85,.62,.30],[.16,.15,.17],[.22,.20,.20]];
+[[0,1,2],[0,3,1],[0,2,3],[1,3,2]].forEach(function(f,fi){tri(v[f[0]],v[f[1]],v[f[2]],cols[(fi+idx)%4])})});
+function buf(data){var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return bf}
+var bP=buf(P),bN=buf(N),bC=buf(C),count=P.length/3;
+function bind(name,bf){var l=gl.getAttribLocation(pr,name);gl.bindBuffer(gl.ARRAY_BUFFER,bf);
+gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)}
+/* ---- matrices ---- */
+function persp(fov,asp,n,f){var t=1/Math.tan(fov/2);
+return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0]}
+function mul(A,B){var o=new Array(16);for(var c2=0;c2<4;c2++)for(var r=0;r<4;r++){
+o[c2*4+r]=A[r]*B[c2*4]+A[4+r]*B[c2*4+1]+A[8+r]*B[c2*4+2]+A[12+r]*B[c2*4+3]}return o}
+function model(rx,ry,bob,scale){var cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);
+var RX=[1,0,0,0, 0,cx,sx,0, 0,-sx,cx,0, 0,0,0,1];
+var RY=[cy,0,-sy,0, 0,1,0,0, sy,0,cy,0, 0,0,0,1];
+var S=[scale,0,0,0, 0,scale,0,0, 0,0,scale,0, 0,.46+bob,-3.1,1];
+return mul(S,mul(RY,RX))}
+var W=0,H=0,running=true,visible=true,t0=performance.now();
+var rotX=.10,rotY=-.35,tRotX=.10,tRotY=-.35;
+function resize(){var r=c.parentElement.getBoundingClientRect();
+var dpr=Math.min(window.devicePixelRatio||1,mobile?1.6:2);
+W=Math.max(2,Math.round(r.width*dpr));H=Math.max(2,Math.round(r.height*dpr));
+c.width=W;c.height=H;gl.viewport(0,0,W,H)}
+function draw(now){var t=(now-t0)/1000;
+rotX+=(tRotX-rotX)*.05;rotY+=(tRotY-rotY)*.05;
+var autoY=Math.sin(t*.55)*.55,autoX=Math.sin(t*.4)*.10;
+var bob=Math.sin(t*1.1)*.045;
+var M=model(rotX+autoX,rotY+autoY,bob,mobile?.60:.64);
+var MVP=mul(persp(.66,W/H,.1,20),M);
+gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+bind('p',bP);bind('n',bN);bind('col',bC);
+gl.uniformMatrix4fv(gl.getUniformLocation(pr,'uMVP'),false,MVP);
+gl.uniformMatrix4fv(gl.getUniformLocation(pr,'uM'),false,M);
+gl.drawArrays(gl.TRIANGLES,0,count)}
+function frame(now){requestAnimationFrame(frame);if(!running||!visible||!W)return;draw(now)}
 resize();window.addEventListener('resize',resize);
 var v=c.parentElement.parentElement;
-v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();tpx=((e.clientX-r.left)/r.width-.5)*.07;tpy=((e.clientY-r.top)/r.height-.5)*.05});
-v.addEventListener('pointerleave',function(){tpx=0;tpy=0});
+v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();
+tRotY=((e.clientX-r.left)/r.width-.5)*1.5;
+tRotX=.10-((e.clientY-r.top)/r.height-.5)*.7});
+v.addEventListener('pointerleave',function(){tRotY=-.35;tRotX=.10});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(c);
 document.addEventListener('visibilitychange',function(){running=!document.hidden});
-if(reduced){/* one static flame frame */frame._l=0;requestAnimationFrame(function(n){visible=true;frame(n);running=false})}
-else requestAnimationFrame(frame)})();
+if(reduced){draw(t0+3000)}else requestAnimationFrame(frame)})();
 </script>
 <script src="/assets/audit-popup.js" defer></script>
 </body>
