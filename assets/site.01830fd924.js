@@ -12,10 +12,10 @@
         .then(function(res){
           if (res && res.ok) return res;
           // Fallback: direct to the inbox relay from the browser (real referer)
-          return fetch('https://formsubmit.co/ajax/hello@obsidianhq.studio', {
+          return fetch('https://api.web3forms.com/submit', {
             method:'POST', keepalive:true,
             headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body: JSON.stringify({_subject:subject, _template:'table', _captcha:'false', form:kind, message:text})
+            body: JSON.stringify({access_key:'4cb00e0f-7c56-4254-bb9e-3cd9a4a39164', subject:subject, from_name:'ObsidianHQ Website', form:kind, message:text})
           }).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
             .then(function(d){
               var ok = d && (d.success === true || d.success === 'true');
@@ -1482,7 +1482,11 @@
       }
       err.classList.remove('show');
       last = built;
-      if (window.__obsSave) window.__obsSave(opts.form, built.subject, built.text);
+      var okEl=document.getElementById(opts.ok);
+      if(okEl){okEl.textContent='Saving your request…';}
+      if (window.__obsSave) window.__obsSave(opts.form, built.subject, built.text).then(function(res){
+        if(okEl) okEl.textContent=(res&&res.ok)?'Your request is saved to our inbox. WhatsApp should now open with it filled in — just press send there too. We confirm the exact time within 24 hours. If WhatsApp did not open, use one of these instead:':'We could not save it to our inbox just now — please press send on WhatsApp (it should be open, filled in) or use one of these instead, so nothing is lost:';
+      });
       var waBtn = document.getElementById(opts.wa);
       if (waBtn) waBtn.href = waUrl(built.text);
       var mailBtn = document.getElementById(opts.mail);
