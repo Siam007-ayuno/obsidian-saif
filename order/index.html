@@ -254,6 +254,7 @@
 <div class="so-pkgs" id="soPkgs">
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Landing Pilot — $80" data-price="80"><span><b>Landing Pilot</b><small>One premium page</small></span></span><span class="so-price">$80</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Standard Business Website — $250" data-price="250" checked><span><b>Standard</b><small>Complete business website</small></span></span><span class="so-price">$250</span></label>
+<label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Shopify Store — $250 (was $350, up to 50 products)" data-price="250"><span><b>Shopify Store</b><small>Own online store · up to 50 products · domain + Shopify plan separate</small></span></span><span class="so-price"><s style="opacity:.55;font-size:.7em;margin-right:6px">$350</s>$250</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Premium Website — $450" data-price="450"><span><b>Premium</b><small>Website + chatbot + SEO setup</small></span></span><span class="so-price">$450</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="SEO Growth — $99" data-price="99"><span><b>SEO Growth</b><small>SEO + Google Business Profile fix</small></span></span><span class="so-price">$99</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Elite 3D Website — $2,999" data-price="2999"><span><b>Elite</b><small>Immersive 3D website</small></span></span><span class="so-price">$2,999</span></label>
@@ -274,7 +275,7 @@
 </div></div>
 <script>
 (function(){
-var map={pilot:0,standard:1,premium:2,seo:3,elite:4};
+var map={pilot:0,standard:1,shopify:2,premium:3,seo:4,elite:5};
 var q=new URLSearchParams(location.search).get('pkg');
 var radios=document.querySelectorAll('#soPkgs input[name=pkg]');
 if(q&&map[q]!==undefined)radios[map[q]].checked=true;
