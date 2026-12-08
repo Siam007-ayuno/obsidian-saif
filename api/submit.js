@@ -35,7 +35,10 @@ module.exports = async (req, res) => {
   if (rateLimited(ip)) return res.status(429).json({ ok: false });
 
   try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
     const r = await fetch('https://formsubmit.co/ajax/hello@obsidianhq.studio', {
+      signal: ctrl.signal,
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -50,10 +53,11 @@ module.exports = async (req, res) => {
         message: text
       })
     });
+    clearTimeout(timer);
     const data = await r.json().catch(() => ({}));
     const ok = data && (data.success === true || data.success === 'true');
     const activation = !ok && /activation/i.test(String(data && data.message || ''));
-    return res.status(ok ? 200 : 202).json({ ok: !!ok, activation: !!activation });
+    return res.status(ok ? 200 : 202).json({ ok: !!ok, activation: !!activation, upstream: String(data && data.message || '').slice(0, 200) });
   } catch (e) {
     return res.status(502).json({ ok: false });
   }

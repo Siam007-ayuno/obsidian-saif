@@ -249,7 +249,15 @@
           </div>
           <div class="field"><span>Your time zone</span><input type="text" id="bookTz" placeholder="e.g. Europe/Tirane, Europe/London, Asia/Dhaka" /></div>
           <div class="field"><span>Email or WhatsApp number</span><input type="text" id="bookContact" placeholder="So we can confirm the exact time" autocomplete="email" /></div>
-          <div class="field"><span>What should we look at before the call? (optional)</span><textarea id="bookNote" placeholder="Your website, Instagram, Google profile, or the problem you want solved"></textarea></div>
+          <div class="field"><span>What should we look at before the call? (optional)</span><textarea id="bookNote" placeholder="Your website, Instagram, Google profile, or the problem you want solved"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+              <button type="button" class="btn btn-ghost btn-sm" data-voice-for="bookNote" data-voice-status="bookVoiceMsg">🎙 Speak instead</button>
+              <select data-voice-lang aria-label="Voice language" style="width:auto;padding:8px 10px;border-radius:10px">
+                <option value="en-US">English</option>
+                <option value="bn-BD">বাংলা (Bangla)</option>
+              </select>
+              <span class="copied" id="bookVoiceMsg" aria-live="polite"></span>
+            </div></div>
           <button class="btn btn-gold" type="submit" style="width:100%">Request this call on WhatsApp</button>
           <div class="form-ok" id="bookOk">Your request is saved to our inbox. WhatsApp should now open with it filled in — just press send there too. We confirm the exact time within 24 hours. If WhatsApp did not open, use one of these instead:</div>
           <div class="form-alt" id="bookAlt">
@@ -379,6 +387,6 @@
 
 
 
-<script src="/assets/site.295c07f5f1.js" defer></script>
+<script src="/assets/site.694af1702a.js" defer></script>
 </body>
 </html>
