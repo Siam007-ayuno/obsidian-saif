@@ -1929,3 +1929,20 @@ header{--ink:#f4f1ea;--ink-2:#ddd6c7;--muted:#c9c4b8;--gold:#dcb26e;--gold-2:#f0
 /* Fixed chrome gets its own compositor layer so page scroll does
    not repaint it. */
 header,.chat-fab,.wa-fab,body::before,body::after{transform:translateZ(0)}
+
+  /* PC FIX (SAIF Dec 9): desktop panel wider/taller, conversation text
+     always visible — orb/chips/call bar must not cover messages. */
+  .chat-body{flex:1 1 auto;min-height:200px;overflow-y:auto;overscroll-behavior:contain}
+  .chat-body .msg{max-width:92%;line-height:1.55;overflow-wrap:break-word}
+  .chat-chips{max-height:92px}
+  @media (min-width:900px){
+    .chat-panel{width:470px;height:min(780px,calc(100dvh - 36px))}
+    .chat-body{min-height:300px;padding:16px 16px 12px}
+    .chat-body .msg{font-size:15px}
+    .chat-chips{max-height:84px}
+  }
+  @media (max-width:620px){
+    .chat-panel{height:min(600px,calc(100dvh - 90px))}
+    .chat-body{min-height:180px}
+    .chat-chips{max-height:84px}
+  }

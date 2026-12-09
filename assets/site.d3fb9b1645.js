@@ -431,7 +431,7 @@
     redesign: "A redesign is our favourite kind of project — because the before/after sells itself.\n\nWe audit what you have: design, speed, search visibility, and whether every button actually works (you'd be surprised). Then we rebuild what matters and keep what already earns its place. Our Mahi International rebuild took a basic supplier site to a premium deep-teal and amber design where enquiries land straight on WhatsApp.\n\nYour customers judge you in ten seconds. Let's make those ten seconds count."
   };
 
-  function scrollDown(){ body.scrollTop = body.scrollHeight; }
+  function scrollDown(){ requestAnimationFrame(function(){ body.scrollTop = body.scrollHeight; setTimeout(function(){ body.scrollTop = body.scrollHeight; },60); }); }
   function addMsg(html, who){
     if (who === 'user') {
       var d = document.createElement('div');
@@ -487,7 +487,7 @@
   }
   function setChips(list){
     chipsBox.innerHTML = '';
-    list.forEach(function(label){
+    list.slice(0,6).forEach(function(label){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
@@ -533,10 +533,29 @@
   }
 
   function handleUser(text){
+    window.__obsLastUser = text;
     addMsg(text, 'user');
     setChips([]);
     if (window.__obsNavHandle && window.__obsNavHandle(text)) return;
     var t = text.toLowerCase().trim();
+
+    /* Bangla / Roman Bangla -> Bangla text answer (SAIF Dec 9 PC feedback).
+       Voice summary already localised via tpl(); text now matches. */
+    var __det = window.__obsDetectLang ? window.__obsDetectLang(text) : null;
+    if (__det === 'bn-BD') {
+      var BN_CHIPS = ['দাম কত?','সার্ভিস কী কী?','কতদিন লাগবে?','Free audit'];
+      if (/(shopify|শপিফাই|online store|অনলাইন (স্টোর|দোকান)|dokan|store lagbe)/.test(t)) { botSay("<strong>Shopify Store — $250</strong> (আগে $350): আপনার নিজের অনলাইন স্টোর, <strong>৫০টি পর্যন্ত প্রোডাক্ট</strong> আপলোডসহ, প্রিমিয়াম থিম কাস্টমাইজ, পেমেন্ট + শিপিং সেটআপ, ডোমেইন কানেকশন, WhatsApp বাটন, বেসিক SEO আর হ্যান্ডওভার ট্রেনিং। ডোমেইন আর Shopify মাসিক প্ল্যান আলাদা, আপনার নামে থাকবে। Standard, Shopify, Premium-এ multi-language voice assistant <strong>free</strong>।", BN_CHIPS, true, 700, true); return; }
+      if (/(seo|এসইও|google|গুগল)/.test(t)) { botSay("<strong>SEO Growth — এককালীন $99</strong>: পুরো অডিট, ১০টি পর্যন্ত পেজের অন-পেজ ফিক্স, টাইটেল ও মেটা ডেসক্রিপশন, Search Console + sitemap সেটআপ, ১টি Google Business Profile সেটআপ/ফিক্স, স্পিড কুইক উইন আর ৩০ দিনের র‍্যাংকিং চেক। কোনো মাসিক কন্ট্রাক্ট নেই।", BN_CHIPS, true, 700); return; }
+      if (/(audit|অডিট|free|ফ্রি)/.test(t)) { botSay("<strong>Free Website &amp; Business Audit — $0</strong>: স্পিড, মোবাইল, SEO বেসিক, Google উপস্থিতি আর এনকোয়ারি ফ্লো চেক করে <strong>সেরা ৫টি ফিক্স</strong> ২৪–৪৮ ঘণ্টায় পাঠিয়ে দিই। কোনো বাধ্যবাধকতা নেই।", BN_CHIPS, true, 700, true); return; }
+      if (/(book|বুক|call|কল|kotha bolte|কথা বলতে)/.test(t)) { botSay("অবশ্যই। <strong>Free discovery call</strong> বুক করতে পারেন — ১৫–৩০ মিনিট, কোনো চাপ নেই। Booking page-এ আপনার সুবিধামতো সময় দিন, আমরা ২৪ ঘণ্টার মধ্যে ব্যক্তিগতভাবে কনফার্ম করব। অথবা WhatsApp-এ সরাসরি Saif-এর সাথে কথা বলুন।", BN_CHIPS, true, 700, true); return; }
+      if (/(order|অর্ডার|kinte|কিনতে|payment|পেমেন্ট|pay)/.test(t)) { botSay("অর্ডার সহজ: Order page-এ প্যাকেজ বেছে ছোট্ট brief পাঠান। <strong>Free discovery call</strong> আর <strong>২৪–৪৮ ঘণ্টায় লিখিত quote</strong> পাবেন। শুরুতে deposit, বাকি টাকা শুধু launch-এর পর। Direct deposit <strong>Payoneer</strong>-এ, invoiceসহ payment request পাঠাই।", BN_CHIPS, true, 700, true); return; }
+      if (/(kotodin|কতদিন|somoy|সময়|kobe|কবে|timeline|din lagbe)/.test(t)) { botSay("সময় লাগে: <strong>Landing Pilot $80 — ৩ দিন</strong>, <strong>Standard $250 — ৬ দিন</strong>, <strong>Premium $450 — ১০ দিন</strong>, <strong>Elite $2,999 — ২১ দিন</strong>। Shopify Store-এর সময় প্রোডাক্ট ও কনটেন্ট অনুযায়ী শুরুর আগেই লিখিতভাবে ঠিক হয়।", BN_CHIPS, true, 700); return; }
+      if (/(dam|দাম|koto|কত|price|cost|package|প্যাকেজ|taka|টাকা)/.test(t)) { botSay("আমাদের দাম পরিষ্কার: <strong>Landing Pilot — $80</strong> (এক পেজ, ৩ দিন), <strong>Standard — $250</strong> (৬ দিন, voice assistant free), <strong>Shopify Store — $250</strong> (আগে $350, ৫০টি পর্যন্ত প্রোডাক্ট), <strong>SEO Growth — এককালীন $99</strong>, <strong>Premium — $450</strong> (১০ দিন), <strong>Elite — $2,999</strong>। শুরুতে deposit, বাকি শুধু launch-এর পর। কোনটা আপনার ব্যবসার জন্য ঠিক মনে হয়?", BN_CHIPS, true, 700, true); return; }
+      if (/(service|সার্ভিস|seba|সেবা|ki ki|কী কী|koren|করেন|banan|বানান)/.test(t)) { botSay("আমরা বানাই: <strong>Business Website</strong> — প্রিমিয়াম কোম্পানি সাইট, <strong>Shopify Store — $250</strong> — নিজের অনলাইন স্টোর, <strong>Web App ও Software</strong> — ক্যালকুলেটর, ড্যাশবোর্ড, বুকিং টুল, আর <strong>SEO ও Speed</strong> — যাতে Google থেকে ক্রেতা আসে। কোনটা আপনার দরকারের কাছাকাছি?", BN_CHIPS, true, 700); return; }
+      if (/(website|ওয়েবসাইট|site|সাইট|lagbe|লাগবে|chai|চাই)/.test(t)) { botSay("খুব ভালো সিদ্ধান্ত। আপনার ব্যবসার জন্য প্রিমিয়াম কাস্টম ওয়েবসাইট বানিয়ে দেব — মোবাইল-ফার্স্ট, WhatsApp বাটন, SEO structureসহ। <strong>Standard $250</strong> (৬ দিন) বেশিরভাগ ব্যবসার পছন্দ, ছোট করে শুরু করতে চাইলে <strong>Landing Pilot $80</strong> (এক পেজ, ৩ দিন)। আপনার ব্যবসা কী বিক্রি করে, এক লাইনে বলুন তো?", BN_CHIPS, true, 700, true); return; }
+      botSay("আমি Obsi, ObsidianHQ-এর voice assistant। <strong>ওয়েবসাইট, Shopify স্টোর, SEO, দাম বা সময়</strong> — কোনটা জানতে চান? বাংলায়ই বলুন, আমি বাংলায় উত্তর দেব।", BN_CHIPS, false, 650);
+      return;
+    }
 
     // If we're waiting for the business description, capture it
     if (askedBusiness && !lead.business && text !== 'Start my brief' && text !== 'Free audit' && !needFromText(text) && !/(cost|price|long|process|work|hi|hello|thanks|elite|flagship|3d|expensive|already|health|free|audit|whatsapp|human|bot|revision|hosting|domain|chatbot|payment|deposit|guarantee|industr|concept|sdlc|own)/.test(t) && text.length > 2) {
@@ -593,7 +612,7 @@
       botSay(KB.elite, ['What does it cost?','Start my brief'], true, 800);
       return;
     }
-    if (/(cost|price|charge|budget|quote|koto|taka|rate)/.test(t)) {
+    if (/(cost|price|charge|budget|quote|koto|dam|taka|rate|দাম|কত)/.test(t)) {
       botSay(KB.price, ['How long does it take?','Care plans','Start my brief'], true, 800, true);
       return;
     }
@@ -760,7 +779,7 @@
        plain). greet/price/services/shopify/seo/timeline/other */
     var T = {
       en:{greet:'Hello, I\'m Obsi, your ObsidianHQ voice assistant. I\'ll guide you on this journey. What do you need: a website, a Shopify store, SEO, or our prices?',price:'Our prices: Landing Pilot 80 dollars, Standard website 250, Shopify Store 250, Premium 450, SEO Growth 99 one-time, and Elite 2,999. Full detail is in the text above.',services:'We build premium business websites, Shopify stores and SEO growth. Detail is in the text above.',shopify:'Our Shopify Store is 250 dollars, up to 50 products, with payment, shipping, domain connection, WhatsApp button and handover training.',seo:'SEO Growth is 99 dollars one-time: technical fixes, on-page optimisation and Google Business Profile setup.',time:'Most websites take about a week from brief to launch. Detail is in the text above.',other:'I have answered in the text above. Ask me about services, prices, Shopify, SEO or timelines.',book:'You can book a free call with Saif, our founder. I can take you to the booking page now.',order:'Ordering is simple. Choose your package, tell us about your business, and we send a payment request with an invoice.',audit:'Our free audit gives you the top fixes for your website and business, within twenty-four to forty-eight hours, with no obligation.',still:'Are you still there? Ask me about services or prices, or tap End call.',bye:'Thank you for calling ObsidianHQ. Goodbye.'},
-      bn:{greet:'হ্যালো, আমি Obsi, আপনার ObsidianHQ ভয়েস অ্যাসিস্ট্যান্ট। এই যাত্রায় আমি আপনাকে গাইড করব। আপনার কী দরকার: ওয়েবসাইট, Shopify স্টোর, SEO, নাকি আমাদের দাম?',price:'আমাদের দাম: ল্যান্ডিং পাইলট ৮০ ডলার, স্ট্যান্ডার্ড ওয়েবসাইট ২৫০, শপিফাই স্টোর ২৫০, প্রিমিয়াম ৪৫০, এসইও গ্রোথ এককালীন ৯৯, আর এলিট ২,৯৯৯ ডলার। বিস্তারিত উপরের লেখায় আছে।',services:'আমরা প্রিমিয়াম বিজনেস ওয়েবসাইট, শপিফাই স্টোর আর এসইও গ্রোথ বানাই। বিস্তারিত উপরের লেখায় আছে।',shopify:'শপিফাই স্টোর ২৫০ ডলার, ৫০টি পর্যন্ত প্রোডাক্ট, পেমেন্ট, শিপিং, ডোমেইন কানেকশন, হোয়াটসঅ্যাপ বাটন আর হ্যান্ডওভার ট্রেনিংসহ।',seo:'এসইও গ্রোথ এককালীন ৯৯ ডলার: টেকনিক্যাল ফিক্স, অন-পেজ অপ্টিমাইজেশন আর গুগল বিজনেস প্রোফাইল সেটআপ।',time:'বেশিরভাগ ওয়েবসাইট ব্রিফ থেকে লঞ্চ পর্যন্ত প্রায় এক সপ্তাহ লাগে।',other:'উত্তর উপরের লেখায় দিয়েছি। সার্ভিস, দাম, শপিফাই, এসইও বা সময় নিয়ে জিজ্ঞেস করুন।',still:'আপনি কি এখনো আছেন? সার্ভিস বা দাম নিয়ে জিজ্ঞেস করুন, অথবা কল শেষ করুন।',bye:'ObsidianHQ-তে কল করার জন্য ধন্যবাদ। বিদায়।'},
+      bn:{greet:'হ্যালো, আমি Obsi, আপনার ObsidianHQ ভয়েস অ্যাসিস্ট্যান্ট। এই যাত্রায় আমি আপনাকে গাইড করব। আপনার কী দরকার: ওয়েবসাইট, Shopify স্টোর, SEO, নাকি আমাদের দাম?',price:'আমাদের দাম: ল্যান্ডিং পাইলট ৮০ ডলার, স্ট্যান্ডার্ড ওয়েবসাইট ২৫০, শপিফাই স্টোর ২৫০, প্রিমিয়াম ৪৫০, এসইও গ্রোথ এককালীন ৯৯, আর এলিট ২,৯৯৯ ডলার। বিস্তারিত উপরের লেখায় আছে।',services:'আমরা প্রিমিয়াম বিজনেস ওয়েবসাইট, শপিফাই স্টোর আর এসইও গ্রোথ বানাই। বিস্তারিত উপরের লেখায় আছে।',shopify:'শপিফাই স্টোর ২৫০ ডলার, ৫০টি পর্যন্ত প্রোডাক্ট, পেমেন্ট, শিপিং, ডোমেইন কানেকশন, হোয়াটসঅ্যাপ বাটন আর হ্যান্ডওভার ট্রেনিংসহ।',seo:'এসইও গ্রোথ এককালীন ৯৯ ডলার: টেকনিক্যাল ফিক্স, অন-পেজ অপ্টিমাইজেশন আর গুগল বিজনেস প্রোফাইল সেটআপ।',time:'বেশিরভাগ ওয়েবসাইট ব্রিফ থেকে লঞ্চ পর্যন্ত প্রায় এক সপ্তাহ লাগে।',other:'উত্তর উপরের লেখায় দিয়েছি। সার্ভিস, দাম, শপিফাই, এসইও বা সময় নিয়ে জিজ্ঞেস করুন।',book:'আপনি Saif-এর সাথে free call বুক করতে পারেন। আমি এখনই booking page-এ নিয়ে যেতে পারি।',order:'অর্ডার সহজ। প্যাকেজ বেছে ব্যবসার কথা বলুন, আমরা invoiceসহ payment request পাঠাব।',audit:'আমাদের free audit-এ ওয়েবসাইট ও ব্যবসার সেরা ফিক্সগুলো ২৪ থেকে ৪৮ ঘণ্টায় পাবেন, কোনো বাধ্যবাধকতা ছাড়াই।',still:'আপনি কি এখনো আছেন? সার্ভিস বা দাম নিয়ে জিজ্ঞেস করুন, অথবা কল শেষ করুন।',bye:'ObsidianHQ-তে কল করার জন্য ধন্যবাদ। বিদায়।'},
       hi:{greet:'नमस्ते, मैं Obsi हूँ, आपका ObsidianHQ वॉइस असिस्टेंट। इस सफ़र में मैं आपकी मदद करूँगा। आपको क्या चाहिए: वेबसाइट, Shopify स्टोर, SEO या हमारी कीमतें?',price:'हमारी कीमतें: लैंडिंग पायलट 80 डॉलर, स्टैंडर्ड वेबसाइट 250, Shopify स्टोर 250, प्रीमियम 450, SEO ग्रोथ एक बार 99, और एलीट 2,999 डॉलर।',services:'हम प्रीमियम बिज़नेस वेबसाइट, Shopify स्टोर और SEO बनाते हैं।',shopify:'Shopify स्टोर 250 डॉलर है, 50 प्रोडक्ट तक, पेमेंट, शिपिंग, डोमेन कनेक्शन और WhatsApp बटन के साथ।',seo:'SEO ग्रोथ एक बार 99 डॉलर है।',time:'ज़्यादातर वेबसाइट करीब एक हफ़्ते में तैयार होती हैं।',other:'जवाब ऊपर टेक्स्ट में दिया है।'},
       ur:{greet:'ہیلو، میں Obsi ہوں، آپ کا ObsidianHQ وائس اسسٹنٹ۔ اس سفر میں میں آپ کی رہنمائی کروں گا۔ آپ کو کیا چاہیے: ویب سائٹ، Shopify اسٹور، SEO یا ہماری قیمتیں؟',price:'ہماری قیمتیں: لینڈنگ پائلٹ 80 ڈالر، اسٹینڈرڈ ویب سائٹ 250، Shopify اسٹور 250، پریمیم 450، SEO گروتھ ایک بار 99، اور ایلیٹ 2,999 ڈالر۔',services:'ہم پریمیم بزنس ویب سائٹس، Shopify اسٹورز اور SEO بناتے ہیں۔',shopify:'Shopify اسٹور 250 ڈالر ہے، 50 پروڈکٹس تک۔',seo:'SEO گروتھ ایک بار 99 ڈالر ہے۔',time:'زیادہ تر ویب سائٹس تقریباً ایک ہفتے میں تیار ہوتی ہیں۔',other:'جواب اوپر متن میں دیا ہے۔'},
       ar:{greet:'مرحبًا، أنا Obsi، مساعد ObsidianHQ الصوتي. سأرشدك في هذه الرحلة. ماذا تحتاج: موقعًا إلكترونيًا، متجر Shopify، سيو، أم أسعارنا؟',price:'أسعارنا: لاندينغ بايلوت 80 دولارًا، الموقع القياسي 250، متجر شوبيفاي 250، بريميوم 450، نمو السيو 99 مرة واحدة، وإليت 2,999 دولارًا.',services:'نبني مواقع أعمال احترافية ومتاجر شوبيفاي ونمو سيو.',shopify:'متجر شوبيفاي 250 دولارًا، حتى 50 منتجًا، مع الدفع والشحن وربط النطاق وزر واتساب.',seo:'نمو السيو 99 دولارًا مرة واحدة.',time:'تستغرق معظم المواقع حوالي أسبوع.',other:'أجبت في النص أعلاه.'},
@@ -795,39 +814,65 @@
        misheard once; detection fixes it from the first clear words,
        and a tiny manual override stays in the corner. */
     function detectLang(text){
-      var t = ' ' + String(text||'').toLowerCase() + ' ';
+      var t = ' ' + String(text||'').toLowerCase().replace(/[?!.,;:()"]/g,' ') + ' ';
       if (/[\u0980-\u09FF]/.test(t)) return 'bn-BD';
       if (/[\u0900-\u097F]/.test(t)) return 'hi-IN';
       if (/[\u0600-\u06FF]/.test(t)) return /(\u06BE|\u06D2|\u0679|\u0688|\u0691)/.test(t) ? 'ur-PK' : 'ar-SA';
-      if (/[\u4E00-\u9FFF]/.test(t) && /[\u3040-\u30FF]/.test(t)) return 'ja-JP';
       if (/[\u3040-\u30FF]/.test(t)) return 'ja-JP';
       if (/[\uAC00-\uD7AF]/.test(t)) return 'ko-KR';
       if (/[\u4E00-\u9FFF]/.test(t)) return 'zh-CN';
       if (/[\u0400-\u04FF]/.test(t)) return 'ru-RU';
       if (/[\u0370-\u03FF]/.test(t)) return 'el-GR';
-      var STOP = {
-        'es-ES':' el la los las una unos quiero necesito precio cuánto cuesta hola gracias para mi negocio ',
-        'fr-FR':' le la les une des je veux prix combien coûte bonjour merci pour mon entreprise ',
-        'de-DE':' der die das ein eine ich möchte preis wie viel kostet hallo danke für mein unternehmen ',
-        'pt-PT':' o a os as um uma quero preço quanto custa olá obrigado para meu negócio ',
-        'it-IT':' il lo la gli una voglio prezzo quanto costa ciao grazie per la mia attività ',
-        'sq-AL':' unë dua çmim sa kushton përshëndetje faleminderit për biznesin tim ',
-        'nl-NL':' de het een ik wil prijs hoeveel kost hallo bedankt voor mijn bedrijf ',
-        'tr-TR':' bir ben istiyorum fiyat ne kadar merhaba teşekkürler işletmem için ',
-        'id-ID':' saya ingin harga berapa halo terima kasih untuk bisnis saya ',
-        'ms-MY':' saya mahu harga berapa hai terima kasih untuk perniagaan saya ',
-        'pl-PL':' ja chcę cena ile kosztuje cześć dziękuję dla mojej firmy ',
-        'sv-SE':' jag vill pris hur mycket kostar hej tack för mitt företag ',
-        'en-US':' the a an i want price how much cost hello thanks for my business website '
+      /* Weighted: strong intent phrases 3, distinctive words 2,
+         common stopwords 1. Roman transliteration included so
+         "dam koto / website lagbe / kivabe hobe" detects Bangla. */
+      var LEX = {
+        'bn-BD':{s:'dam koto|koto dam|website lagbe|site lagbe|store lagbe|kivabe hobe|kivabe korbo|amar business|apnar service|service ki|ki ki service|kotodin lagbe|order korte|book korte|kotha bolte chai|niye jao|dekhao amake|page e niye|dokan er jonno',w:'dam koto lagbe kivabe amar apnar chai bolen janaben ache hobe korbo koren banan dokan somoy kotodin dhonnobad assalamu',c:'na to ar ekta ami apni ki'},
+        'hi-IN':{s:'kitna hai|mujhe chahiye|website chahiye|kaise hoga|daam kya|price kya hai|meri dukaan|order karna',w:'kitna mujhe chahiye kaise daam dukaan namaste dhanyavaad mera meri aap',c:'hai ka ki mein'},
+        'ur-PK':{s:'kitni hai|mujhe chahiye|website chahiye|kaise hoga|qeemat kya|meri dukaan',w:'qeemat kitni shukriya mera meri aap dukaan',c:'hai ka ki mein'},
+        'ar-SA':{s:'kam as-sir|uridu mawqi|kaifa yumkin',w:'kam uridu shukran marhaban',c:''},
+        'es-ES':{s:'cuánto cuesta|cuanto cuesta|quiero un sitio|necesito una tienda|precio de',w:'quiero necesito cuánto cuesta hola gracias precio tienda negocio',c:'el la los las una para mi'},
+        'fr-FR':{s:'combien coûte|combien coute|je veux un site|prix de',w:'veux combien coûte bonjour merci prix boutique entreprise',c:'le la les une des pour mon'},
+        'de-DE':{s:'wie viel kostet|ich möchte eine website|preis für',w:'möchte preis kostet hallo danke unternehmen website',c:'der die das ein eine ich für mein'},
+        'pt-PT':{s:'quanto custa|quero um site|preciso de uma loja|preço de',w:'quero quanto custa olá obrigado preço loja negócio',c:'o a os as um uma para meu'},
+        'it-IT':{s:'quanto costa|voglio un sito|prezzo di',w:'voglio quanto costa ciao grazie prezzo negozio attività',c:'il lo la gli una per mia'},
+        'sq-AL':{s:'sa kushton|dua një faqe|çmimi i|faqe interneti',w:'dua kushton përshëndetje faleminderit çmim dyqan biznesin',c:'unë për tim'},
+        'el-GR':{s:'poso kostizei|thelo istoselida',w:'thelo poso efharisto kalimera',c:''},
+        'nl-NL':{s:'hoeveel kost|ik wil een website|prijs van',w:'wil prijs kost hallo bedankt bedrijf winkel',c:'de het een ik voor mijn'},
+        'ru-RU':{s:'skolko stoit|mne nuzhen sait',w:'skolko spasibo zdravstvuyte',c:''},
+        'tr-TR':{s:'ne kadar|web sitesi istiyorum|fiyatı ne',w:'istiyorum fiyat kadar merhaba teşekkürler işletmem mağaza',c:'bir ben için'},
+        'id-ID':{s:'berapa harga|harga berapa|saya ingin website|toko online',w:'saya ingin harga berapa halo terima kasih bisnis toko',c:'untuk'},
+        'ms-MY':{s:'harga berapa|saya mahu laman|kedai online',w:'saya mahu harga berapa hai terima kasih perniagaan kedai',c:'untuk'},
+        'pl-PL':{s:'ile kosztuje|chcę stronę|cena za',w:'chcę cena kosztuje cześć dziękuję firmy sklep',c:'ja dla mojej'},
+        'sv-SE':{s:'hur mycket kostar|jag vill ha en webbplats|pris för',w:'vill pris kostar hej tack företag butik',c:'jag för mitt'},
+        'en-US':{s:'how much|what does it cost|i need a website|show me|take me to|book a call',w:'price cost hello thanks business website store services packages',c:'the a an i want for my'}
       };
-      var best=null, bestScore=0;
-      Object.keys(STOP).forEach(function(code){
-        var score=0;
-        STOP[code].trim().split(/\s+/).forEach(function(w){ if(t.indexOf(' '+w+' ')>-1) score++; });
-        if(/shopify|website|seo/.test(t) && code==='en-US') score+=0; /* neutral terms */
-        if(score>bestScore){ bestScore=score; best=code; }
+      var scores={};
+      Object.keys(LEX).forEach(function(code){
+        var sc=0, L=LEX[code];
+        (L.s?L.s.split('|'):[]).forEach(function(p){ if(t.indexOf(p)>-1) sc+=3; });
+        (L.w?L.w.split(' '):[]).forEach(function(w){ if(w && t.indexOf(' '+w+' ')>-1) sc+=2; });
+        (L.c?L.c.split(' '):[]).forEach(function(w){ if(w && t.indexOf(' '+w+' ')>-1) sc+=1; });
+        scores[code]=sc;
       });
-      return bestScore>=2 ? best : null;
+      /* Diacritic hints */
+      if(/[ñ¿¡]/.test(t)) scores['es-ES']+=3;
+      if(/[çãõ]/.test(t)) scores['pt-PT']+=2;
+      if(/[ë]/.test(t)) scores['sq-AL']+=3;
+      if(/[ğşıİ]/.test(t)) scores['tr-TR']+=3;
+      if(/[ąćęłńśźż]/.test(t)) scores['pl-PL']+=3;
+      if(/[åäö]/.test(t)) scores['sv-SE']+=2;
+      var best=null,bestScore=0,second=0;
+      Object.keys(scores).forEach(function(code){
+        if(scores[code]>bestScore){ second=bestScore; bestScore=scores[code]; best=code; }
+        else if(scores[code]>second){ second=scores[code]; }
+      });
+      /* Confidence: clear winner, or strong score. English needs a
+         real margin so neutral terms never override another language. */
+      if(bestScore>=4 && bestScore>second) return best;
+      if(bestScore>=3 && bestScore>=second+2) return best;
+      if(bestScore>=2 && second===0 && best!=='en-US') return best;
+      return null;
     }
     window.__obsDetectLang = detectLang;
     function applyDetectedLang(text){
@@ -836,7 +881,7 @@
       if(code && code!==voiceLang){
         voiceLang = code;
         var name=(LANGS.filter(function(l){return l[0]===code;})[0]||[code,code])[1];
-        callStatus('🌐 Language detected: '+name+' — answering in '+name);
+        callStatus('🌐 Language detected: '+name+' — answering in '+name); vlog('lang-detected:'+code);
         return code;
       }
       return null;
@@ -1056,15 +1101,20 @@
       if (!voiceOn) return;
       var tmp = document.createElement('div'); tmp.innerHTML = html;
       var text = (tmp.textContent || '').toLowerCase();
+      var u = String(window.__obsLastUser||'').toLowerCase();
       var t = tpl(), summary, clip='other';
-      if (/book|call with|appointment/.test(text)) { summary = t.book || T.en.book || t.other; clip='book'; }
-      else if (/order|payment request|invoice/.test(text)) { summary = t.order || T.en.order || t.other; clip='order'; }
-      else if (/shopify/.test(text) && !/standard|premium|pilot/.test(text)) { summary = t.shopify; clip='shopify'; }
-      else if (/\$\s?[0-9]|price|cost|package/.test(text)) { summary = t.price; clip='price'; }
-      else if (/seo|google business/.test(text)) { summary = t.seo; clip='seo'; }
-      else if (/audit/.test(text)) { summary = t.audit || T.en.audit || t.services; clip='audit'; }
-      else if (/day|week|timeline|revision|launch/.test(text)) { summary = t.time; clip='time'; }
-      else if (/website|store|service/.test(text)) { summary = t.services; clip='services'; }
+      /* Summary follows the USER's intent (SAIF Dec 9): booking line
+         only when they actually asked to book — never because the
+         answer text happened to contain the word "call". */
+      if (/(book|schedule|appointment|বুক|কল বুক|book korte|call korte|reservar|réserver|termin|rezervo|agendar|prenotare|afspraak|randevu)/.test(u)) { summary = t.book || T.en.book || t.other; clip='book'; }
+      else if (/(shopify|শপিফাই|online store|অনলাইন|store lagbe|dokan|tienda|boutique|dyqan|loja|negozio|webwinkel|mağaza|toko|kedai)/.test(u)) { summary = t.shopify; clip='shopify'; }
+      else if (/(seo|এসইও|google business|গুগল|ranking)/.test(u)) { summary = t.seo; clip='seo'; }
+      else if (/(audit|অডিট|free check|health check)/.test(u)) { summary = t.audit || T.en.audit || t.services; clip='audit'; }
+      else if (/(order|অর্ডার|checkout|buy|kinte|কিনতে|payment|pay|pedido|commande|bestellen|porosi|encomenda|ordine|sipariş)/.test(u)) { summary = t.order || T.en.order || t.other; clip='order'; }
+      else if (/(price|cost|dam|koto|দাম|কত|package|প্যাকেজ|precio|prix|preis|çmim|preço|prezzo|prijs|fiyat|harga|cena|pris|kitna|qeemat)/.test(u)) { summary = t.price; clip='price'; }
+      else if (/(how long|timeline|kotodin|কতদিন|somoy|সময়|days|week|din lagbe|cuánto tarda|combien de temps|wie lange|sa zgjat)/.test(u)) { summary = t.time; clip='time'; }
+      else if (/(service|সার্ভিস|সেবা|ki ki|কী কী|what do you|servicios|leistungen|shërbime|serviços|servizi|diensten|hizmet|layanan)/.test(u)) { summary = t.services; clip='services'; }
+      else if (/(website|ওয়েবসাইট|site|সাইট|lagbe|লাগবে|store|shop)/.test(u)) { summary = t.services; clip='services'; }
       else summary = t.other;
       if (window.__obsPendingNav && callOn && !obsVoicesZero) summary += ' ' + window.__obsPendingNav.offer;
       speakText(summary, callOn ? function(){ scheduleListen(400); } : null, false, clip);
@@ -1186,11 +1236,11 @@
        respected. State inferred from status so every path animates. */
     var orbStyle=document.createElement('style');
     orbStyle.textContent=
-    '.obs-orb-stage{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 4px;flex:none}'+
-    '.obs-orb{position:relative;width:62px;height:62px;border-radius:50%;background:#0b0b0f;border:1.5px solid rgba(220,178,110,.85);box-shadow:0 0 22px rgba(220,178,110,.28),inset 0 0 18px rgba(0,0,0,.9);display:grid;place-items:center;transition:box-shadow .45s ease,transform .45s ease}'+
+    '.obs-orb-stage{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:6px 12px 2px;flex:none}'+
+    '.obs-orb{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:#0b0b0f;border:1.5px solid rgba(220,178,110,.85);box-shadow:0 0 22px rgba(220,178,110,.28),inset 0 0 18px rgba(0,0,0,.9);display:grid;place-items:center;transition:box-shadow .45s ease,transform .45s ease}'+
     '.obs-orb-core{width:14px;height:14px;border-radius:50%;background:#dcb26e;box-shadow:0 0 14px rgba(220,178,110,.9);transition:transform .4s ease}'+
     '.obs-orb-ring{position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(220,178,110,.55);opacity:0;pointer-events:none}'+
-    '.obs-eq{display:flex;align-items:flex-end;gap:3px;height:16px}'+
+    '.obs-eq{display:flex;align-items:flex-end;gap:3px;height:12px}'+
     '.obs-eq i{width:3px;height:5px;border-radius:2px;background:#dcb26e;opacity:.55;transform-origin:bottom}'+
     '.obs-orb-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,232,216,.72)}'+
     '@keyframes obsBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}'+
@@ -1384,26 +1434,28 @@
        Call state survives navigation via sessionStorage; auto-resume
        listening, else clear tap-to-continue. */
     var NAV_TOPICS = [
+      {id:'audit', url:'/studio#briefForm', find:'audit', label:'the free audit brief',
+       kw:/(free audit|audit page|website audit|অডিট|audit korte|audit dekhao)/},
       {id:'shopify', url:'/order?pkg=shopify', find:'shopify', label:'our Shopify Store package',
-       kw:/(shopify|online store|e-?commerce|sell online|facebook page|শপিফাই|অনলাইন (স্টোর|দোকান)|tienda|boutique en ligne|online-shop|dyqan online|κατάστημα|متجر|दुकान|loja online|negozio online|webwinkel|магазин|mağaza|toko online)/},
+       kw:/(shopify|shopify page|online store|e-?commerce|sell online|facebook page|store page|dokan|শপিফাই|অনলাইন (স্টোর|দোকান)|tienda|boutique en ligne|online-shop|dyqan online|κατάστημα|متجر|दुकान|loja online|negozio online|webwinkel|магазин|mağaza|toko online)/},
       {id:'seo', url:'/packages', find:'seo', label:'our SEO Growth package',
-       kw:/(\bseo\b|google business|search ranking|এসইও|গুগল বিজনেস|posicionamiento|référencement|suchmaschinen|optimizim|βελτιστοποίηση|تحسين محركات|एसईओ|otimização|ottimizzazione|zoekmachine|продвижение|arama motoru)/},
+       kw:/(\bseo\b|seo page|google business|search ranking|এসইও|গুগল বিজনেস|posicionamiento|référencement|suchmaschinen|optimizim|βελτιστοποίηση|تحسين محركات|एसईओ|otimização|ottimizzazione|zoekmachine|продвижение|arama motoru)/},
       {id:'order', url:'/order', find:'order', label:'the order page',
-       kw:/(order page|place an order|checkout|buy now|অর্ডার|pedido|commande|bestellen|porosi|παραγγελία|طلب|ऑर्डर|encomenda|ordine|bestelling|заказ|sipariş|pesan)/},
+       kw:/(order page|order korte|place an order|checkout|buy now|অর্ডার|pedido|commande|bestellen|porosi|παραγγελία|طلب|ऑर्डर|encomenda|ordine|bestelling|заказ|sipariş|pesan)/},
       {id:'book', url:'/book', find:'book', label:'the booking page for a free call',
-       kw:/(book a call|booking page|schedule a call|free call|কল বুক|বুকিং|reservar|réserver|termin|rezervo|κλείσω|حجز|बुक|agendar|prenotare|afspraak|записаться|randevu|jadwal)/},
+       kw:/(book a call|booking page|book page|schedule a call|free call|call book|book korte|কল বুক|বুকিং|reservar|réserver|termin|rezervo|κλείσω|حجز|बुक|agendar|prenotare|afspraak|записаться|randevu|jadwal)/},
       {id:'work', url:'/work', find:'work', label:'our work and concept designs',
-       kw:/(portfolio|your work|see (your|the) work|examples|previous projects|কাজ দেখ|পোর্টফোলিও|portafolio|réalisations|arbeiten|punët|έργα|أعمال|काम|trabalhos|lavori|werk|работы|çalışmalar|portofolio)/},
+       kw:/(portfolio|work page|your work|see (your|the) work|examples|previous projects|kaj dekhao|kaj er page|কাজ দেখ|পোর্টফোলিও|portafolio|réalisations|arbeiten|punët|έργα|أعمال|काम|trabalhos|lavori|werk|работы|çalışmalar|portofolio)/},
       {id:'brief', url:'/studio#briefForm', find:'brief', label:'the two-minute brief form',
        kw:/(brief form|start (my|the) brief|project brief|ব্রিফ|formulario|formulaire|formular|formulari|φόρμα|نموذج|फ़ॉर्म|formulário|modulo|formulier|форма|form)/},
       {id:'contact', url:'/contact', find:'contact', label:'our contact page',
-       kw:/(contact page|contact (you|us)|যোগাযোগ|contacto|kontakt|kontakti|επικοινωνία|تواصل|संपर्क|contato|contatto|contact|контакт|iletişim|kontak)/},
+       kw:/(contact page|contact (you|us)|jogajog|যোগাযোগ|contacto|kontakt|kontakti|επικοινωνία|تواصل|संपर्क|contato|contatto|contact|контакт|iletişim|kontak)/},
       {id:'price', url:'/packages', find:'standard', label:'our packages and prices',
-       kw:/(packages?|prices?|pricing|cost|how much|দাম|প্যাকেজ|খরচ|precio|paquete|prix|forfait|preis|paket|çmim|paketa|τιμή|πακέτο|سعر|باقة|कीमत|पैकेज|preço|pacote|prezzo|pacchetto|prijs|pakket|цена|пакет|fiyat|harga)/},
+       kw:/(packages?|package page|prices?|pricing|cost|how much|dam koto|damer page|দাম|প্যাকেজ|খরচ|precio|paquete|prix|forfait|preis|paket|çmim|paketa|τιμή|πακέτο|سعر|باقة|कीमत|पैकेज|preço|pacote|prezzo|pacchetto|prijs|pakket|цена|пакет|fiyat|harga)/},
       {id:'services', url:'/services', find:'service', label:'our services page',
-       kw:/(services?|what do you (do|offer)|সার্ভিস|সেবা|servicios|services|leistungen|shërbime|υπηρεσίες|خدمات|सेवाएं|serviços|servizi|diensten|услуги|hizmetler|layanan)/}
+       kw:/(services?|service page|what do you (do|offer)|service ki|সার্ভিস|সেবা|servicios|services|leistungen|shërbime|υπηρεσίες|خدمات|सेवाएं|serviços|servizi|diensten|услуги|hizmetler|layanan)/}
     ];
-    var NAV_VERB = /(show me|take me|open|go to|visit|bring me|navigate|see the|see your|dekhao|dekhte chai|niye jao|kholo|দেখাও|দেখতে চাই|নিয়ে যাও|খোলো|muéstrame|llévame|abrir|montre|ouvre|aller|zeig|öffnen|geh|shfaq|hap|më ç|δείξε|άνοιξε|اعرض|افتح|दिखाओ|खोलो|mostra|abre|apri|mostrami|laat zien|openen|покажи|открой|göster|aç|tampilkan|buka)/;
+    var NAV_VERB = /(show me|take me|open|go to|visit|bring me|navigate|see the|see your|dekhao|dekhte chai|niye jao|kholo|page e jao|page ta dekhao|page dekhao|page e niye|e niye jao|দেখাও|দেখতে চাই|নিয়ে যাও|খোলো|muéstrame|llévame|abrir|montre|ouvre|aller|zeig|öffnen|geh|shfaq|hap|më ç|δείξε|άνοιξε|اعرض|افتح|दिखाओ|खोलो|mostra|abre|apri|mostrami|laat zien|openen|покажи|открой|göster|aç|tampilkan|buka)/;
     var YES_RE = /^(yes|yeah|yep|ok|okay|sure|please|hae|ha|হ্যাঁ|হা|ঠিক আছে|sí|si|oui|ja|po|ναι|نعم|हाँ|sim|certo|gracias sí|evet|ya|baik)(?:\b|(?=\s|$))/;
     var NO_RE = /^(no|nope|not now|na|না|লাগবে না|no gracias|non|nein|jo|όχι|لا|नहीं|não|nee|нет|hayır|tidak)(?:\b|(?=\s|$))/;
     var pendingNav = null;
@@ -1437,7 +1489,7 @@
       var topic = null;
       for (var i=0;i<NAV_TOPICS.length;i++) if (NAV_TOPICS[i].kw.test(t)) { topic=NAV_TOPICS[i]; break; }
       if (!topic) { pendingNav=null; window.__obsPendingNav=null; return false; }
-      if (NAV_VERB.test(t)) { goNav(topic); return true; }
+      if (NAV_VERB.test(t) || /(page|পেজ)/.test(t)) { goNav(topic); return true; }
       /* mere mention: answer normally, offer navigation by voice */
       pendingNav = topic;
       window.__obsPendingNav = {offer: navText(topic.id,'offer')};
