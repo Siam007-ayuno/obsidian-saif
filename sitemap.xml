@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://obsidianhq.studio/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://obsidianhq.studio/work</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://obsidianhq.studio/services</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://obsidianhq.studio/packages</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://obsidianhq.studio/services</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://obsidianhq.studio/packages</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://obsidianhq.studio/care</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://obsidianhq.studio/order</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://obsidianhq.studio/reviews</loc><lastmod>2026-12-08</lastmod></url>
@@ -26,4 +26,6 @@
   <url><loc>https://obsidianhq.studio/services/shopify-store-setup</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://obsidianhq.studio/services/seo-services</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://obsidianhq.studio/services/software-development</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://obsidianhq.studio/services/directory-website-development</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://obsidianhq.studio/blog/directory-website-vs-blog</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

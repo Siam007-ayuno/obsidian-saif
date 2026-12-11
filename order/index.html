@@ -257,6 +257,7 @@
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Shopify Store — $250 (was $350, up to 50 products, incl. FREE multi-language voice assistant)" data-price="250"><span><b>Shopify Store</b><small>Own online store · up to 50 products · FREE voice assistant · domain + Shopify plan separate</small></span></span><span class="so-price"><s style="opacity:.55;font-size:.7em;margin-right:6px">$350</s>$250</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Premium Website — $450 (incl. FREE multi-language voice assistant)" data-price="450"><span><b>Premium</b><small>Website + FREE voice assistant + SEO setup</small></span></span><span class="so-price">$450</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="SEO Growth — $99" data-price="99"><span><b>SEO Growth</b><small>SEO + Google Business Profile fix</small></span></span><span class="so-price">$99</span></label>
+<label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Directory Engine — $999 (blogging + directory website like PawStay, incl. FREE multi-language voice assistant)" data-price="999"><span><b>Directory Engine</b><small>Blogging + directory website · up to 500 listings · FREE voice assistant</small></span></span><span class="so-price">$999</span></label>
 <label class="so-pkg"><span style="display:flex;gap:12px;align-items:center"><input type="radio" name="pkg" value="Elite 3D Website — $2,999 (incl. FREE multi-language voice assistant)" data-price="2999"><span><b>Elite</b><small>Immersive 3D website · FREE voice assistant</small></span></span><span class="so-price">$2,999</span></label>
 </div>
 <label class="so-pkg" id="soAddon" style="display:none;margin-top:10px"><span style="display:flex;gap:12px;align-items:center"><input type="checkbox" id="soVoiceAddon"><span><b>Add voice assistant</b><small>Multi-language, call mode, no API cost — Pilot add-on</small></span></span><span class="so-price">+$50</span></label>
@@ -276,7 +277,7 @@
 </div></div>
 <script>
 (function(){
-var map={pilot:0,standard:1,shopify:2,premium:3,seo:4,elite:5};
+var map={pilot:0,standard:1,shopify:2,premium:3,seo:4,directory:5,elite:6};
 var q=new URLSearchParams(location.search).get('pkg');
 var radios=document.querySelectorAll('#soPkgs input[name=pkg]');
 if(q&&map[q]!==undefined)radios[map[q]].checked=true;
