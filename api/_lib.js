@@ -190,4 +190,4 @@ function passwordOk(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
-module.exports = { PRICES, sql, ensureSchema, intakeHandler, envStatus, validSession, makeSession, passwordOk, hashIp, clientIp, send, err, validate };
+module.exports = { PRICES, sql, ensureSchema, intakeHandler, envStatus, validSession, makeSession, passwordOk, hashIp, clientIp, send, err, validate, rateLimit };
