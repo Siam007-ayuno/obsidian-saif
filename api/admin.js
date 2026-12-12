@@ -32,8 +32,29 @@ async function overview() {
   const recentLog = await sql(`SELECT created_at, actor, entity, action, detail FROM audit_log ORDER BY id DESC LIMIT 20`);
   const rate = await sql(`SELECT coalesce(sum(hits),0)::int AS hits_24h, count(*)::int AS buckets FROM rate_limits WHERE window_start > now()-interval '24 hours'`);
   const dbSize = await sql(`SELECT pg_size_pretty(pg_database_size(current_database())) AS size`).catch(() => ({ rows: [{ size: null }] }));
+  // ---- Traffic (visits): counts, uniques (ip_hash per day), top pages/referrers, device split ----
+  const traffic = await sql(`SELECT
+      count(*) FILTER (WHERE created_at > now()-interval '24 hours')::int AS visits_24h,
+      count(DISTINCT ip_hash) FILTER (WHERE created_at > now()-interval '24 hours')::int AS uniques_24h,
+      count(*) FILTER (WHERE created_at > now()-interval '7 days')::int AS visits_7d,
+      count(DISTINCT ip_hash) FILTER (WHERE created_at > now()-interval '7 days')::int AS uniques_7d,
+      count(*) FILTER (WHERE created_at > now()-interval '30 days')::int AS visits_30d,
+      count(DISTINCT ip_hash) FILTER (WHERE created_at > now()-interval '30 days')::int AS uniques_30d,
+      count(*)::int AS visits_total FROM visits`).catch(() => ({ rows: [null] }));
+  const trafficDaily = await sql(`
+    SELECT d::date AS day,
+      (SELECT count(*)::int FROM visits WHERE created_at::date=d::date) AS visits,
+      (SELECT count(DISTINCT ip_hash)::int FROM visits WHERE created_at::date=d::date) AS uniques
+    FROM generate_series(now()-interval '13 days', now(), interval '1 day') d ORDER BY day`).catch(() => ({ rows: [] }));
+  const topPages = await sql(`SELECT path, count(*)::int AS n FROM visits WHERE created_at > now()-interval '7 days' GROUP BY path ORDER BY n DESC LIMIT 10`).catch(() => ({ rows: [] }));
+  const topRefs = await sql(`SELECT referrer, count(*)::int AS n FROM visits WHERE created_at > now()-interval '7 days' GROUP BY referrer ORDER BY n DESC LIMIT 10`).catch(() => ({ rows: [] }));
+  const devices = await sql(`SELECT device, count(*)::int AS n FROM visits WHERE created_at > now()-interval '7 days' GROUP BY device ORDER BY n DESC`).catch(() => ({ rows: [] }));
   return {
     counts, daily: daily.rows, recent_log: recentLog.rows,
+    traffic: {
+      ...(traffic.rows[0] || { visits_24h: 0, uniques_24h: 0, visits_7d: 0, uniques_7d: 0, visits_30d: 0, uniques_30d: 0, visits_total: 0 }),
+      daily: trafficDaily.rows, top_pages: topPages.rows, top_referrers: topRefs.rows, devices: devices.rows,
+    },
     monitoring: {
       db: 'ok', db_ms: ping.ms, db_size: dbSize.rows[0].size,
       env: envStatus(), rate_limit_24h: rate.rows[0],

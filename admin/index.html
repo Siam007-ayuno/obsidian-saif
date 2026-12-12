@@ -67,6 +67,17 @@ h2{font-size:16px;margin:0 0 12px}
     </header>
     <div id="warnings"></div>
     <div class="grid" id="kpis"></div>
+    <div class="card" style="margin-bottom:14px"><h2>Traffic — visits <span class="muted small">· own tracker (Vercel Analytics is the cross-check)</span></h2>
+      <div class="grid" id="trafficKpis"></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div><div class="small muted" style="margin-bottom:8px">Visits — last 14 days</div><canvas id="trafficChart" width="900" height="360"></canvas>
+          <div class="small muted"><span style="color:#c9a24b">■</span> Visits &nbsp;<span style="color:#3ecf8e">■</span> Unique visitors</div></div>
+        <div><div class="small muted" style="margin-bottom:8px">Top pages (7 days)</div><div id="topPages" class="small"></div>
+          <div class="small muted" style="margin:14px 0 8px">Top referrers (7 days)</div><div id="topRefs" class="small"></div>
+          <div class="small muted" style="margin:14px 0 8px">Devices (7 days)</div><div id="devices" class="small"></div></div>
+      </div>
+      <p class="muted small" style="margin:12px 0 0">Counts only real page loads on this site (admin pages excluded, Do-Not-Track respected, no cookies). Unique visitor = one hashed visitor per day — no raw IP stored.</p>
+    </div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
       <div class="card"><h2>Last 14 days</h2><canvas id="chart" width="900" height="360"></canvas>
         <div class="small muted"><span style="color:#c9a24b">■</span> Leads &nbsp;<span style="color:#3ecf8e">■</span> Orders &nbsp;<span style="color:#7aa2ff">■</span> Audit</div></div>
@@ -123,9 +134,11 @@ async function load(){
         <div class="d">${x.by_status.map(s=>`${esc(s.status)} ${s.n}`).join(' · ')||'—'}</div></div>`;
       $('#kpis').innerHTML=card('Leads',c.leads)+card('Orders',c.orders)+card('Audit requests',c.audit);
       drawChart(o.daily||[]);
+      renderTraffic(o.traffic);
       $('#log').innerHTML=(o.recent_log||[]).map(l=>`<div class="row" style="padding:5px 0;border-bottom:1px dashed var(--line)">${fmt(l.created_at)} · ${esc(l.actor)} · ${esc(l.entity)} · ${esc(l.action)} ${l.detail?.from?esc(l.detail.from)+' → '+esc(l.detail.to):''}</div>`).join('')||'<span class="muted">No activity yet.</span>';
     }else{
       $('#kpis').innerHTML='<div class="card kpi"><div class="l">Database</div><div class="n">—</div><div class="d">Not configured on this environment yet.</div></div>';
+      renderTraffic(null);
       $('#log').innerHTML='<span class="muted">—</span>';
     }
     const m=o.monitoring||{};const e=m.env||{};
@@ -142,6 +155,32 @@ async function load(){
       row('Overview load',m.overview_ms!=null?m.overview_ms+'ms':'—');
     loadList();
   }catch(e){$('#updated').textContent='Error: '+e.message;if(/Login/.test(e.message))boot();}
+}
+function renderTraffic(t){
+  if(!t){$('#trafficKpis').innerHTML='<div class="card kpi"><div class="l">Traffic</div><div class="n">—</div><div class="d">Database not configured on this environment yet.</div></div>';
+    $('#topPages').innerHTML='<span class="muted">—</span>';$('#topRefs').innerHTML='<span class="muted">—</span>';$('#devices').innerHTML='<span class="muted">—</span>';return;}
+  const tk=(label,n,sub)=>`<div class="card kpi"><div class="l">${label}</div><div class="n">${n}</div><div class="d">${sub}</div></div>`;
+  $('#trafficKpis').innerHTML=
+    tk('Visits today',t.visits_24h,`<b>${t.uniques_24h}</b> unique visitors`)+
+    tk('Visits · 7 days',t.visits_7d,`<b>${t.uniques_7d}</b> unique visitors`)+
+    tk('Visits · 30 days',t.visits_30d,`<b>${t.uniques_30d}</b> unique visitors`)+
+    tk('All-time visits',t.visits_total,'since tracking started');
+  const list=(rows,empty)=>rows.length?rows.map(r=>`<div class="row" style="padding:5px 0;border-bottom:1px dashed var(--line)"><span>${esc(r.path||r.referrer||r.device||'—')}</span><b>${r.n}</b></div>`).join(''):`<span class="muted">${empty}</span>`;
+  $('#topPages').innerHTML=list(t.top_pages||[],'No visits in the last 7 days yet.');
+  $('#topRefs').innerHTML=list(t.top_referrers||[],'No visits in the last 7 days yet.');
+  $('#devices').innerHTML=list(t.devices||[],'No visits in the last 7 days yet.');
+  drawTrafficChart(t.daily||[]);
+}
+function drawTrafficChart(daily){
+  const c=$('#trafficChart');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  if(!daily.length)return;
+  const max=Math.max(1,...daily.map(d=>Math.max(d.visits,d.uniques)));
+  const bw=c.width/daily.length;
+  daily.forEach((d,i)=>{
+    const hv=(d.visits/max)*(c.height-50),hu=(d.uniques/max)*(c.height-50);
+    x.fillStyle='#c9a24b';x.fillRect(i*bw+8,c.height-30-hv,bw/2-10,hv);
+    x.fillStyle='#3ecf8e';x.fillRect(i*bw+bw/2+2,c.height-30-hu,bw/2-10,hu);
+    x.fillStyle='#9aa3b2';x.font='20px sans-serif';x.fillText(new Date(d.day).getDate(),i*bw+bw/2-8,c.height-6);});
 }
 function drawChart(daily){
   const c=$('#chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);

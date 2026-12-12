@@ -53,6 +53,12 @@ async function ensureSchema() {
     `CREATE TABLE IF NOT EXISTS audit_requests (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), business text, website_url text NOT NULL, email text, whatsapp text, niche text, message text, consent_at timestamptz NOT NULL DEFAULT now(), ip_hash text, status audit_status NOT NULL DEFAULT 'new', notify_status notify_status NOT NULL DEFAULT 'pending', idempotency_key text NOT NULL UNIQUE, CONSTRAINT audit_contact_required CHECK (email IS NOT NULL OR whatsapp IS NOT NULL))`,
     `CREATE TABLE IF NOT EXISTS audit_log (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), actor text NOT NULL, entity text NOT NULL, entity_id uuid NOT NULL, action text NOT NULL, detail jsonb NOT NULL DEFAULT '{}'::jsonb)`,
     `CREATE TABLE IF NOT EXISTS rate_limits (bucket text NOT NULL, window_start timestamptz NOT NULL, hits int NOT NULL DEFAULT 1, PRIMARY KEY (bucket, window_start))`,
+    // Visit tracking: one row per counted page view. ip_hash only (salted SHA-256),
+    // no raw IP, no cookies, no fingerprint, no query strings, no personal data.
+    // Retention: raw rows are aggregated by day in admin; prune older than 12 months.
+    `CREATE TABLE IF NOT EXISTS visits (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), path text NOT NULL, referrer text NOT NULL DEFAULT 'direct', device text NOT NULL DEFAULT 'desktop', ip_hash text)`,
+    `CREATE INDEX IF NOT EXISTS visits_created_idx ON visits (created_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS visits_path_created_idx ON visits (path, created_at DESC)`,
     `CREATE INDEX IF NOT EXISTS leads_status_created_idx ON leads (status, created_at DESC)`,
     `CREATE INDEX IF NOT EXISTS orders_status_created_idx ON orders (status, created_at DESC)`,
     `CREATE INDEX IF NOT EXISTS audit_status_created_idx ON audit_requests (status, created_at DESC)`,
