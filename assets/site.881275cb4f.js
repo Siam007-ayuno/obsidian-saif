@@ -1557,43 +1557,43 @@
 
 (function(){
   var TITLES = {
-    home: 'ObsidianHQ — Web Design Agency for Business',
+    home: 'ObsidianHQ — Web Design Agency for Business Websites',
     work: 'Website Design Portfolio — Our Work | ObsidianHQ',
     services: 'Website Design Services & Process | ObsidianHQ',
     packages: 'Website Design Prices & Packages | ObsidianHQ',
     care: 'Website Care Plans & Contracts | ObsidianHQ',
     order: 'Order Website Design Services | ObsidianHQ',
     reviews: 'Reviews & Case Studies | ObsidianHQ',
-    studio: 'About the Studio — Web Design Agency | ObsidianHQ',
+    studio: 'About ObsidianHQ — Web Design Agency',
     contact: 'Contact ObsidianHQ — Web Design Agency',
     portal: 'Client Portal Demo — Track Your Website Project | ObsidianHQ',
     blog: 'Blog & Insights — Business Website Guides | ObsidianHQ',
     'blog-cost': 'How Much Does a Business Website Cost in 2026? | ObsidianHQ',
-    'blog-instagram': 'Why Your Café or Salon Needs a Website (Even With Instagram) | ObsidianHQ',
-    'blog-facebook': 'Website vs Facebook Page: What Actually Brings Customers | ObsidianHQ',
-    'blog-direct-bookings': 'How Guesthouses and Hotels Can Earn More Direct Bookings | ObsidianHQ',
-    'blog-google-profile': 'Google Business Profile Checklist for Local Businesses | ObsidianHQ',
-    'case-obsidian': 'Case Study: Rebuilding ObsidianHQ’s Website for Speed & Search | ObsidianHQ',
+    'blog-instagram': 'Café or Salon Website vs Instagram: What Works Better',
+    'blog-facebook': 'Website vs Facebook Page: Which Brings Customers?',
+    'blog-direct-bookings': 'Direct Bookings for Guesthouses & Hotels | ObsidianHQ',
+    'blog-google-profile': 'Google Business Profile Checklist for Local Business',
+    'case-obsidian': 'Case Study: ObsidianHQ Website Rebuild for Speed',
     book: 'Book a Free Discovery Call | ObsidianHQ'
   };
   var DESCRIPTIONS = {
-    home: 'Web design agency for businesses — ObsidianHQ builds custom websites, online stores and web apps that turn visitors into enquiries. Website design services delivered worldwide, prices from $64.',
-    work: 'See real website design projects by ObsidianHQ — business websites, online stores and SEO work, live on the internet, plus concept demos you can open and click through.',
-    services: 'Website design services from ObsidianHQ: custom business websites, Shopify stores ($200, up to 50 products), web apps and SEO & speed — plus the four-step process from first call to live site.',
-    packages: 'Transparent website design prices from ObsidianHQ — Landing Pilot $64, Standard $200, Shopify Store $200, Premium $360 and the Elite flagship at $2,399. Business website packages, readable before the call.',
-    care: 'Website care plans from ObsidianHQ — hosting, updates, backups, security and small edits in one monthly line from $79/mo, plus studio retainers for ongoing website work.',
-    order: 'Order website design services from ObsidianHQ, direct or on Fiverr — send the 2-minute brief, take a free discovery call, and get a quote in writing within 24–48 hours.',
+    home: 'Web design agency for businesses — custom websites, online stores and web apps that turn visitors into enquiries. Prices from $64.',
+    work: 'Real ObsidianHQ website projects — business websites, online stores and SEO work, live online, plus concept demos you can open and click through.',
+    services: 'Website design services: custom business websites, online stores, web apps and SEO — with a fixed four-step process from first call to live site.',
+    packages: 'Transparent website design prices: Landing Pilot $64, Standard $200, Shopify Store $200, Premium $360, Directory Engine $1,199–$3,999, Elite $2,399.',
+    care: 'Website care plans — hosting, updates, backups, security and small edits in one monthly line from $79/mo, plus studio retainers for ongoing work.',
+    order: 'Order direct from ObsidianHQ: pick your package, send a short brief, pay the deposit through Payoneer against an invoice. Balance only on launch.',
     reviews: 'Reviews and proof from ObsidianHQ — website design case studies with results you can check, and verified client reviews on Fiverr.',
-    studio: 'Meet ObsidianHQ, a founder-led web design agency — founder Saif Siam, the specialist bench of expert builders behind every segment, our build process, FAQ and the 2-minute brief builder.',
-    contact: 'Contact ObsidianHQ for website design services — WhatsApp is fastest, or email hello@obsidianhq.studio for a reply within 24 hours and a quote in 24–48 hours.',
+    studio: 'Meet ObsidianHQ, a founder-led web design agency — founder Saif Siam, the specialist builders behind every segment, our process and the 2-minute brief.',
+    contact: 'Contact ObsidianHQ for website design — WhatsApp is fastest, or email hello@obsidianhq.studio for a reply within 24 hours and a quote in 24–48 hours.',
     portal: 'Client portal demo from ObsidianHQ — see how clients track website project progress, milestones and deliverables. Demo preview with sample data.',
-    blog: 'Honest guides for business owners from ObsidianHQ — what a website costs in 2026, why cafés and salons need a website alongside Instagram, and website vs Facebook page compared.',
-    'blog-cost': 'How much does a business website cost in 2026? Transparent starting prices from ObsidianHQ — $64 Landing Pilot, $200 Standard, $360 Premium, $2,399 Elite — plus the five factors that move any website quote.',
-    'blog-instagram': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and price list, one-tap booking, and trust a social profile cannot give you.',
-    'blog-facebook': 'Website vs Facebook page — an honest comparison of what actually brings customers: ownership, Google search, trust, selling, community and cost, and why most businesses run both.',
-    'blog-direct-bookings': 'A practical direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google — without booking promises.',
-    'blog-google-profile': 'A practical Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details and measuring calls, directions and website clicks.',
-    'case-obsidian': 'Measured case study: ObsidianHQ rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed — with honest limits.',
+    blog: 'Honest guides for business owners: website costs, direct bookings, Google Business Profile, Instagram vs website, and website vs Facebook page.',
+    'blog-cost': 'How much does a business website cost in 2026? Prices — $64 Pilot, $200 Standard, $360 Premium, $2,399 Elite — plus five factors that move any quote.',
+    'blog-instagram': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and prices, one-tap booking, and real trust.',
+    'blog-facebook': 'Book a free 15–30 minute discovery call with ObsidianHQ. Send your preferred time and time zone; we confirm personally within 24 hours.',
+    'blog-direct-bookings': 'A direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google.',
+    'blog-google-profile': 'A Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details — and how to measure calls and clicks.',
+    'case-obsidian': 'Case study: ObsidianHQ rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed.',
     book: 'Book a free 15–30 minute discovery call with ObsidianHQ. Send a booking request with your preferred time and time zone; we confirm personally within 24 hours.'
   };
   /* Real per-page paths — home is the root, every other page is /<name>. */
@@ -1660,12 +1660,12 @@
       { '@type': 'BlogPosting', 'headline': 'How guesthouses and hotels can earn more direct bookings', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'author': AUTHOR },
       { '@type': 'BlogPosting', 'headline': 'Google Business Profile checklist for local businesses', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'author': AUTHOR }
     ] },
-    'blog-cost': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How much does a business website cost in 2026?', 'description': 'Transparent starting website prices — $64 Landing Pilot, $200 Standard, $360 Premium, $2,399 Elite — and the five factors that move any website quote.', 'url': 'https://obsidianhq.studio/blog/website-cost-2026', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-cost-2026', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-instagram': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Why your café or salon needs a website when you already have Instagram', 'description': 'Google search, a current menu and price list, one-tap booking, and trust a social profile cannot give you.', 'url': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-facebook': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Website vs Facebook page: what actually brings customers', 'description': 'An honest comparison of website vs Facebook page — ownership, Google search, trust, selling, community and cost — and why most businesses run both.', 'url': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-direct-bookings': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How guesthouses and hotels can earn more direct bookings', 'description': 'Prices, availability, WhatsApp booking, reviews, languages and Google — a practical direct-booking checklist.', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-google-profile': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Google Business Profile checklist for local businesses', 'description': 'Categories, hours, services, photos, honest reviews and measuring real customer actions.', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'case-obsidian': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Rebuilding ObsidianHQ’s website for speed and search', 'description': 'Measured before-and-after: page weight, unique meta, structured data, analytics and booking — and what is not claimed yet.', 'url': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'mainEntityOfPage': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' }
+    'blog-cost': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How much does a business website cost in 2026?', 'description': 'How much does a business website cost in 2026? Prices — $64 Pilot, $200 Standard, $360 Premium, $2,399 Elite — plus five factors that move any quote.', 'url': 'https://obsidianhq.studio/blog/website-cost-2026', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-cost-2026', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-instagram': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Café or Salon Website vs Instagram: What Works Better', 'description': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and prices, one-tap booking, and real trust.', 'url': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-facebook': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Website vs Facebook Page: Which Brings Customers?', 'description': 'Website vs Facebook page: an honest comparison of what brings customers — ownership, Google search, trust, selling, community and cost.', 'url': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-direct-bookings': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Direct Bookings for Guesthouses & Hotels', 'description': 'A direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google.', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-google-profile': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Google Business Profile Checklist for Local Business', 'description': 'A Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details — and how to measure calls and clicks.', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'case-obsidian': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Case Study: ObsidianHQ Website Rebuild for Speed', 'description': 'Case study: ObsidianHQ rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed.', 'url': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'mainEntityOfPage': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' }
   };
   function updateMeta(cur){
     var url = SITE + PATHS[cur];
