@@ -274,27 +274,35 @@ html{scroll-padding-top:212px}
 .audit-short .audit-actions .btn{padding:12px 20px;font-size:15px;min-height:48px}
 .audit-short .audit-note{font-size:13px;line-height:1.5;margin-top:10px}
 @media(max-width:620px){.audit-short{padding:22px 18px 18px}}
-.pkg-grid{grid-template-columns:repeat(3,1fr)!important;align-items:start}
+.pkg-grid{grid-template-columns:repeat(3,1fr)!important;align-items:stretch}
 @media(max-width:1024px){.pkg-grid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:640px){.pkg-grid{grid-template-columns:1fr!important}}
-.pkg{padding:26px 24px;position:relative}
+.pkg{padding:26px 24px;position:relative;display:flex;flex-direction:column}
 .pkg h3{font-size:20px}
 .pkg-price{flex-wrap:wrap}
 .pkg-price strong{font-size:34px}
 .pkg-was{opacity:.55;font-size:17px;margin-right:2px}
 .pkg-off{position:absolute;top:14px;right:14px;background:linear-gradient(160deg,#f0d49a,#dcb26e);color:#1a1204;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 10px}
-.pkg-details{margin:4px 0 18px;border-top:1px solid var(--line-soft);padding-top:12px}
+.pkg-details{margin:auto 0 18px;border-top:1px solid var(--line-soft);padding-top:12px}
 .pkg-details summary{cursor:pointer;font-weight:800;color:var(--gold-2,#e8c98a);font-size:14.5px;list-style:none}
 .pkg-details summary::-webkit-details-marker{display:none}
 .pkg-details summary::after{content:" ▾"}
 .pkg-details[open] summary::after{content:" ▴"}
 .pkg-details ul{margin-top:14px}
-.pkg .btn{margin-top:auto}
+.pkg .btn{margin-top:0}
+.pkg-shot{display:block;margin:16px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);line-height:0;transition:transform .25s ease,border-color .25s ease}
+.pkg-shot:hover{transform:translateY(-2px);border-color:rgba(220,178,110,.65)}
+.pkg-shot img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}
+.pkg-shot-cap{font-size:12.5px;line-height:1.5;color:var(--muted);margin:8px 0 0;min-height:38px}
+.pkg-shot-cap a{color:var(--gold-2,#e8c98a);font-weight:700}
+@media(max-width:640px){.pkg-shot{margin-top:14px}.pkg .tier{display:inline-block;max-width:calc(100% - 86px)}.pkg-flag{max-width:calc(100% - 86px)}}
 </style><p style="border:1px solid rgba(220,178,110,.55);border-radius:14px;padding:14px 18px;margin:18px 0"><b>Founder-built proof — PawStay is our own live directory: 225+ town pages, 3,000+ listings, 350+ guides, Google impressions started. We built the engine we sell. Visit pawstay.me and check it yourself.</b> <a href="/services/directory-website-development">See Directory Engine →</a></p>
 <div class="pkg-grid">
         <div class="pkg pilot reveal">
-          <span class="pkg-off">20% OFF</span><span class="tier">Paid Pilot — Strict Scope</span>
+          <span class="pkg-off">20% OFF</span><span class="pkg-flag" aria-hidden="true" style="visibility:hidden;display:flex">—</span><span class="tier">Paid Pilot — Strict Scope</span>
           <h3>Landing Pilot</h3>
+          <span class="pkg-shot"><img src="/assets/pkg-pilot.webp" alt="Landing Pilot example — Flavours of Grenada concept landing page" width="1200" height="750" loading="eager" fetchpriority="high"></span>
+          <p class="pkg-shot-cap">Concept demo — Flavours of Grenada, Grenada</p>
           <div class="pkg-price"><s class="pkg-was">$80</s><strong>$64</strong></div>
           <p>A paid pilot, not a full website — one page that proves the design and the enquiries before you commit to more.</p>
           <div class="pkg-meta"><span>Delivery: 3 days</span><span>2 revisions</span></div>
@@ -311,6 +319,8 @@ html{scroll-padding-top:212px}
           <span class="pkg-off">20% OFF</span><span class="pkg-flag">The anchor — most clients start here</span>
           <span class="tier">Standard</span>
           <h3>Business Website Plus</h3>
+          <a class="pkg-shot" href="https://siam007-ayuno.github.io/dudes-demo/" target="_blank" rel="noopener" aria-label="See the Dudes GuestHouse concept demo"><img src="/assets/pkg-standard.webp" alt="Standard example — Dudes GuestHouse concept demo" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+          <p class="pkg-shot-cap">Concept demo — Dudes GuestHouse, Zanzibar · <a href="https://siam007-ayuno.github.io/dudes-demo/" target="_blank" rel="noopener">See it live →</a></p>
           <div class="pkg-price"><s class="pkg-was">$250</s><strong>$200</strong></div>
           <p>Our anchor package — a complete site for businesses ready to be found on Google.</p>
           <div class="pkg-meta"><span>Delivery: 6 days</span><span>3 revisions</span></div>
@@ -327,6 +337,8 @@ html{scroll-padding-top:212px}
           <span class="pkg-off">20% OFF</span><span class="pkg-flag">For Facebook-page businesses</span>
           <span class="tier">Shopify Store</span>
           <h3>Your Own Online Store</h3>
+          <a class="pkg-shot" href="https://siam007-ayuno.github.io/jeju-sky-demo/" target="_blank" rel="noopener" aria-label="See the Jeju Sky Shop concept demo"><img src="/assets/pkg-shopify.webp" alt="Shopify Store example — Jeju Sky Shop concept demo" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+          <p class="pkg-shot-cap">Concept demo — Jeju Sky Shop, Dhaka · <a href="https://siam007-ayuno.github.io/jeju-sky-demo/" target="_blank" rel="noopener">See it live →</a></p>
           <div class="pkg-price"><s style="opacity:.55;font-size:.62em;margin-right:8px">$250</s><strong>$200</strong></div>
           <p>Selling from a Facebook page? Move to your own Shopify store — your products, your checkout, your customers, easy to run yourself.</p>
           <div class="pkg-meta"><span>Up to 50 products included</span><span>Domain + Shopify plan separate</span></div>
@@ -341,8 +353,10 @@ html{scroll-padding-top:212px}
           </details><a class="btn btn-gold" href="/order?pkg=shopify">Order Shopify Store — $200 →</a>
         </div>
         <div class="pkg reveal">
-          <span class="pkg-off">20% OFF</span><span class="tier">Premium</span>
+          <span class="pkg-off">20% OFF</span><span class="pkg-flag" aria-hidden="true" style="visibility:hidden;display:flex">—</span><span class="tier">Premium</span>
           <h3>Website + Growth Setup</h3>
+          <a class="pkg-shot" href="https://siam007-ayuno.github.io/albatross-demo/" target="_blank" rel="noopener" aria-label="See the Albatross London concept demo"><img src="/assets/pkg-premium.webp" alt="Premium example — Albatross London concept demo" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+          <p class="pkg-shot-cap">Concept demo — Albatross London · <a href="https://siam007-ayuno.github.io/albatross-demo/" target="_blank" rel="noopener">See it live →</a></p>
           <div class="pkg-price"><s class="pkg-was">$450</s><strong>$360</strong></div>
           <p>The full package — more pages, SEO setup, a 14-day fix guarantee, and support after launch.</p>
           <div class="pkg-meta"><span>Delivery: 10 days</span><span>5 revisions</span><span>Founding price</span></div>
@@ -358,9 +372,11 @@ html{scroll-padding-top:212px}
         <span class="pkg-off">20% OFF</span><span class="pkg-flag">SEO only — no new website</span>
           <span class="tier">SEO Growth</span>
           <h3>Get found on Google</h3>
+          <a class="pkg-shot" href="https://pawstay.me" target="_blank" rel="noopener" aria-label="Visit PawStay, our own live directory"><img src="/assets/pkg-seo.webp" alt="SEO Growth proof — PawStay, our own live UK directory" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+          <p class="pkg-shot-cap">Live directory — PawStay, our own UK directory · <a href="https://pawstay.me" target="_blank" rel="noopener">Visit pawstay.me →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$99</s><strong>$79</strong><span>one-time</span></div>
           <p>Already have a website? This is the one-time SEO package for it — we audit what's holding you back on Google, fix the on-page problems ourselves, and set up the tools that prove it's working. No rebuild, no monthly contract.</p>
           <div class="pkg-meta"><span>One-time payment</span><span>Up to 10 pages</span><span>1 Google Business Profile</span><span>30-day ranking check included</span></div>
-          <div class="pkg-price"><s class="pkg-was">$99</s><strong>$79</strong><span>one-time</span></div>
           <details class="pkg-details"><summary>See details</summary><ul>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Full SEO audit</b> of your existing website, in plain language</span></li>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>On-page fixes for up to 10 pages</b> — done for you, not just listed</span></li>
@@ -377,9 +393,12 @@ html{scroll-padding-top:212px}
         <span class="pkg-off">20% OFF</span><span class="pkg-flag">New — like PawStay, for your niche</span>
           <span class="tier">Directory Engine</span>
           <h3>A search engine you own</h3>
+          <a class="pkg-shot" href="https://pawstay.me/dog-boarding/london/" target="_blank" rel="noopener" aria-label="See a PawStay town page live"><img src="/assets/pkg-directory.webp" alt="Directory Engine example — PawStay town page for London" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+          <p class="pkg-shot-cap">Live directory — PawStay town page, London · <a href="https://pawstay.me/dog-boarding/london/" target="_blank" rel="noopener">See it live →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$1,499–$4,999</s><strong style="font-size:clamp(27px,4vw,38px)">$1,199–$3,999</strong><span>one-time, by scope</span></div>
           <p>A blogging + directory website like PawStay, our own UK directory with 225+ town pages, 3,000+ listings and 350+ guides. Town, category and listing pages capture people ready to choose; guides answer what they search first. Every page links to the next answer — guide → town → listing → enquiry.</p>
           <div class="pkg-meta"><span>Delivery: 30 days</span><span>5 revisions</span><span>Up to 150 pages</span><span>Up to 500 listings</span><span>30 launch guides</span><span>Backend included</span><span>1 year scaling hosting included</span><span>3 months full support + SEO</span></div>
-          <div class="pkg-price"><s class="pkg-was">$1,499–$4,999</s><strong style="font-size:clamp(27px,4vw,38px)">$1,199–$3,999</strong><span>one-time, by scope</span></div>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--muted)">Need a different scope? <a href="/order?pkg=custom" style="color:var(--gold-2);font-weight:700">Custom order →</a> quoted in writing before work starts.</p>
           <details class="pkg-details"><summary>See details</summary><ul>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Niche &amp; keyword map</b> — what your market searches, by town, category and question</span></li>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Programmatic templates</b> — home, town, category, listing and guide pages that scale</span></li>
@@ -394,18 +413,17 @@ html{scroll-padding-top:212px}
           </ul>
           <p class="seo-honest">Honest note: a directory compounds over months, not days, and nobody can guarantee rankings, traffic or revenue. What we guarantee is the build — templates, data, schema, sitemap and internal linking, delivered and reported. <a href="/services/directory-website-development" style="color:var(--gold-2);font-weight:700">See how the engine works →</a></p>
         </details><a class="btn btn-gold" href="/order?pkg=directory">Order Directory Engine — from $1,199 →</a>
-          <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">Need a different scope? <a href="/order?pkg=custom" style="color:var(--gold-2);font-weight:700">Custom order →</a> quoted in writing before work starts.</p>
         </div>
       <div class="pkg elite-card reveal">
-        <span class="pkg-off">20% OFF</span><div>
+        <span class="pkg-off">20% OFF</span>
             <span class="pkg-flag">Flagship</span>
             <span class="tier">Elite</span>
             <h3>Immersive 3D Website</h3>
+            <a class="pkg-shot" href="/" aria-label="See the 3D hero on our homepage"><img src="/assets/pkg-elite.webp" alt="Elite example — the immersive 3D hero on the ObsidianHQ homepage" width="1200" height="750" loading="eager" fetchpriority="high"></a>
+            <p class="pkg-shot-cap">Our flagship 3D — this site's own hero · <a href="/">See it on our homepage →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$2,999</s><strong>$2,399</strong></div>
             <p class="elite-blurb">Our flagship build for brands that want to be unforgettable — a premium website with a fully immersive 3D experience at its heart, priority support, and your first 3 months of Growth care included in the price.</p>
             <div class="pkg-meta"><span>Delivery: 21 days</span><span>8 revisions</span><span>Priority support</span><span>3 months of Growth care included</span></div>
-          </div>
-          <div class="pkg-price"><s class="pkg-was">$2,999</s><strong>$2,399</strong></div>
-            <a class="btn btn-gold" href="/order?pkg=elite">Order Elite — $2,399 →</a>
           <details class="pkg-details"><summary>See details</summary><ul class="elite-list">
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Immersive 3D / interactive hero</b> — your homepage becomes an experience visitors can explore, not just scroll</span></li>
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Premium motion design</b> — considered animation and transitions across every page</span></li>
@@ -416,7 +434,7 @@ html{scroll-padding-top:212px}
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>First 3 months of Growth care included</b> — hosting, updates and edits handled (the $129/mo plan, on us)</span></li>
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>21-day delivery · 8 revisions</b> — deposit to start, balance only on launch, like every package</span></li>
         </ul>
-      </details></div>
+      </details><a class="btn btn-gold" href="/order?pkg=elite">Order Elite — $2,399 →</a></div>
       </div>
       <div class="guarantee reveal" style="margin-top:26px">
         <h3>Need a full-stack build?</h3>
@@ -475,7 +493,7 @@ html{scroll-padding-top:212px}
   <div class="wrap foot">
     <div>
       <a class="brand" href="/" style="margin:0" aria-label="ObsidianHQ — home">
-        <img class="foot-logo" src="/assets/img-c77c7dda78.png" alt="ObsidianHQ — Design · Develop · Grow" width="1000" height="855" loading="lazy" decoding="async">
+        <img class="foot-logo" src="/assets/img-c77c7dda78.png" alt="ObsidianHQ — Design · Develop · Grow" width="1000" height="855" loading="eager" fetchpriority="high">
       </a>
       <p>ObsidianHQ — web design &amp; software. Premium websites, stores and web apps for businesses worldwide — built remotely, delivered across time zones. Email: <a href="mailto:hello@obsidianhq.studio" style="color:var(--gold-2);font-weight:600">hello@obsidianhq.studio</a></p>
       <nav aria-label="ObsidianHQ on social media" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a href="https://www.instagram.com/obsidianstudiohq/" target="_blank" rel="noopener noreferrer" aria-label="ObsidianHQ on Instagram" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(220,178,110,.55);border-radius:999px;color:var(--gold-2,#e8c98a);font-weight:600;text-decoration:none"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61597114955680" target="_blank" rel="noopener noreferrer" aria-label="ObsidianHQ on Facebook" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(220,178,110,.55);border-radius:999px;color:var(--gold-2,#e8c98a);font-weight:600;text-decoration:none"><svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"></path></svg>Facebook</a><a href="https://www.linkedin.com/company/obsidianstudiohq/" target="_blank" rel="noopener noreferrer" aria-label="ObsidianHQ on LinkedIn" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(220,178,110,.55);border-radius:999px;color:var(--gold-2,#e8c98a);font-weight:600;text-decoration:none"><svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.7c0-1.2.5-2 1.7-2 1.1 0 1.6.7 1.6 2V20H20v-6.6z"></path></svg>LinkedIn</a><a href="https://www.goodfirms.co/company/obsidian-studio" target="_blank" rel="noopener noreferrer" aria-label="ObsidianHQ on GoodFirms" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(220,178,110,.55);border-radius:999px;color:var(--gold-2,#e8c98a);font-weight:600;text-decoration:none"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>GoodFirms</a></nav>
