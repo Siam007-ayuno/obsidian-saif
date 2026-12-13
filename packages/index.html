@@ -254,32 +254,32 @@
 .audit-short .audit-actions .btn{padding:12px 20px;font-size:15px;min-height:48px}
 .audit-short .audit-note{font-size:13px;line-height:1.5;margin-top:10px}
 @media(max-width:620px){.audit-short{padding:22px 18px 18px}}
-.pkg-grid{grid-template-columns:repeat(3,1fr)!important;align-items:start}
+.pkg-grid{grid-template-columns:repeat(3,1fr)!important;align-items:stretch}
 @media(max-width:1024px){.pkg-grid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:640px){.pkg-grid{grid-template-columns:1fr!important}}
-.pkg{padding:26px 24px;position:relative}
+.pkg{padding:26px 24px;position:relative;display:flex;flex-direction:column}
 .pkg h3{font-size:20px}
 .pkg-price{flex-wrap:wrap}
 .pkg-price strong{font-size:34px}
 .pkg-was{opacity:.55;font-size:17px;margin-right:2px}
 .pkg-off{position:absolute;top:14px;right:14px;background:linear-gradient(160deg,#f0d49a,#dcb26e);color:#1a1204;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 10px}
-.pkg-details{margin:4px 0 18px;border-top:1px solid var(--line-soft);padding-top:12px}
+.pkg-details{margin:auto 0 18px;border-top:1px solid var(--line-soft);padding-top:12px}
 .pkg-details summary{cursor:pointer;font-weight:800;color:var(--gold-2,#e8c98a);font-size:14.5px;list-style:none}
 .pkg-details summary::-webkit-details-marker{display:none}
 .pkg-details summary::after{content:" ▾"}
 .pkg-details[open] summary::after{content:" ▴"}
 .pkg-details ul{margin-top:14px}
-.pkg .btn{margin-top:auto}
+.pkg .btn{margin-top:0}
 .pkg-shot{display:block;margin:16px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);line-height:0;transition:transform .25s ease,border-color .25s ease}
 .pkg-shot:hover{transform:translateY(-2px);border-color:rgba(220,178,110,.65)}
 .pkg-shot img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}
-.pkg-shot-cap{font-size:12.5px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+.pkg-shot-cap{font-size:12.5px;line-height:1.5;color:var(--muted);margin:8px 0 0;min-height:38px}
 .pkg-shot-cap a{color:var(--gold-2,#e8c98a);font-weight:700}
-@media(max-width:640px){.pkg-shot{margin-top:14px}}
+@media(max-width:640px){.pkg-shot{margin-top:14px}.pkg .tier{display:inline-block;max-width:calc(100% - 86px)}.pkg-flag{max-width:calc(100% - 86px)}}
 </style><p style="border:1px solid rgba(220,178,110,.55);border-radius:14px;padding:14px 18px;margin:18px 0"><b>Founder-built proof — PawStay is our own live directory: 225+ town pages, 3,000+ listings, 350+ guides, Google impressions started. We built the engine we sell. Visit pawstay.me and check it yourself.</b> <a href="/services/directory-website-development">See Directory Engine →</a></p>
 <div class="pkg-grid">
         <div class="pkg pilot reveal">
-          <span class="pkg-off">20% OFF</span><span class="tier">Paid Pilot — Strict Scope</span>
+          <span class="pkg-off">20% OFF</span><span class="pkg-flag" aria-hidden="true" style="visibility:hidden;display:flex">—</span><span class="tier">Paid Pilot — Strict Scope</span>
           <h3>Landing Pilot</h3>
           <span class="pkg-shot"><img src="/assets/pkg-pilot.webp" alt="Landing Pilot example — Flavours of Grenada concept landing page" width="1200" height="750" loading="eager" fetchpriority="high"></span>
           <p class="pkg-shot-cap">Concept demo — Flavours of Grenada, Grenada</p>
@@ -333,7 +333,7 @@
           </details><a class="btn btn-gold" href="/order?pkg=shopify">Order Shopify Store — $200 →</a>
         </div>
         <div class="pkg reveal">
-          <span class="pkg-off">20% OFF</span><span class="tier">Premium</span>
+          <span class="pkg-off">20% OFF</span><span class="pkg-flag" aria-hidden="true" style="visibility:hidden;display:flex">—</span><span class="tier">Premium</span>
           <h3>Website + Growth Setup</h3>
           <a class="pkg-shot" href="https://siam007-ayuno.github.io/albatross-demo/" target="_blank" rel="noopener" aria-label="See the Albatross London concept demo"><img src="/assets/pkg-premium.webp" alt="Premium example — Albatross London concept demo" width="1200" height="750" loading="eager" fetchpriority="high"></a>
           <p class="pkg-shot-cap">Concept demo — Albatross London · <a href="https://siam007-ayuno.github.io/albatross-demo/" target="_blank" rel="noopener">See it live →</a></p>
@@ -354,9 +354,9 @@
           <h3>Get found on Google</h3>
           <a class="pkg-shot" href="https://pawstay.me" target="_blank" rel="noopener" aria-label="Visit PawStay, our own live directory"><img src="/assets/pkg-seo.webp" alt="SEO Growth proof — PawStay, our own live UK directory" width="1200" height="750" loading="eager" fetchpriority="high"></a>
           <p class="pkg-shot-cap">Live directory — PawStay, our own UK directory · <a href="https://pawstay.me" target="_blank" rel="noopener">Visit pawstay.me →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$99</s><strong>$79</strong><span>one-time</span></div>
           <p>Already have a website? This is the one-time SEO package for it — we audit what's holding you back on Google, fix the on-page problems ourselves, and set up the tools that prove it's working. No rebuild, no monthly contract.</p>
           <div class="pkg-meta"><span>One-time payment</span><span>Up to 10 pages</span><span>1 Google Business Profile</span><span>30-day ranking check included</span></div>
-          <div class="pkg-price"><s class="pkg-was">$99</s><strong>$79</strong><span>one-time</span></div>
           <details class="pkg-details"><summary>See details</summary><ul>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Full SEO audit</b> of your existing website, in plain language</span></li>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>On-page fixes for up to 10 pages</b> — done for you, not just listed</span></li>
@@ -375,9 +375,10 @@
           <h3>A search engine you own</h3>
           <a class="pkg-shot" href="https://pawstay.me/dog-boarding/london/" target="_blank" rel="noopener" aria-label="See a PawStay town page live"><img src="/assets/pkg-directory.webp" alt="Directory Engine example — PawStay town page for London" width="1200" height="750" loading="eager" fetchpriority="high"></a>
           <p class="pkg-shot-cap">Live directory — PawStay town page, London · <a href="https://pawstay.me/dog-boarding/london/" target="_blank" rel="noopener">See it live →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$1,499–$4,999</s><strong style="font-size:clamp(27px,4vw,38px)">$1,199–$3,999</strong><span>one-time, by scope</span></div>
           <p>A blogging + directory website like PawStay, our own UK directory with 225+ town pages, 3,000+ listings and 350+ guides. Town, category and listing pages capture people ready to choose; guides answer what they search first. Every page links to the next answer — guide → town → listing → enquiry.</p>
           <div class="pkg-meta"><span>Delivery: 30 days</span><span>5 revisions</span><span>Up to 150 pages</span><span>Up to 500 listings</span><span>30 launch guides</span><span>Backend included</span><span>1 year scaling hosting included</span><span>3 months full support + SEO</span></div>
-          <div class="pkg-price"><s class="pkg-was">$1,499–$4,999</s><strong style="font-size:clamp(27px,4vw,38px)">$1,199–$3,999</strong><span>one-time, by scope</span></div>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--muted)">Need a different scope? <a href="/order?pkg=custom" style="color:var(--gold-2);font-weight:700">Custom order →</a> quoted in writing before work starts.</p>
           <details class="pkg-details"><summary>See details</summary><ul>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Niche &amp; keyword map</b> — what your market searches, by town, category and question</span></li>
             <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Programmatic templates</b> — home, town, category, listing and guide pages that scale</span></li>
@@ -392,20 +393,17 @@
           </ul>
           <p class="seo-honest">Honest note: a directory compounds over months, not days, and nobody can guarantee rankings, traffic or revenue. What we guarantee is the build — templates, data, schema, sitemap and internal linking, delivered and reported. <a href="/services/directory-website-development" style="color:var(--gold-2);font-weight:700">See how the engine works →</a></p>
         </details><a class="btn btn-gold" href="/order?pkg=directory">Order Directory Engine — from $1,199 →</a>
-          <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">Need a different scope? <a href="/order?pkg=custom" style="color:var(--gold-2);font-weight:700">Custom order →</a> quoted in writing before work starts.</p>
         </div>
       <div class="pkg elite-card reveal">
-        <span class="pkg-off">20% OFF</span><div>
+        <span class="pkg-off">20% OFF</span>
             <span class="pkg-flag">Flagship</span>
             <span class="tier">Elite</span>
             <h3>Immersive 3D Website</h3>
             <a class="pkg-shot" href="/" aria-label="See the 3D hero on our homepage"><img src="/assets/pkg-elite.webp" alt="Elite example — the immersive 3D hero on the ObsidianHQ homepage" width="1200" height="750" loading="eager" fetchpriority="high"></a>
             <p class="pkg-shot-cap">Our flagship 3D — this site's own hero · <a href="/">See it on our homepage →</a></p>
+          <div class="pkg-price"><s class="pkg-was">$2,999</s><strong>$2,399</strong></div>
             <p class="elite-blurb">Our flagship build for brands that want to be unforgettable — a premium website with a fully immersive 3D experience at its heart, priority support, and your first 3 months of Growth care included in the price.</p>
             <div class="pkg-meta"><span>Delivery: 21 days</span><span>8 revisions</span><span>Priority support</span><span>3 months of Growth care included</span></div>
-          </div>
-          <div class="pkg-price"><s class="pkg-was">$2,999</s><strong>$2,399</strong></div>
-            <a class="btn btn-gold" href="/order?pkg=elite">Order Elite — $2,399 →</a>
           <details class="pkg-details"><summary>See details</summary><ul class="elite-list">
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Immersive 3D / interactive hero</b> — your homepage becomes an experience visitors can explore, not just scroll</span></li>
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>Premium motion design</b> — considered animation and transitions across every page</span></li>
@@ -416,7 +414,7 @@
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>First 3 months of Growth care included</b> — hosting, updates and edits handled (the $129/mo plan, on us)</span></li>
           <li><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span><b>21-day delivery · 8 revisions</b> — deposit to start, balance only on launch, like every package</span></li>
         </ul>
-      </details></div>
+      </details><a class="btn btn-gold" href="/order?pkg=elite">Order Elite — $2,399 →</a></div>
       </div>
       <div class="guarantee reveal" style="margin-top:26px">
         <h3>Need a full-stack build?</h3>
