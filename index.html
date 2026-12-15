@@ -217,6 +217,43 @@ body.ed .hero-arrow{width:38px;height:38px;min-width:0;min-height:0;flex:none;pa
 body.ed .hero-pause{display:inline-flex;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.25);color:#c9c4b8;border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 </style>
 <style>
+/* Page-open intro v3 (15 Dec, evening) — cinematic "code becomes design":
+   gold hairline draws above the headline, kicker types code, headline
+   words resolve blur-to-sharp, buttons/proof rise in a staggered wave,
+   browser frame settles last with one gold glow pulse. Total ~1.4s.
+   Inline (like the rotator CSS) so it is never stale-cached. */
+.intro-on .hero h1{position:relative}
+.intro-on .hero h1::before{content:"";position:absolute;top:-34px;left:0;width:100%;height:1px;background:#dcb26e;transform:scaleX(0);transform-origin:left center;pointer-events:none;animation:ruleDraw .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ruleDraw{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+/* Headline words start a touch later and take a beat longer to resolve. */
+.intro-on .hero h1 .w,.intro-on .hero .hero-title .w{animation-delay:calc(180ms + var(--i,0)*55ms);animation-duration:.55s}
+/* Blinking block caret while the kicker types its line of code. */
+.intro-on .hero .kicker.code-kicker::after{content:"";display:inline-block;width:8px;height:1em;margin-left:3px;vertical-align:-.12em;background:#dcb26e;animation:caretBlink .5s steps(1,end) infinite}
+/* The browser-frame visual rises and settles last — ending exactly on its
+   base 30px editorial offset, so there is no snap when the intro ends. */
+.intro-on [data-intro-shot]{opacity:0;animation:shotIn .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,720ms)}
+@keyframes shotIn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(30px)}}
+.intro-on .browser-frame.intro-glow{animation:frameGlow .65s ease .75s both,frameFloat 7s ease-in-out 1.5s infinite alternate}
+@keyframes frameGlow{0%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 0 rgba(220,178,110,0)}45%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(220,178,110,.65),0 0 46px rgba(220,178,110,.28)}100%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 0 rgba(220,178,110,0)}}
+/* Final state: the shot keeps its base offset — no transform reset here. */
+.intro-done [data-intro-shot]{animation:none!important;opacity:1!important}
+/* Phone: softer blur so the word resolve never janks, and no glow pulse.
+   The shot also ends on its phone base (transform:none — the 30px
+   editorial offset is desktop-only), so it never snaps at intro end. */
+@media (max-width:640px){
+  .intro-on .hero h1 .w,.intro-on .hero .hero-title .w{animation-name:wInSoft}
+  .intro-on .browser-frame.intro-glow{animation:frameFloat 7s ease-in-out infinite alternate}
+}
+@media (max-width:620px){
+  .intro-on [data-intro-shot]{animation-name:shotInM}
+}
+@keyframes shotInM{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wInSoft{0%{opacity:0;transform:translateY(.18em);filter:blur(2px);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dcb26e}49%{opacity:.85;transform:translateY(.03em);filter:blur(1px);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dcb26e}50%{opacity:.9;transform:translateY(.01em);filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){
+  .intro-on [data-intro-shot],.intro-on .browser-frame.intro-glow{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
+<style>
 /* Christmas Sale banner (Dec 13) — premium black/gold, above the audit topbar */
 .xmas-topbar{max-width:1400px;margin:8px auto 0;padding:0 32px}
 .xmas-topbar a{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#171208;color:var(--gold-2);border:1px solid rgba(220,178,110,.55);border-radius:14px;padding:8px 18px;min-height:40px;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.35;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s}
@@ -807,7 +844,7 @@ html{scroll-padding-top:212px}
 
 <script src="/assets/site.881275cb4f.js" defer></script>
 <script src="/assets/hero-rotator.js?v=2" defer></script>
-<script src="/assets/intro.js?v=2" defer></script>
+<script src="/assets/intro.js?v=3" defer></script>
 <script src="/assets/audit-popup.js" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>

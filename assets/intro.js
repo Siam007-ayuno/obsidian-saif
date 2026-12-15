@@ -1,17 +1,25 @@
-/* Page-open intro — themed on web development: the hero headline builds
-   like code being written. The kicker types itself as a line of code,
-   the headline words resolve from mono gold "code" into sharp serif
-   type, and a caret blinks at the end of the line. Under ~1s total.
-   The intro plays on EVERY page load (no returning-visitor skip),
-   so it is always visible when the page is opened.
+/* Page-open intro v3 — cinematic "code becomes design".
+   The hero builds like a website being made, in one short beat:
+   (1) a gold hairline draws across above the headline (see the
+       .intro-on .hero h1::before rule, inline in index.html),
+   (2) the kicker types itself as one line of code, with a blinking
+       block caret, then resolves back to the studio label,
+   (3) headline words rise and resolve from mono gold "code" into
+       sharp serif, blur-to-sharp, staggered,
+   (4) lede, CTA buttons and proof items rise in a staggered wave,
+   (5) the PawStay browser-frame visual rises and settles LAST, with
+       one soft gold glow pulse, then the rotator controls fade in.
+   Total ~1.4s. The intro plays on EVERY page load (no
+   returning-visitor skip), so it is always visible when opened.
    Safety rules, in order:
    1. Nothing is hidden in CSS. The intro only exists when this script
       adds .intro-on — if JS fails, the page is fully visible, instantly.
    2. prefers-reduced-motion gets no animation at all (intro-done straight away).
    3. Any click/keypress during the intro skips it instantly (and
-      restores the kicker text), and a 1200ms timer guarantees the
+      restores the kicker text), and a 1500ms timer guarantees the
       final state even if an animation stalls.
-   4. Only opacity + transform are animated — no layout shift. */
+   4. Only opacity + transform (+ one small box-shadow pulse on the
+      frame, disabled on phones) are animated — no layout shift. */
 (function () {
   var doc = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,23 +69,41 @@
     });
   }
 
-  // Stagger the hero's pieces: kicker first, then headline words, then
-  // lede / CTAs / proof / visual / controls. Delays are only applied
+  // Stagger the hero's pieces in one wave: kicker first, then the
+  // headline words, lede, CTA buttons, proof items, the visual last,
+  // and the rotator controls to close. Delays are only applied
   // together with .intro-on, so nothing is ever stuck hidden.
-  var delays = { kicker: 0, lede: 250, ctas: 400, proof: 550, shot: 350, controls: 650 };
+  var delays = { lede: 420, cta: 540, ctaStep: 70, proof: 600, proofStep: 55, shot: 720, controls: 850 };
   document.querySelectorAll('.hero .hero-slide').forEach(function (slide) {
     var kicker = slide.querySelector('.kicker');
-    if (kicker) { kicker.setAttribute('data-intro', ''); kicker.style.setProperty('--d', delays.kicker + 'ms'); }
+    if (kicker) { kicker.setAttribute('data-intro', ''); kicker.style.setProperty('--d', '0ms'); }
     var lede = slide.querySelector('.hero-lede');
     if (lede) { lede.setAttribute('data-intro', ''); lede.style.setProperty('--d', delays.lede + 'ms'); }
-    var ctas = slide.querySelector('.hero-ctas');
-    if (ctas) { ctas.setAttribute('data-intro', ''); ctas.style.setProperty('--d', delays.ctas + 'ms'); }
-    var proof = slide.querySelector('.hero-proof');
-    if (proof) { proof.setAttribute('data-intro', ''); proof.style.setProperty('--d', delays.proof + 'ms'); }
+    // CTA buttons rise one by one instead of as a single block.
+    Array.prototype.slice.call(slide.querySelectorAll('.hero-ctas a')).forEach(function (btn, i) {
+      btn.setAttribute('data-intro', '');
+      btn.style.setProperty('--d', (delays.cta + i * delays.ctaStep) + 'ms');
+    });
+    // Proof items rise one by one instead of as a single block.
+    Array.prototype.slice.call(slide.querySelectorAll('.hero-proof .proof-item')).forEach(function (item, i) {
+      item.setAttribute('data-intro', '');
+      item.style.setProperty('--d', (delays.proof + i * delays.proofStep) + 'ms');
+    });
+    // The visual rises and settles LAST. Slides whose visual is a
+    // browser frame get the rise + one gold glow pulse; the rank-panel
+    // slide keeps a plain fade.
     var shot = slide.querySelector('.hero-shot, .hero-panel, .hero-panel-wrap');
-    // Fade only, no translate: .hero-shot already carries a 30px editorial
-    // offset in the base CSS, and a translate animation would fight it.
-    if (shot) { shot.setAttribute('data-intro-fade', ''); shot.style.setProperty('--d', delays.shot + 'ms'); }
+    if (shot) {
+      var frame = shot.querySelector ? shot.querySelector('.browser-frame') : null;
+      if (frame) {
+        shot.setAttribute('data-intro-shot', '');
+        shot.style.setProperty('--d', delays.shot + 'ms');
+        frame.classList.add('intro-glow');
+      } else {
+        shot.setAttribute('data-intro-fade', '');
+        shot.style.setProperty('--d', delays.shot + 'ms');
+      }
+    }
   });
   var controls = document.querySelector('.hero-controls');
   if (controls) { controls.setAttribute('data-intro', ''); controls.style.setProperty('--d', delays.controls + 'ms'); }
@@ -114,7 +140,9 @@
   }
 
   doc.classList.add('intro-on');
-  setTimeout(done, 1200);
+  setTimeout(done, 1400);
+  // Hard safety: the final state is guaranteed even if an animation stalls.
+  setTimeout(done, 1500);
   window.addEventListener('pointerdown', done, { once: true });
   window.addEventListener('keydown', done, { once: true });
 })();
