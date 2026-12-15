@@ -12,10 +12,10 @@
         .then(function(res){
           if (res && res.ok) return res;
           // Fallback: direct to the inbox relay from the browser (real referer)
-          return fetch('https://formsubmit.co/ajax/hello@obsidianhq.studio', {
+          return fetch('https://api.web3forms.com/submit', {
             method:'POST', keepalive:true,
             headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body: JSON.stringify({_subject:subject, _template:'table', _captcha:'false', form:kind, message:text})
+            body: JSON.stringify({access_key:'4cb00e0f-7c56-4254-bb9e-3cd9a4a39164', subject:subject, from_name:'ObsidianHQ Website', form:kind, message:text})
           }).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
             .then(function(d){
               var ok = d && (d.success === true || d.success === 'true');
@@ -27,15 +27,11 @@
   };
 
 
-  /* Ask for mic permission explicitly first (Android Chrome: starting
-     SpeechRecognition alone can fail 'not-allowed' without a prompt). */
-  window.__obsMic = function(){
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(true);
-    return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      stream.getTracks().forEach(function(t){ t.stop(); });
-      return true;
-    });
-  };
+  /* NOTE: do NOT getUserMedia() before SpeechRecognition. On Android
+     Chrome, opening then stopping a mic stream makes recognition abort
+     right after the permission prompt ("permission, then stops").
+     SpeechRecognition shows its own permission prompt — start it
+     synchronously inside the tap handler instead. */
 
   /* Voice brief input (speech-to-text, browser built-in, no upload).
      Buttons: [data-voice-for="fieldId"] + optional [data-voice-lang] select.
@@ -51,15 +47,24 @@
         btn.textContent = '🎙 Voice not supported in this browser';
         return;
       }
-      var rec = null, listening = false;
+      var rec = null, listening = false, want = false, restarts = 0, langIdx = 0, base = '';
       btn.addEventListener('click', function(){
-        if (listening && rec) { rec.stop(); return; }
+        if (want && rec) { want = false; try { rec.stop(); } catch(e){} btn.textContent = '🎙 Speak your brief'; return; }
+        want = true; restarts = 0; langIdx = 0;
+        base = field.value ? field.value.replace(/\s+$/, '') + ' ' : '';
+        btn.textContent = '⏹ Stop voice input';
+        if (status) status.textContent = 'Listening… speak now. Tap stop when done.';
+        startRec();
+      });
+      function startRec(){
         var langSel = document.querySelector('[data-voice-lang]');
+        var langs = langSel ? [langSel.value] : [(navigator.language || 'en-US'), 'en-US', 'en-GB'];
+        if (langs[0] && langs[0].indexOf('bn') === 0) langs = [langs[0], 'bn-IN', 'en-US'];
         rec = new SR();
-        rec.lang = langSel ? langSel.value : (navigator.language || 'en-US');
+        rec.lang = langs[Math.min(langIdx, langs.length - 1)];
         rec.interimResults = true;
-        rec.continuous = true;
-        var base = field.value ? field.value.replace(/\s+$/, '') + ' ' : '';
+        rec.continuous = false; /* Android ends per phrase; we auto-restart */
+        rec.maxAlternatives = 1;
         rec.onresult = function(e){
           var finalText = '', interim = '';
           for (var i = e.resultIndex; i < e.results.length; i++) {
@@ -77,19 +82,27 @@
         };
         rec.onend = function(){
           listening = false;
+          if (want && restarts < 40) { /* phrase ended, keep listening with a FRESH recognizer (Android reuses badly) */
+            restarts++;
+            setTimeout(function(){ if (want) startRec(); }, 250);
+            return;
+          }
+          want = false;
           btn.textContent = '🎙 Speak your brief';
           if (status) status.textContent = 'Voice added — check the text, edit anything, then submit.';
         };
         rec.onerror = function(e){
-          listening = false;
+          if (e.error === 'no-speech' || e.error === 'aborted') return; /* onend restarts */
+          if (e.error === 'language-not-supported' && langIdx < 2) { langIdx++; return; }
+          if (e.error === 'network' && restarts < 3) { if (status) status.textContent = 'Reconnecting mic…'; return; }
+          want = false; listening = false;
           btn.textContent = '🎙 Speak your brief';
-          if (status) status.textContent = (e.error === 'not-allowed' || e.error === 'service-not-allowed')
-            ? 'Microphone blocked — allow mic permission in your browser, or type instead.'
+          if (status) status.textContent = (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture')
+            ? 'Mic error (' + e.error + ') — permission is on, so check Android Settings > Google voice typing is enabled, then retry. Or type instead.'
             : 'Voice input stopped (' + e.error + ') — tap to try again, or type instead.';
         };
-        window.__obsMic().then(function(){ try { rec.start(); } catch(e) {} })
-          .catch(function(){ if (status) status.textContent = 'Microphone blocked — tap the lock icon in the address bar, allow Microphone, then try again. Or type instead.'; });
-      });
+        try { rec.start(); } catch(e){ if (want && restarts < 40) { restarts++; setTimeout(function(){ if (want) startRec(); }, 400); } else { want = false; btn.textContent = '🎙 Speak your brief'; if (status) status.textContent = 'Voice could not start — tap to try again, or type instead.'; } }
+      }
     });
   })();
   // Mobile menu
@@ -179,7 +192,7 @@
       if (submitBtn) submitBtn.style.display = 'none';
       return;
     }
-    var lines = ['PROJECT BRIEF — for Obsidian Studio', ''];
+    var lines = ['PROJECT BRIEF — for ObsidianHQ', ''];
     if (name) lines.push('Business: ' + name);
     if (type) lines.push('I need: ' + type.replace(/&amp;/g,'&'));
     var engage = getEngage();
@@ -201,7 +214,7 @@
     if (engage === 'Free Website & Business Audit') {
       lines.push('Please send me my free Website & Business Audit within 24–48 hours — speed, mobile, SEO basics, Google presence and WhatsApp / enquiry flow, with my top 5 fixes. I understand it is free, with no obligation.');
     } else if (engage) {
-      lines.push('Please send me a plan and a fixed quote.');
+      lines.push('Please send me a plan and a scoped quote — price agreed in writing.');
     } else {
       lines.push('Please contact me for an audit or a consultancy chat.');
     }
@@ -235,15 +248,27 @@
 
 
   if (submitBtn) submitBtn.addEventListener('click', function(){
-    if (!lastBrief) { renderBrief(); if (!lastBrief) return; }
+    renderBrief();
+    var _em=document.getElementById('contactEmail'), _wa=document.getElementById('contactWhatsapp');
+    var _email=_em?_em.value.trim():'', _whats=_wa?_wa.value.trim():'';
+    var _emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(_email);
+    var _waOk=_whats.replace(/[^0-9]/g,'').length>=7;
+    if (!_emailOk && !_waOk) {
+      if (submitMsg) { submitMsg.textContent='Please add your email or WhatsApp number above — without it we cannot reply to your brief.'; submitMsg.classList.add('show'); }
+      var _f=_email?_em:(_whats?_wa:_em); if(_f){_f.focus(); _f.scrollIntoView({behavior:'smooth',block:'center'});}
+      return;
+    }
+    if (!lastBrief) return;
     submitBtn.disabled = true;
     if (submitMsg) { submitMsg.textContent = 'Submitting…'; submitMsg.classList.add('show'); }
-    window.__obsSave('brief', 'Project brief — Obsidian Studio website', lastBrief).then(function(res){
+    window.__obsSave('brief', 'Project brief — ObsidianHQ website', lastBrief).then(function(res){
       submitBtn.disabled = false;
       if (submitMsg) {
-        submitMsg.textContent = (res && res.ok)
-          ? 'Submitted and saved to our inbox — we reply within 24 hours. Want it faster? Send the same brief on WhatsApp too.'
-          : 'Saved copy ready — please also send it on WhatsApp or email so nothing is lost.';
+        if (res && res.ok) {
+          submitMsg.textContent = 'Submitted and saved to our inbox — we reply within 24 hours. Want it faster? Send the same brief on WhatsApp too.';
+        } else {
+          submitMsg.innerHTML = 'Inbox relay is busy — send this brief on <a href="https://wa.me/8801581979780?text=' + encodeURIComponent(lastBrief) + '" target="_blank" rel="noopener" style="color:var(--gold-2);font-weight:700;text-decoration:underline">WhatsApp (one tap, brief pre-filled)</a> or email hello@obsidianhq.studio so nothing is lost.';
+        }
         submitMsg.classList.add('show');
       }
     });
@@ -265,7 +290,7 @@
     if (!a || a === document || !a.getAttribute) return;
     try {
       var cur = JSON.parse(sessionStorage.getItem('obsBriefSel') || '{}');
-      if (a.getAttribute('data-pkg')) cur.pkg = ({'Business Website (Launch)':'New business website','Online Store (Sell)':'Online store','Custom Web App (Build)':'Custom web app / software','Elite — Immersive 3D Website ($2,999)':'Elite — Immersive 3D Website ($2,999)','SEO Growth ($149)':'SEO & speed improvement'})[a.getAttribute('data-pkg')] || cur.pkg;
+      if (a.getAttribute('data-pkg')) cur.pkg = ({'Business Website (Launch)':'New business website','Online Store (Sell)':'Online store','Custom Web App (Build)':'Custom web app / software','Elite — Immersive 3D Website ($2,399)':'Elite — Immersive 3D Website ($2,399)','SEO Growth ($79)':'SEO & speed improvement','Shopify Store ($200)':'Online store'})[a.getAttribute('data-pkg')] || cur.pkg;
       if (a.getAttribute('data-engage')) cur.engage = a.getAttribute('data-engage');
       if (a.getAttribute('data-budget')) cur.budget = a.getAttribute('data-budget');
       if (a.getAttribute('data-route')) cur.route = a.getAttribute('data-route');
@@ -281,8 +306,8 @@
         'Business Website (Launch)': 'New business website',
         'Online Store (Sell)': 'Online store',
         'Custom Web App (Build)': 'Custom web app / software',
-        'Elite — Immersive 3D Website ($2,999)': 'Elite — Immersive 3D Website ($2,999)',
-        'SEO Growth ($149)': 'SEO & speed improvement'
+        'Elite — Immersive 3D Website ($2,399)': 'Elite — Immersive 3D Website ($2,399)',
+        'SEO Growth ($79)': 'SEO & speed improvement'
       };
       var target = map[pkg];
       document.querySelectorAll('#typeChips .chip').forEach(function(c){
@@ -301,7 +326,7 @@
     });
   });
 
-  // Flagship package buttons also pre-select the budget chip (Elite — $2,999)
+  // Flagship package buttons also pre-select the budget chip (Elite — $2,399)
   document.querySelectorAll('[data-budget]').forEach(function(link){
     link.addEventListener('click', function(){
       var target = link.getAttribute('data-budget');
@@ -329,510 +354,50 @@
   setTimeout(function(){
     document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
   }, 2600);
-
-  /* ================= AI SALES ASSISTANT ================= */
-  var fab = document.getElementById('chatFab');
-  var panel = document.getElementById('chatPanel');
-  var body = document.getElementById('chatBody');
-  var chipsBox = document.getElementById('chatChips');
-  var form = document.getElementById('chatForm');
-  var input = document.getElementById('chatInput');
-  var started = false;
-  var lead = { need:'', business:'' };
-  var askedBusiness = false;
-
-  /* Obsidian crystal mascot — the same inline SVG as the launcher and
-     header avatars, stamped beside every bot message. Pure CSS motion
-     (blink, bob, wave, bounce); nothing here runs under reduced motion. */
-  var MASCOT_SVG = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path d="M24 4 L37 15 L33.5 39 Q24 45.5 14.5 39 L11 15 Z" fill="#14110b" stroke="#dcb26e" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 4 L29 15 L19 15 Z" fill="#f0d49a" opacity=".16"/><path d="M11 15 L19 15 L21 40 L14.5 39 Z" fill="#ffffff" opacity=".05"/><path d="M19 15 L21 40 M29 15 L27 40 M11 15 H37" stroke="#dcb26e" stroke-width="1" opacity=".4"/><g class="arm"><path d="M35.8 24 Q42 23 42.5 17.5" stroke="#dcb26e" stroke-width="2.6" stroke-linecap="round"/><circle cx="42.5" cy="16.3" r="2.1" fill="#14110b" stroke="#dcb26e" stroke-width="1.3"/></g><g class="eyes"><ellipse cx="19" cy="25" rx="3.1" ry="3.9" fill="#f4f1ea"/><ellipse cx="29" cy="25" rx="3.1" ry="3.9" fill="#f4f1ea"/><circle cx="19.5" cy="26" r="1.7" fill="#171106"/><circle cx="29.5" cy="26" r="1.7" fill="#171106"/><circle cx="18.9" cy="25.1" r=".55" fill="#ffffff"/><circle cx="28.9" cy="25.1" r=".55" fill="#ffffff"/></g><path d="M20.5 32 Q24 34.6 27.5 32" stroke="#f0d49a" stroke-width="1.7" stroke-linecap="round"/><path class="spark" d="M9 4.5 L10.1 7.9 L13.5 9 L10.1 10.1 L9 13.5 L7.9 10.1 L4.5 9 L7.9 7.9 Z" fill="#f0d49a"/></svg>';
-  function mascotSpan(cls){
-    return '<span class="mascot ' + cls + '" aria-hidden="true">' + MASCOT_SVG + '</span>';
-  }
-  function mascotBounce(){
-    var svg = panel.querySelector('.mascot-head svg');
-    if (!svg) return;
-    svg.classList.remove('is-bouncing');
-    void svg.getBoundingClientRect();
-    svg.classList.add('is-bouncing');
-    setTimeout(function(){ svg.classList.remove('is-bouncing'); }, 650);
-  }
-
-  var KB = {
-    services: "Here's what we build at Obsidian Studio:\n\n<strong>Business Websites</strong> — premium company sites that make buyers trust you before the first call.\n<strong>Online Stores</strong> — product catalogues, sale campaigns, and checkout with cards, PayPal, Stripe and local payment options.\n<strong>Web Apps &amp; Software</strong> — calculators, dashboards, booking tools, custom systems.\n<strong>SEO &amp; Speed</strong> — audits, structured data and Core Web Vitals tuning so Google sends you buyers.\n\nWhich of these sounds closest to what you need?",
-    price: "Clear pricing — no vague quotes:\n\n<strong>Standard — $250</strong>: our anchor package. Up to 5 pages, custom design, basic SEO + Google Business setup. Delivery in <strong>6 days</strong>, <strong>3 revisions</strong> included.\n<strong>Premium — $450</strong> (founding price): up to 10 pages, everything in Standard plus an AI chatbot and 30 days support. Delivery in <strong>10 days</strong>, <strong>5 revisions</strong> included.\n<strong>Landing Pilot — $80</strong>: a strict-scope paid pilot — exactly one page, delivery in <strong>3 days</strong>, <strong>2 revisions</strong>. A first step, not a full website.\n<strong>Elite — $2,999</strong> (our flagship): an immersive 3D website with an interactive hero and premium motion design, up to 15 pages, AI chatbot, advanced SEO and priority support. Delivery in <strong>21 days</strong>, <strong>8 revisions</strong> — and your first 3 months of Growth care are included.\n\nYou pay a deposit to start and the balance only on launch, with a 14-day fix guarantee after launch. Most clients start with Standard ($250) — which one sounds right for your business?",
-    elite: "Elite is our <strong>flagship</strong> — the build for brands that want to be unforgettable:\n\n<strong>Immersive 3D / interactive hero</strong> — your homepage becomes an experience visitors can explore, not just scroll.\n<strong>Premium motion design</strong> — considered animation across every page.\n<strong>Up to 15 pages</strong>, custom flagship design — everything in Premium, taken further.\n<strong>AI chatbot</strong> answering visitors and capturing enquiries around the clock.\n<strong>Advanced SEO</strong> — technical setup, structured data and speed tuning.\n<strong>Priority support</strong> — first in the queue, every time.\n<strong>First 3 months of Growth care included</strong> — hosting, updates and edits handled (the $129/mo plan, on us).\n\nPrice <strong>$2,999</strong>, delivery in <strong>21 days</strong>, <strong>8 revisions</strong> — deposit to start, balance only on launch, like every package. Want me to point you to the brief?",
-    timeline: "Fast, fixed, and in writing:\n\n<strong>Landing Pilot — $80</strong>: delivery in <strong>3 days</strong>, 2 revisions.\n<strong>Standard — $250</strong>: delivery in <strong>6 days</strong>, 3 revisions.\n<strong>Premium — $450</strong>: delivery in <strong>10 days</strong>, 5 revisions.\n<strong>Elite — $2,999</strong>: delivery in <strong>21 days</strong>, 8 revisions.\n\nDay 1 is discovery and your written plan, then design, build and testing on real phones, and launch with a plain-language handover summary — all inside your package timeline.",
-    process: "Our process has four steps, and it's the same on every project:\n\n<strong>1. Discover</strong> — we learn your business and customers; you get a plan + fixed quote.\n<strong>2. Design</strong> — a real preview of your homepage before anything else is built.\n<strong>3. Build</strong> — mobile-first, every button and form tested by hand.\n<strong>4. Launch &amp; Grow</strong> — we launch, connect search tools, and hand over a summary of what your site does for you.\n\nNo chaos, no disappearing developer. You always know what happens next.",
-    work: "Real projects, all live:\n\n<strong>Mahi International</strong> — a premium deep-teal and amber website for a chemical supplier: product catalogue of 9 products with pack size, MOQ and lead times, and one-tap WhatsApp enquiries per product.\n<strong>PAW PAW BD</strong> — SEO and growth work for a live online pet store: 221 of 223 products SEO-optimised, structured data, sale campaigns, homepage ~8s → ~9ms cached.\n\nThe Work page also has a What we deliver section and 16 live concept demos — law firms, restaurants, gyms, clinics and more — so you can see our design range. Open the Work page to explore them, then imagine your business presented like that.",
-    why: "Why clients pick Obsidian over a cheaper freelancer or a template shop:\n\n<strong>Premium by design</strong> — your site is judged in ten seconds; we design to the standard of brands your clients already trust.\n<strong>Every button works</strong> — we test every link, form and tap target before handover. One dead button costs you a customer.\n<strong>Built to be found</strong> — SEO structure, speed and mobile come standard, not as an upsell.\n<strong>You talk to the founder</strong> — one accountable lead coordinating the specialist bench, in clear English wherever you're based.\n\nThat's the whole pitch: a site that looks expensive, works perfectly, and gets found.",
-    tech: "We build with modern, fast technology and clean, tested code — no plugin pile-ups that break in six months. Every build is mobile-first, deployed live with a real URL, and tuned for Core Web Vitals so it opens fast on any phone and any connection, anywhere in the world.\n\nFor stores, we set up the payment options your customers already trust — cards, PayPal, Stripe and the local methods for your market.",
-    team: "Obsidian is a <strong>founder-led studio with a specialist bench</strong> — every project is led personally by our founder, <strong>MD. Saif Siam</strong>, who sets the standard, coordinates the specialists and quality-checks every page before launch. He doesn't pretend to do everything alone: professional expert builders are brought in per project, per segment.\n\nEvery segment has its own specialists:\n\n<strong>Premium UI/UX design</strong> — expert designers, custom and mobile-first, never a copied template.\n<strong>Front-end development</strong> — expert builders writing clean, fast code that works on any phone, anywhere, including web apps and custom tools.\n<strong>E-commerce</strong> — store specialists for product pages, sale campaigns and card / PayPal / Stripe-friendly checkout.\n<strong>SEO &amp; performance</strong> — SEO specialists for technical audits, structured data and Core Web Vitals (including SEO fixes across 221 of 223 products for PAW PAW BD).\n<strong>Automation &amp; AI</strong> — automation experts for WhatsApp auto-replies, booking reminders, lead follow-ups and chatbots.\n<strong>Care &amp; support</strong> — care specialists for hosting, updates, backups and small edits after launch.\n\nThat's why our sites come out topnotch: a specialist on every segment, and one accountable founder-led lead from start to launch.",
-    global: "Yes — Obsidian is a <strong>remote-first studio working with clients worldwide</strong>, across time zones.\n\nEverything runs online: communication in clear English by message and email, design previews you can open from anywhere, and async updates — so progress lands in your inbox without a meeting in the middle of your night. Delivery dates are agreed in writing before we start, and the fixed package price is the same wherever you're based: <strong>Landing Pilot $80</strong>, <strong>Standard $250</strong>, <strong>Premium $450</strong> (founding price).\n\nTell me where you're based and what your business does, and I'll point you to the right package.",
-    support: "Launch is not goodbye. You get a plain-language handover summary of everything that was built and what it does, plus a 14-day fix guarantee after launch. Premium includes <strong>30 days of support</strong>; after that, most clients continue on a <strong>Care plan from $79/mo</strong> — hosting included, plus updates, backups, security, monitoring, small edits and a monthly care report in one line. Cancel anytime. Ongoing SEO, campaigns and new features are available as follow-on work whenever you're ready.",
-    contract: "Yes — we work on contract too:\n\n<strong>Care — $79/mo</strong>: hosting included, updates tested before they go live, backups, security checks, uptime &amp; speed monitoring, 30 min of small edits, bug fixes, and a plain-English monthly care report.\n<strong>Care Growth — $129/mo</strong>: everything in Care plus 60 min of edits and priority replies in 1–2 business days.\n<strong>Care Partner — $199/mo</strong>: everything in Growth plus 120 min of edits, first in the queue and a quarterly check-in.\n<strong>Studio Retainer — from $300/mo</strong>: 6 hours a month of design, development and SEO as a task queue, with a monthly report. 3-month minimum, then month-to-month.\n\nCare plans are month-to-month and cancel anytime. Redesigns, new features, domain and paid licences are never inside a plan — always quoted separately, in writing. And if you refer a business that signs with us, you choose: 10% of their first project, or one free month of Care. Open the <strong>Care &amp; Contracts</strong> page for the full lists.",
-    order: "You can order two ways — your choice:\n\n<strong>Direct (outside Fiverr)</strong> — fill the 2-minute brief on the Studio &amp; Contact page and pick \"Direct\". You get a free 15–30 min discovery call (no pitch, no obligation) and a <strong>written fixed quote within 24–48 hours</strong>. You pay a deposit to start and the balance only on launch. WhatsApp is fastest; brief and email replies land within 24 hours.\n\n<strong>On Fiverr</strong> — the same studio and scope (marketplace prices shown on the gig), with Fiverr's escrow protection and our verified reviews there. Pick \"On Fiverr\" in the brief, or open the gig from the link on the Reviews page.\n\nStart free if you prefer: the <strong>Free Website &amp; Business Audit</strong> (top 5 fixes in 24–48 hours, no obligation). There's also the deeper <strong>$49 Website Health Check</strong>, credited toward any build you start afterwards.",
-    reviews: "Fair question — here's the honest answer. We're a young studio, so instead of a wall of quotes we show <strong>case studies</strong> you can check: Mahi International (supplier site, WhatsApp enquiries) and PAW PAW BD (223-product SEO audit for a live pet store).\n\n<strong>Verified buyer reviews live on our Fiverr profile</strong>, where Fiverr verifies each order — and the Reviews page links straight to the gig. And if you'd like to speak to a past client first, we can arrange a <strong>reference call</strong> with a client who has agreed to take one. Open the <strong>Reviews &amp; Proof</strong> page for the full picture.",
-    payment: "Simple, and built to protect you:\n\n<strong>Deposit to start</strong> — that books your project and starts the work. It's all you pay until launch.\n<strong>Balance only on launch</strong> — the rest is due when your site is live and you've seen it working. Never before.\n\nPay by card, PayPal or bank transfer — or order through Fiverr if you'd like escrow holding your payment until you approve the delivery. Every launch also carries a <strong>14-day fix guarantee</strong>.",
-    revisions: "Every package includes revision rounds, so the design feels right before launch:\n\n<strong>Landing Pilot — 2 revisions · Standard — 3 · Premium — 5 · Elite — 8.</strong>\n\nA revision is a round of changes on the pages we're building — colours, photos, wording, layout. Most clients spend theirs there. A bigger change of direction mid-build is always quoted in writing first — no surprise bills.",
-    hosting: "Hosting, kept simple:\n\n<strong>Included in Care</strong> — every Care plan (from <strong>$79/mo</strong>) includes hosting on our server: SSL, daily backups, security and uptime monitoring in one monthly line.\n<strong>Your domain stays yours</strong> — the domain name itself isn't in the package price (it's registered in your name, so you own it); we set it up and connect it for you.\n<strong>Prefer your own hosting?</strong> We'll build on your provider instead — Namecheap, Hostinger, Bluehost, whoever you like — and hand everything over. No lock-in, ever.",
-    freeaudit: "Yes — we offer a <strong>Free Website &amp; Business Audit</strong>, and it really is free: <strong>no charge, no card, no obligation</strong>.\n\nSend us your website and we check:\n\n<strong>Speed</strong> — how fast it loads on a real phone.\n<strong>Mobile</strong> — how it looks and works where most customers meet you.\n<strong>SEO basics</strong> — titles and structure Google needs.\n<strong>Google presence</strong> — whether local customers can find you.\n<strong>WhatsApp &amp; enquiry flow</strong> — whether a visitor can reach you in one tap, and where enquiries leak.\n\nYou get your <strong>top 5 fixes</strong>, in priority order, delivered within <strong>24–48 hours</strong> — use them with us or with anyone else.\n\nClaim it two ways: tap <strong>WhatsApp</strong> below and add your website address, or open the brief — <strong>Free Audit is pre-selected</strong> there.\n\nWant deeper afterwards? The <strong>$49 Health Check</strong> is the paid, hands-on version — every button and form tested one by one — credited toward any build you start with us.",
-    healthcheck: "Start free first if you like: our <strong>Free Website &amp; Business Audit</strong> checks speed, mobile, SEO basics, Google presence and your enquiry flow, with your top 5 fixes in 24–48 hours — no obligation.\n\nThe <strong>Website Health Check — $49</strong> is the deeper paid option if you already have a site:\n\nWe audit speed, SEO structure, the mobile experience, and whether every button and form actually works, tested hands-on — then hand you a detailed fix-first priority list: what to fix, in what order, and why.\n\nAnd the $49 is <strong>credited toward any build</strong> you start with us afterwards. Want one? Pick the $49 Health Check in the 2-minute brief, or ask me anything about it here.",
-    sdlc: "We build with a proven <strong>SDLC model</strong> — seven stages, in order, on every project:\n\n<strong>1. Planning &amp; discovery</strong> — plan, fixed quote and delivery date in writing.\n<strong>2. Requirements</strong> — a plain-language spec of exactly what gets built.\n<strong>3. Design</strong> — a real preview of your site, approved by you first.\n<strong>4. Development</strong> — mobile-first build, with progress previews.\n<strong>5. Testing &amp; QA</strong> — every link, form and phone view checked by hand.\n<strong>6. Deployment</strong> — live on your domain, connected to search tools.\n<strong>7. Maintenance &amp; care</strong> — updates and fixes after launch.\n\nIt's why our quotes stay fixed and our dates hold. The Studio page walks through the full model.",
-    seo: "Yes — SEO is built into how we work, not bolted on afterwards:\n\n<strong>Every build</strong> gets clean structure, proper meta tags and mobile-first speed. <strong>Standard</strong> adds basic SEO plus Google Business setup; <strong>Elite</strong> adds advanced SEO with structured data.\n<strong>Standalone SEO work</strong> starts with an audit and a fix-first priority order, then structured data so your products show rich in Google, and Core Web Vitals tuned for real phones. For PAW PAW BD we SEO-fixed 221 of 223 products.\n\nAlready have a site and only want the SEO work? The standalone <strong>SEO Growth package — $149 one-time</strong> covers a full audit, on-page fixes for up to 10 pages, titles and meta descriptions written for you, Google Search Console + sitemap setup, speed quick wins, and a 30-day ranking check — no rebuild, no monthly contract.\n\nOne honest note: solid structure gets you indexed and ready to rank — rankings build over weeks, and anyone promising #1 overnight is selling you something. Want us to look at your site first? Start with the free audit — or the $49 Health Check for the deeper version.",
-    chatbot: "Good eye — this chat is an example of one. A small honesty note: I'm a <strong>scripted assistant</strong>, answering from the studio's playbook — the bots we build for clients work the same way, trained on their business.\n\nOn your site, a chatbot answers visitor questions, explains your prices and captures enquiries while you sleep:\n\n<strong>Premium ($450)</strong> and <strong>Elite ($2,999)</strong> include one.\n<strong>Already have a site?</strong> We can add a chatbot to it as a quick win — scoped on a free discovery call and quoted in writing before we start.\n\nTell me what your business sells and I'll point you to the right route.",
-    industries: "We've designed across a wide range — the Work page has <strong>16 live concept demos</strong> you can open and click through:\n\nLaw firms · restaurants &amp; cafés · clinics &amp; dermatology · gyms · salons · boutiques · real estate · trading &amp; manufacturing · education · industrial suppliers.\n\nReal client work runs from a B2B chemical supplier to an online pet store. The pattern is the same in every industry: premium design, the details buyers decide on, and one-tap enquiries. Which industry is yours?",
-    concept: "Here's our favourite part — we work <strong>concept-first</strong>:\n\nBefore you commit to a full build, you see a <strong>real preview of your own homepage</strong> — your name, your products, your colours. Not a generic template. We sent personal concepts to 25 businesses this week alone, because seeing your own business presented at this standard makes the decision easy.\n\nThe full process keeps the same rule: you approve the design preview, then we build the rest. The Work page also has 16 live concept demos if you want to browse the range first. Shall I start yours with the 2-minute brief?",
-    expensive: "Fair question — let me put the price in context:\n\nA DIY builder rents you a template forever, and still leaves the design, copy and SEO to you. A cut-price freelancer is cheaper until they disappear mid-project. Our prices are <strong>fixed, in writing, and split</strong> — deposit to start, balance only when your site is live.\n\nAnd there are gentler ways in:\n<strong>Landing Pilot — $80</strong> — one page, live in 3 days; proof before you commit more.\n<strong>Standard — $250</strong> — where most clients land: a full site in 6 days.\n<strong>Free Audit</strong> — already have a site? We check what's hurting it and send your top 5 fixes, free. The deeper <strong>$49 Health Check</strong> credits toward a build.\n\nWhich of those feels like the right size for now?",
-    ownsite: "Then you're ahead of most people — the real question is whether your current site is <strong>earning its place</strong>. Start with our <strong>Free Website &amp; Business Audit</strong> — speed, mobile, SEO basics, Google presence and enquiry flow, with your top 5 fixes in 24–48 hours, no obligation. Two further options:\n\n<strong>$49 Website Health Check</strong> — the deeper paid audit — we audit design, speed, SEO and whether every button works, and hand you a fix-first priority list. Credited toward any build afterwards.\n<strong>Redesign</strong> — some of our best work. We keep what already earns its place and rebuild what doesn't — like Mahi International, rebuilt into a premium catalogue with one-tap WhatsApp enquiries.\n\nWant to start with the Health Check, or tell me what's bugging you about the current site?",
-    own: "Completely yours. On final payment you own <strong>the site, its content and your accounts</strong> — no lock-in, and nothing held hostage if you ever move on. Hosting is included while you're on a Care plan, or take the site to your own hosting and domain. Your choice, always.",
-    guarantee: "You're covered three ways:\n\n<strong>Balance only on launch</strong> — you never pay in full before you've seen your site live.\n<strong>14-day fix guarantee</strong> — anything that breaks, or doesn't match what we agreed, within 14 days of launch: we fix it free.\n<strong>Care cancels anytime</strong> — month-to-month, no lock-in, and the site stays yours either way.\n\nWant a marketplace in the middle too? Order through Fiverr and your payment sits in escrow until you approve the delivery.",
-    startinfo: "Starting is light — I need very little from you:\n\n<strong>Your business details</strong> — name, what you sell, where you're based.\n<strong>Your products or services</strong> — a simple list is plenty.\n<strong>Any photos you have</strong> — no photos or written content yet? We handle that in the plan, and you approve everything before it goes live.\n\nThe 2-minute brief collects exactly this — then a free discovery call and a written fixed quote within 24–48 hours.",
-    human: "Honest answer: I'm <strong>Obsidian's scripted assistant</strong> — I reply instantly from the studio's playbook, but I'm not a live human, and I'd never pretend to be.\n\nFor a real conversation, message <strong>Saif — the founder</strong> — directly on WhatsApp. He leads every project and quality-checks every build, and WhatsApp is where he replies fastest. Tap the green button below; your first message is already written.",
-    contact: "Fastest first: <strong>WhatsApp</strong> — tap the green button below and you'll be chatting with Saif, the founder, directly. Your first message is already written.\n\nPrefer email? <strong>hello@obsidianhq.studio</strong> — replies land within 24 hours. Or fill the 2-minute brief and we'll reply with a plan and a fixed quote."
-  };
-
-  var NEED_REPLY = {
-    website: "A business website is the highest-ROI move most companies make — it's your salesperson that works 24/7.\n\nHere's how we'd do yours: a premium custom design (never a copied template), your products or services presented with the details buyers actually decide on, WhatsApp and call buttons that work on the first tap, and SEO structure baked in from day one.\n\nPricing is fixed: <strong>Standard $250</strong> (6 days, 3 revisions), <strong>Premium $450</strong> (10 days, 5 revisions, with AI chatbot), or the one-page <strong>Landing Pilot $80</strong> (3 days, 2 revisions) if you want to start small. Most businesses pick Standard — which fits you best?",
-    store: "Smart move — a Facebook page rents you an audience; a store <strong>owns</strong> the customer.\n\nWe'd build you a full online store: clean product pages, sale campaign pages for seasonal, holiday and launch offers, structured data so your products show rich in Google search, and checkout with cards, PayPal, Stripe and the local payment options your customers trust. We also train your team to run it, so you're never locked to us for a price change.\n\nWe've done exactly this kind of growth work for PAW PAW BD, a live online pet store in Bangladesh — and the same playbook works for stores anywhere in the world.",
-    webapp: "A custom web app is where we really shine — when a template can't do what your business needs.\n\nCalculators, dashboards, booking tools, internal systems: we scope it to your exact workflow, show you a working preview at every stage, and ship tested, documented code deployed live. The concept demos on our Work page show the standard we design and build to.\n\nTell me what the tool needs to do, and I'll tell you honestly if it's a week of work or a bigger build.",
-    seo: "SEO is the difference between a website and a website that <strong>pays for itself</strong>.\n\nOur approach: a technical audit with a fix-first priority order (we fix what moves the needle first), structured data so your products appear rich in search results, and Core Web Vitals tuned for real phones — most stores we audit are losing buyers to a 9-second load time they don't even know about.\n\nFor PAW PAW BD we SEO-fixed 221 of 223 products and rebuilt the store's search structure. We'd start yours with the same audit.",
-    redesign: "A redesign is our favourite kind of project — because the before/after sells itself.\n\nWe audit what you have: design, speed, search visibility, and whether every button actually works (you'd be surprised). Then we rebuild what matters and keep what already earns its place. Our Mahi International rebuild took a basic supplier site to a premium deep-teal and amber design where enquiries land straight on WhatsApp.\n\nYour customers judge you in ten seconds. Let's make those ten seconds count."
-  };
-
-  function scrollDown(){ body.scrollTop = body.scrollHeight; }
-  function addMsg(html, who){
-    if (who === 'user') {
-      var d = document.createElement('div');
-      d.className = 'msg user';
-      d.textContent = html;
-      body.appendChild(d);
-      scrollDown();
-      return d;
-    }
-    /* Bot messages sit beside the mascot avatar. */
-    var row = document.createElement('div');
-    row.className = 'msg-row';
-    row.innerHTML = mascotSpan('mascot-sm');
-    var b = document.createElement('div');
-    b.className = 'msg bot';
-    b.innerHTML = html;
-    row.appendChild(b);
-    body.appendChild(row);
-    scrollDown();
-    return b;
-  }
-  function addCta(){
-    var a = document.createElement('a');
-    a.className = 'chat-cta';
-    a.href = '/studio';
-    a.innerHTML = 'Build my 2-minute brief <span aria-hidden="true">→</span>';
-    a.addEventListener('click', function(){ closeChat(); });
-    body.appendChild(a);
-    scrollDown();
-  }
-  /* WhatsApp handoff — offered whenever intent is high. The message is
-     prefilled with whatever the visitor has already told the assistant. */
-  var WA_NUMBER = '8801581979780';
-  function waLink(){
-    var msg = 'Hi Obsidian Studio, I want a website for my business.';
-    if (lead.business) {
-      msg += ' My business: ' + lead.business + '.';
-    } else if (lead.need) {
-      var label = { website:'a business website', store:'an online store', webapp:'a custom web app', seo:'SEO help', redesign:'a website redesign' }[lead.need] || lead.need;
-      msg += ' I am interested in ' + label + '.';
-    }
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
-  }
-  function addWaCta(){
-    var a = document.createElement('a');
-    a.className = 'chat-cta wa';
-    a.href = waLink();
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> Chat on WhatsApp';
-    body.appendChild(a);
-    scrollDown();
-  }
-  function setChips(list){
-    chipsBox.innerHTML = '';
-    list.forEach(function(label){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.textContent = label;
-      b.addEventListener('click', function(){ mascotBounce(); handleUser(label); });
-      chipsBox.appendChild(b);
-    });
-  }
-  function botSay(html, chips, cta, delay, wa){
-    var t = document.createElement('div');
-    t.className = 'msg-row';
-    t.innerHTML = mascotSpan('mascot-sm') + '<div class="msg bot typing"><i></i><i></i><i></i></div>';
-    body.appendChild(t); scrollDown();
-    setTimeout(function(){
-      t.remove();
-      addMsg(html, 'bot');
-      if (window.__obsSpeak) window.__obsSpeak(html);
-      if (cta) addCta();
-      if (wa) addWaCta();
-      if (chips) setChips(chips); else setChips([]);
-    }, delay || 750);
-  }
-
-  var MAIN_CHIPS = ['Free audit','What does it cost?','How long does it take?','How does it work?','Packages & care plans','I need a website','Online store','Web app / software','SEO help','See your work','Chat on WhatsApp'];
-
-  function needFromText(text){
-    var t = text.toLowerCase();
-    if (/(store|shop|e-?commerce|sell online|daraz|facebook page)/.test(t)) return 'store';
-    if (/(app|software|dashboard|tool|system|calculator|booking)/.test(t)) return 'webapp';
-    if (/(seo|google|rank|speed|slow|traffic)/.test(t)) return 'seo';
-    if (/(redesign|old site|existing|fix my|rebuild|upgrade)/.test(t)) return 'redesign';
-    if (/(website|web site|site|page|landing)/.test(t)) return 'website';
-    return '';
-  }
-
-  function afterNeed(){
-    if (!askedBusiness) {
-      askedBusiness = true;
-      botSay("One quick question so I can point you exactly right: <strong>what does your business sell, and where are you based?</strong>\n\n(For example: \"Clothing boutique in Austin\" or \"SaaS startup in Berlin\" — one line is plenty.)", null, false, 600);
-    } else {
-      botSay("Ready when you are — the brief takes two minutes and gets you a written plan and a fixed quote. No commitment, no vague \"let's see\".", ['How long does it take?','What does it cost?','How does the process work?'], true, 600);
-    }
-  }
-
-  function handleUser(text){
-    addMsg(text, 'user');
-    setChips([]);
-    var t = text.toLowerCase().trim();
-
-    // If we're waiting for the business description, capture it
-    if (askedBusiness && !lead.business && text !== 'Start my brief' && text !== 'Free audit' && !needFromText(text) && !/(cost|price|long|process|work|hi|hello|thanks|elite|flagship|3d|expensive|already|health|free|audit|whatsapp|human|bot|revision|hosting|domain|chatbot|payment|deposit|guarantee|industr|concept|sdlc|own)/.test(t) && text.length > 2) {
-      lead.business = text;
-      botSay("Perfect — <strong>" + escapeHtml(text) + "</strong>. Businesses like yours are exactly who we build for.\n\nHere's my honest recommendation: start with the two-minute brief. Packages are fixed — <strong>Standard $250</strong> (6 days, 3 revisions), <strong>Premium $450</strong> (10 days, 5 revisions), the one-page <strong>Landing Pilot $80</strong> (3 days, 2 revisions), or <strong>Elite $2,999</strong> (21 days, 8 revisions) if you want the immersive 3D flagship. Most clients tell us seeing their own name and products in the design is what made the decision easy.", ['What does it cost?','How long does it take?','Start my brief'], true, 800, true);
-      return;
-    }
-
-    if (text === 'Start my brief') {
-      botSay("Excellent choice. The brief form is right below — pick what you need, add your business name, copy it, and send it to us. I'll close this chat and take you straight there.", null, true, 500);
-      return;
-    }
-    if (/^(hi|hii+|hello|hey|assalamu|salam|aoa)\b/.test(t)) {
-      botSay("Hello, and welcome to Obsidian Studio. Great timing — we're currently booking new projects for <strong>December 2026</strong>.\n\nI can help you figure out exactly what your business needs online. What are you thinking about?", MAIN_CHIPS, false, 600);
-      return;
-    }
-    if (/(thank|shukria|dhonnobad)/.test(t)) {
-      botSay("You're most welcome. If you'd like, the next step is the two-minute brief — it gets you a written plan and a fixed quote, with zero commitment. Either way, thanks for stopping by Obsidian.", ['Start my brief','See your work'], true, 600);
-      return;
-    }
-    if (/(let'?s (start|do it|go)|sign me up|i'?m ready|book (a|the|my) (call|project|slot)|get started|ready to (start|go))/.test(t)) {
-      botSay("Love it — let's get you moving. Two fast routes:\n\n<strong>The 2-minute brief</strong> — tap below, tell us what you need, and you'll get a free discovery call plus a written fixed quote within 24–48 hours.\n<strong>WhatsApp</strong> — talk to Saif, the founder, right now; your first message is already written.\n\nNothing to pay up front beyond a deposit — the balance is due only when your site is live.", ['What does it cost?','How long does it take?'], true, 700, true);
-      return;
-    }
-    if (/(are you (a |an )?(human|bot|robot|ai|real|person)|is (this|it) (a |an )?(bot|chatbot|robot|ai|human|real person)|am i talking to (a )?(bot|human|robot|person)|live (human|person|agent)|real person)/.test(t)) {
-      botSay(KB.human, ['Start my brief','What does it cost?'], false, 600, true);
-      return;
-    }
-    if (/(too expensive|expensive|pricey|too (much|high|dear)|cheaper|discount|can'?t afford|out of my budget|lower (the )?price|best price)/.test(t)) {
-      botSay(KB.expensive, ['Start my brief','See your work'], true, 800, true);
-      return;
-    }
-    if (/(already have (a |my )?(website|site|web site)|i have a (website|site|web site)|existing (website|site)|my current (website|site))/.test(t)) {
-      botSay(KB.ownsite, ['Start my brief','What does it cost?'], true, 800, true);
-      return;
-    }
-    if (text === 'Free audit' || /(free audit|free website audit|free business audit|free check|free review of my|do you (offer|do) a free)/.test(t)) {
-      botSay(KB.freeaudit, ['Start my brief','What does it cost?'], true, 800, true);
-      return;
-    }
-    if (/(health check|check my (site|website)|review my (site|website)|49)/.test(t)) {
-      botSay(KB.healthcheck, ['Free audit','Start my brief','What does it cost?'], true, 800);
-      return;
-    }
-    if (/\baudit\b/.test(t)) {
-      botSay(KB.freeaudit, ['Start my brief','What does it cost?'], true, 800, true);
-      return;
-    }
-    if (text === 'Packages & care plans') {
-      botSay(KB.price, ['Care plans','How long does it take?','Start my brief'], true, 800, true);
-      return;
-    }
-    if (/(elite|flagship|3d|three-d|immersive|interactive hero)/.test(t) || text === 'Elite 3D flagship') {
-      botSay(KB.elite, ['What does it cost?','Start my brief'], true, 800);
-      return;
-    }
-    if (/(cost|price|charge|budget|quote|koto|taka|rate)/.test(t)) {
-      botSay(KB.price, ['How long does it take?','Care plans','Start my brief'], true, 800, true);
-      return;
-    }
-    if (/(payment|deposit|balance|installment|instalment|escrow|paypal|pay you|how.*pay|when.*pay)/.test(t)) {
-      botSay(KB.payment, ['What does it cost?','Start my brief'], true, 800, true);
-      return;
-    }
-    if (/(guarantee|refund|money ?back|warranty|what if (it|something|the site) (breaks|fails|goes wrong))/.test(t)) {
-      botSay(KB.guarantee, ['Start my brief','What does it cost?'], true, 800);
-      return;
-    }
-    if (/(do i own|own (my|the) (site|website|content)|ownership|lock-?in|locked in|hostage|is the (site|website) mine)/.test(t)) {
-      botSay(KB.own, ['Start my brief'], true, 700);
-      return;
-    }
-    if (/(time ?zone|my country|your country|work in my|work with my)/.test(t)) {
-      botSay(KB.global, ['Start my brief','What does it cost?'], true, 800);
-      return;
-    }
-    if (/(how long|timeline|duration|time|deadline|fast|quick)/.test(t)) {
-      botSay(KB.timeline, ['What does it cost?','Start my brief'], true, 800);
-      return;
-    }
-    if (/(revision|revisions|how many (changes|edits)|rounds of (changes|edits)|change requests)/.test(t)) {
-      botSay(KB.revisions, ['What does it cost?','Start my brief'], true, 800);
-      return;
-    }
-    if (/(sdlc|life cycle|methodology|agile|waterfall|development (process|model|stages)|how do you build|testing process)/.test(t)) {
-      botSay(KB.sdlc, ['How does it work?','Start my brief'], false, 800);
-      return;
-    }
-    if (/(what do you need|need from me|what should i (send|give|provide|prepare)|what do i need to (give|send|provide))/.test(t)) {
-      botSay(KB.startinfo, ['Start my brief'], true, 700);
-      return;
-    }
-    if (/(process|how (does|do) (it|you) work|steps|start)/.test(t)) {
-      botSay(KB.process, MAIN_CHIPS, false, 800);
-      return;
-    }
-    if (/(care plan|retainer|contract|monthly|ongoing|subscription)/.test(t) || text === 'Care plan / contract work') {
-      botSay(KB.contract, ['Start my brief','What does it cost?'], true, 800);
-      return;
-    }
-    if (/(fiverr|direct|order|checkout|buy now|how (do|can) i (order|buy|start))/.test(t) || text === 'Order direct or Fiverr?') {
-      botSay(KB.order, ['Start my brief','What does it cost?'], true, 800, true);
-      return;
-    }
-    if (/(review|testimonial|rating|feedback|reference)/.test(t) || text === 'Reviews & proof') {
-      botSay(KB.reviews, ['See your work','Start my brief'], true, 800);
-      return;
-    }
-    if (/(work|portfolio|example|projects|clients|proof|previous)/.test(t) || text === 'See your work') {
-      botSay(KB.work, MAIN_CHIPS, false, 800);
-      return;
-    }
-    if (/(why|choose|different|better|trust|reliable)/.test(t)) {
-      botSay(KB.why, ['Start my brief','See your work'], true, 800);
-      return;
-    }
-    if (/(team|skill|talent|expert|founder|who (builds|makes|will)|qualified|experience)/.test(t)) {
-      botSay(KB.team, ['Start my brief','See your work'], true, 800);
-      return;
-    }
-    if (/(country|worldwide|remote|time ?zone|international|abroad|outside|location|where are you|based)/.test(t)) {
-      botSay(KB.global, ['Start my brief','What does it cost?'], true, 800);
-      return;
-    }
-    if (/(contact|phone|whatsapp|call|talk|number|email|reach (you|us))/.test(t)) {
-      botSay(KB.contact, ['Start my brief','I need a website','Online store'], true, 700, true);
-      return;
-    }
-    if (/(hosting|domain|ssl|server|where.*host)/.test(t)) {
-      botSay(KB.hosting, ['Care plan / contract work','Start my brief'], true, 800);
-      return;
-    }
-    if (/(support|maintain|maintenance|after|update|hosting|domain)/.test(t)) {
-      botSay(KB.support, ['Care plan / contract work','Start my brief'], true, 800);
-      return;
-    }
-    if (/(tech|technology|wordpress|react|stack|language|code)/.test(t)) {
-      botSay(KB.tech, MAIN_CHIPS, false, 800);
-      return;
-    }
-    if (/(seo|google|search engine|ranking|search visibility)/.test(t)) {
-      botSay(KB.seo, ['Start my brief','See your work'], true, 800);
-      return;
-    }
-    if (/(chat ?bot|chat widget|live chat)/.test(t)) {
-      botSay(KB.chatbot, ['What does it cost?','Start my brief'], true, 800);
-      return;
-    }
-    if (/(industr|sectors?|niches?|do you (build|make|work) (for|with)|law firms|restaurants|clinics|gyms|salons|boutiques|real estate|cafes|cafés)/.test(t)) {
-      botSay(KB.industries, ['I need a website','See your work','Start my brief'], false, 800);
-      return;
-    }
-    if (/(concept|demo|preview|see (it|the design|my site) (first|before)|before (i|you) (pay|commit|decide))/.test(t)) {
-      botSay(KB.concept, ['Start my brief','See your work'], true, 800, true);
-      return;
-    }
-    if (/(service|offer|do you do|what can)/.test(t)) {
-      botSay(KB.services, MAIN_CHIPS, false, 800);
-      return;
-    }
-
-    var need = needFromText(text);
-    if (need) {
-      lead.need = need;
-      botSay(NEED_REPLY[need], null, false, 850);
-      setTimeout(afterNeed, 1400);
-      return;
-    }
-
-    botSay("I want to give you the right answer, not a generic one — so tell me a little more. Are you looking for a <strong>website</strong> for your business, an <strong>online store</strong>, a <strong>custom web app</strong>, or <strong>SEO help</strong> for a site you already have?\n\nPick one below, describe your business in a line or two — or tap the WhatsApp button and talk to Saif directly.", ['Chat on WhatsApp','What does it cost?','See your work','Start my brief'], false, 700, true);
-  }
-
-  function escapeHtml(s){
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-
-  function openChat(){
-    panel.classList.add('open');
-    document.body.classList.add('chat-open');
-    panel.setAttribute('aria-hidden','false');
-    fab.classList.add('hide');
-    if (!started) {
-      started = true;
-      botSay("Welcome to <strong>Obsidian Studio</strong> — websites, stores and web apps for businesses worldwide, built remotely across time zones.\n\nQuick honesty note: I'm the studio's <strong>scripted assistant</strong> — I answer instantly from our playbook (prices, timelines, process, all of it), and when you're ready for a human, I'll hand you straight to Saif, the founder, on WhatsApp.\n\nWe're now booking projects for <strong>December 2026</strong>. Already have a site? Start with a <strong>free Website &amp; Business Audit</strong> — top 5 fixes in 24–48 hours, no obligation. Most clients start with <strong>Standard $250</strong> (6 days, 3 revisions); Premium is $450 (10 days, 5 revisions), there's an $80 one-page Landing Pilot if you want to start small — and Elite ($2,999) is our flagship immersive 3D build.\n\nSo — what are you thinking about?", MAIN_CHIPS, false, 500);
-    }
-    setTimeout(function(){ input.focus(); }, 350);
-  }
-  function closeChat(){
-    panel.classList.remove('open');
-    document.body.classList.remove('chat-open');
-    panel.setAttribute('aria-hidden','true');
-    fab.classList.remove('hide');
-  }
-  fab.addEventListener('click', openChat);
-  document.getElementById('chatClose').addEventListener('click', closeChat);
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var v = input.value.trim();
-    if (!v) return;
-    input.value = '';
-    handleUser(v);
-  });
-
-  /* Voice assistant (honest scripted): speech in + speech out using the
-     browser's built-in engines. Replies still come from the scripted
-     playbook above — voice only reads them aloud / types what you say. */
-  (function(){
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var voiceOn = false, voiceLang = (navigator.language || 'en-US').indexOf('bn') === 0 ? 'bn-BD' : 'en-US';
-    if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); }; }
-    window.__obsSpeak = function(html){
-      if (!voiceOn || !('speechSynthesis' in window)) return;
-      var tmp = document.createElement('div'); tmp.innerHTML = html;
-      var text = (tmp.textContent || '').replace(/\s+/g,' ').trim().slice(0, 600);
-      if (!text) return;
-      var synth = window.speechSynthesis;
-      var speakNow = function(){
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = voiceLang; u.rate = 1; u.volume = 1;
-        var voices = synth.getVoices() || [];
-        var match = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf(voiceLang.slice(0,2)) === 0; })[0];
-        if (match) u.voice = match;
-        synth.resume();
-        synth.speak(u);
-      };
-      // Android Chrome: cancel() right before speak() can silently kill the
-      // utterance. Only cancel if actually speaking, then wait a beat.
-      if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(speakNow, 250); }
-      else speakNow();
-    };
-    function mkBtn(label, title){
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chat-send'; b.textContent = label;
-      b.title = title; b.setAttribute('aria-label', title);
-      b.style.cssText = 'font-size:15px;line-height:1;flex:0 0 auto';
-      return b;
-    }
-    var langBtn = mkBtn(voiceLang === 'bn-BD' ? 'বাং' : 'EN', 'Voice language: English / Bangla');
-    langBtn.addEventListener('click', function(){
-      voiceLang = voiceLang === 'bn-BD' ? 'en-US' : 'bn-BD';
-      langBtn.textContent = voiceLang === 'bn-BD' ? 'বাং' : 'EN';
-    });
-    var speakBtn = mkBtn('🔇', 'Read replies aloud (scripted assistant voice)');
-    speakBtn.addEventListener('click', function(){
-      voiceOn = !voiceOn;
-      speakBtn.textContent = voiceOn ? '🔊' : '🔇';
-      if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      if (voiceOn) window.__obsSpeak('Voice on. I am the scripted Obsidian assistant — ask me about prices, timelines or the free audit.');
-    });
-    var micBtn = mkBtn('🎙', SR ? 'Speak your message' : 'Voice input not supported in this browser');
-    if (!SR) micBtn.disabled = true;
-    var rec = null, listening = false;
-    micBtn.addEventListener('click', function(){
-      if (!SR) return;
-      if (listening && rec) { rec.stop(); return; }
-      rec = new SR();
-      rec.lang = voiceLang; rec.interimResults = true; rec.continuous = false;
-      rec.onresult = function(e){
-        var t = '';
-        for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-        input.value = t;
-        if (e.results[e.results.length-1].isFinal && t.trim()) {
-          input.value = ''; handleUser(t.trim());
-        }
-      };
-      rec.onstart = function(){ listening = true; micBtn.textContent = '⏹'; input.placeholder = 'Listening… speak now'; };
-      var micError = '';
-      rec.onend = function(){ listening = false; micBtn.textContent = '🎙'; input.placeholder = micError || 'Ask about websites, stores, prices…'; };
-      rec.onerror = function(e){
-        listening = false; micBtn.textContent = '🎙';
-        micError = (e.error === 'not-allowed' || e.error === 'service-not-allowed')
-          ? 'Mic blocked — tap lock icon, allow Microphone, retry'
-          : (e.error === 'no-speech' ? 'Did not hear that — tap mic and speak' : 'Voice stopped — tap mic to retry or type');
-        input.placeholder = micError;
-      };
-      input.placeholder = 'Allow microphone, then speak…';
-      window.__obsMic().then(function(){ try { rec.start(); } catch(e) {} })
-        .catch(function(){ input.placeholder = 'Mic blocked — tap lock icon, allow Microphone, retry'; });
-    });
-    form.insertBefore(langBtn, form.firstChild);
-    form.insertBefore(speakBtn, form.firstChild);
-    form.insertBefore(micBtn, input.nextSibling);
-    var status = panel.querySelector('.chat-status');
-    if (status) status.textContent = 'Scripted assistant · voice in/out · replies instantly';
-  })();
 })();
 
 ;
 
 (function(){
   var TITLES = {
-    home: 'Obsidian Studio — Web Design Agency for Business',
-    work: 'Website Design Portfolio — Our Work | Obsidian Studio',
-    services: 'Website Design Services & Process | Obsidian Studio',
-    packages: 'Website Design Prices & Packages | Obsidian Studio',
-    care: 'Website Care Plans & Contracts | Obsidian Studio',
-    order: 'Order Website Design Services | Obsidian Studio',
-    reviews: 'Reviews & Case Studies | Obsidian Studio',
-    studio: 'About the Studio — Web Design Agency | Obsidian Studio',
-    contact: 'Contact Obsidian Studio — Web Design Agency',
-    portal: 'Client Portal Demo — Track Your Website Project | Obsidian Studio',
-    blog: 'Blog & Insights — Business Website Guides | Obsidian Studio',
-    'blog-cost': 'How Much Does a Business Website Cost in 2026? | Obsidian Studio',
-    'blog-instagram': 'Why Your Café or Salon Needs a Website (Even With Instagram) | Obsidian Studio',
-    'blog-facebook': 'Website vs Facebook Page: What Actually Brings Customers | Obsidian Studio',
-    'blog-direct-bookings': 'How Guesthouses and Hotels Can Earn More Direct Bookings | Obsidian Studio',
-    'blog-google-profile': 'Google Business Profile Checklist for Local Businesses | Obsidian Studio',
-    'case-obsidian': 'Case Study: Rebuilding Obsidian Studio’s Website for Speed & Search | Obsidian Studio',
-    book: 'Book a Free Discovery Call | Obsidian Studio'
+    home: 'ObsidianHQ — Web Design Agency for Business Websites',
+    work: 'Website Design Portfolio — Our Work | ObsidianHQ',
+    services: 'Website Design Services & Process | ObsidianHQ',
+    packages: 'Website Design Prices & Packages | ObsidianHQ',
+    care: 'Website Care Plans & Contracts | ObsidianHQ',
+    order: 'Order Website Design Services | ObsidianHQ',
+    reviews: 'Reviews & Case Studies | ObsidianHQ',
+    studio: 'About ObsidianHQ — Web Design Agency',
+    contact: 'Contact ObsidianHQ — Web Design Agency',
+    portal: 'Client Portal Demo — Track Your Website Project | ObsidianHQ',
+    blog: 'Blog & Insights — Business Website Guides | ObsidianHQ',
+    'blog-cost': 'How Much Does a Business Website Cost in 2026? | ObsidianHQ',
+    'blog-instagram': 'Café or Salon Website vs Instagram: What Works Better',
+    'blog-facebook': 'Website vs Facebook Page: Which Brings Customers?',
+    'blog-direct-bookings': 'Direct Bookings for Guesthouses & Hotels | ObsidianHQ',
+    'blog-google-profile': 'Google Business Profile Checklist for Local Business',
+    'case-obsidian': 'Case Study: ObsidianHQ Website Rebuild for Speed',
+    book: 'Book a Free Discovery Call | ObsidianHQ'
   };
   var DESCRIPTIONS = {
-    home: 'Web design agency for businesses — Obsidian Studio builds custom websites, online stores and web apps that turn visitors into enquiries. Website design services delivered worldwide, prices from $80.',
-    work: 'See real website design projects by Obsidian Studio — business websites, online stores and SEO work, live on the internet, plus concept demos you can open and click through.',
-    services: 'Website design services from Obsidian Studio: custom business websites, online stores, web apps and SEO & speed — plus the fixed four-step process from first call to live site.',
-    packages: 'Transparent website design prices from Obsidian Studio — Landing Pilot $80, Standard $250, Premium $450 and the Elite flagship at $2,999. business website packages, readable before the call.',
-    care: 'Website care plans from Obsidian Studio — hosting, updates, backups, security and small edits in one monthly line from $79/mo, plus studio retainers for ongoing website work.',
-    order: 'Order website design services from Obsidian Studio, direct or on Fiverr — send the 2-minute brief, take a free discovery call, and get a fixed quote in writing within 24–48 hours.',
-    reviews: 'Reviews and proof from Obsidian Studio — website design case studies with results you can check, and verified client reviews on Fiverr.',
-    studio: 'Meet Obsidian Studio, a founder-led web design agency — founder Saif Siam, the specialist bench of expert builders behind every segment, our build process, FAQ and the 2-minute brief builder.',
-    contact: 'Contact Obsidian Studio for website design services — WhatsApp is fastest, or email hello@obsidianhq.studio for a reply within 24 hours and a fixed quote in 24–48 hours.',
-    portal: 'Client portal demo from Obsidian Studio — see how clients track website project progress, milestones and deliverables. Demo preview with sample data.',
-    blog: 'Honest guides for business owners from Obsidian Studio — what a website costs in 2026, why cafés and salons need a website alongside Instagram, and website vs Facebook page compared.',
-    'blog-cost': 'How much does a business website cost in 2026? Transparent prices from Obsidian Studio — $80 Landing Pilot, $250 Standard, $450 Premium, $2,999 Elite — plus the five factors that move any website quote.',
-    'blog-instagram': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and price list, one-tap booking, and trust a social profile cannot give you.',
-    'blog-facebook': 'Website vs Facebook page — an honest comparison of what actually brings customers: ownership, Google search, trust, selling, community and cost, and why most businesses run both.',
-    'blog-direct-bookings': 'A practical direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google — without booking promises.',
-    'blog-google-profile': 'A practical Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details and measuring calls, directions and website clicks.',
-    'case-obsidian': 'Measured case study: Obsidian Studio rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed — with honest limits.',
-    book: 'Book a free 15–30 minute discovery call with Obsidian Studio. Send a booking request with your preferred time and time zone; we confirm personally within 24 hours.'
+    home: 'Web design agency for businesses — custom websites, online stores and web apps that turn visitors into enquiries. Prices from $64.',
+    work: 'Real ObsidianHQ website projects — business websites, online stores and SEO work, live online, plus concept demos you can open and click through.',
+    services: 'Website design services: custom business websites, online stores, web apps and SEO — with a fixed four-step process from first call to live site.',
+    packages: 'Transparent website design prices: Landing Pilot $64, Standard $200, Shopify Store $200, Premium $360, Directory Engine $1,199–$3,999, Elite $2,399.',
+    care: 'Website care plans — hosting, updates, backups, security and small edits in one monthly line from $79/mo, plus studio retainers for ongoing work.',
+    order: 'Order direct from ObsidianHQ: pick your package, send a short brief, pay the deposit through Payoneer against an invoice. Balance only on launch.',
+    reviews: 'Reviews and proof from ObsidianHQ — website design case studies with results you can check, and verified client reviews on Fiverr.',
+    studio: 'Meet ObsidianHQ, a founder-led web design agency — founder Saif Siam, the specialist builders behind every segment, our process and the 2-minute brief.',
+    contact: 'Contact ObsidianHQ for website design — WhatsApp is fastest, or email hello@obsidianhq.studio for a reply within 24 hours and a quote in 24–48 hours.',
+    portal: 'Client portal demo from ObsidianHQ — see how clients track website project progress, milestones and deliverables. Demo preview with sample data.',
+    blog: 'Honest guides for business owners: website costs, direct bookings, Google Business Profile, Instagram vs website, and website vs Facebook page.',
+    'blog-cost': 'How much does a business website cost in 2026? Prices — $64 Pilot, $200 Standard, $360 Premium, $2,399 Elite — plus five factors that move any quote.',
+    'blog-instagram': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and prices, one-tap booking, and real trust.',
+    'blog-facebook': 'Book a free 15–30 minute discovery call with ObsidianHQ. Send your preferred time and time zone; we confirm personally within 24 hours.',
+    'blog-direct-bookings': 'A direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google.',
+    'blog-google-profile': 'A Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details — and how to measure calls and clicks.',
+    'case-obsidian': 'Case study: ObsidianHQ rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed.',
+    book: 'Book a free 15–30 minute discovery call with ObsidianHQ. Send a booking request with your preferred time and time zone; we confirm personally within 24 hours.'
   };
   /* Real per-page paths — home is the root, every other page is /<name>. */
   var PATHS = {
@@ -852,7 +417,7 @@
     'blog-facebook': '/blog/website-vs-facebook-page',
     'blog-direct-bookings': '/blog/direct-bookings-guesthouse-hotel',
     'blog-google-profile': '/blog/google-business-profile-checklist',
-    'case-obsidian': '/case-studies/obsidian-studio-website',
+    'case-obsidian': '/case-studies/obsidianhq-website',
     book: '/book'
   };
   var SITE = 'https://obsidianhq.studio';
@@ -888,22 +453,22 @@
     var el = document.getElementById(id);
     if (el) el.setAttribute(attr, value);
   }
-  var AUTHOR = { '@type': 'Person', 'name': 'Saif Siam', 'jobTitle': 'Founder, Obsidian Studio' };
-  var PUBLISHER = { '@type': 'Organization', 'name': 'Obsidian Studio', 'url': 'https://obsidianhq.studio/', 'logo': 'https://obsidianhq.studio/assets/img-eded8111de.png' };
+  var AUTHOR = { '@type': 'Person', 'name': 'Saif Siam', 'jobTitle': 'Founder, ObsidianHQ' };
+  var PUBLISHER = { '@type': 'Organization', 'name': 'ObsidianHQ', 'url': 'https://obsidianhq.studio/', 'logo': 'https://obsidianhq.studio/assets/img-eded8111de.png' };
   var SCHEMAS = {
-    blog: { '@context': 'https://schema.org', '@type': 'Blog', '@id': 'https://obsidianhq.studio/blog#blog', 'url': 'https://obsidianhq.studio/blog', 'name': 'Obsidian Studio — Blog / Insights', 'description': 'Honest guides for business owners: website costs, direct bookings, Google Business Profiles, Instagram vs website, and website vs Facebook page.', 'publisher': PUBLISHER, 'inLanguage': 'en', 'blogPost': [
+    blog: { '@context': 'https://schema.org', '@type': 'Blog', '@id': 'https://obsidianhq.studio/blog#blog', 'url': 'https://obsidianhq.studio/blog', 'name': 'ObsidianHQ — Blog / Insights', 'description': 'Honest guides for business owners: website costs, direct bookings, Google Business Profiles, Instagram vs website, and website vs Facebook page.', 'publisher': PUBLISHER, 'inLanguage': 'en', 'blogPost': [
       { '@type': 'BlogPosting', 'headline': 'How much does a business website cost in 2026?', 'url': 'https://obsidianhq.studio/blog/website-cost-2026', 'datePublished': '2026-12-06', 'author': AUTHOR },
       { '@type': 'BlogPosting', 'headline': 'Why your café or salon needs a website when you already have Instagram', 'url': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'datePublished': '2026-12-06', 'author': AUTHOR },
       { '@type': 'BlogPosting', 'headline': 'Website vs Facebook page: what actually brings customers', 'url': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'datePublished': '2026-12-06', 'author': AUTHOR },
       { '@type': 'BlogPosting', 'headline': 'How guesthouses and hotels can earn more direct bookings', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'author': AUTHOR },
       { '@type': 'BlogPosting', 'headline': 'Google Business Profile checklist for local businesses', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'author': AUTHOR }
     ] },
-    'blog-cost': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How much does a business website cost in 2026?', 'description': 'Transparent fixed website prices — $80 Landing Pilot, $250 Standard, $450 Premium, $2,999 Elite — and the five factors that move any website quote.', 'url': 'https://obsidianhq.studio/blog/website-cost-2026', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-cost-2026', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-instagram': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Why your café or salon needs a website when you already have Instagram', 'description': 'Google search, a current menu and price list, one-tap booking, and trust a social profile cannot give you.', 'url': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-facebook': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Website vs Facebook page: what actually brings customers', 'description': 'An honest comparison of website vs Facebook page — ownership, Google search, trust, selling, community and cost — and why most businesses run both.', 'url': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-direct-bookings': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How guesthouses and hotels can earn more direct bookings', 'description': 'Prices, availability, WhatsApp booking, reviews, languages and Google — a practical direct-booking checklist.', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'blog-google-profile': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Google Business Profile checklist for local businesses', 'description': 'Categories, hours, services, photos, honest reviews and measuring real customer actions.', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
-    'case-obsidian': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Rebuilding Obsidian Studio’s website for speed and search', 'description': 'Measured before-and-after: page weight, unique meta, structured data, analytics and booking — and what is not claimed yet.', 'url': 'https://obsidianhq.studio/case-studies/obsidian-studio-website', 'mainEntityOfPage': 'https://obsidianhq.studio/case-studies/obsidian-studio-website', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' }
+    'blog-cost': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'How much does a business website cost in 2026?', 'description': 'How much does a business website cost in 2026? Prices — $64 Pilot, $200 Standard, $360 Premium, $2,399 Elite — plus five factors that move any quote.', 'url': 'https://obsidianhq.studio/blog/website-cost-2026', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-cost-2026', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-instagram': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Café or Salon Website vs Instagram: What Works Better', 'description': 'You have Instagram — so why does your café or salon still need a website? Google search, a current menu and prices, one-tap booking, and real trust.', 'url': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/cafe-salon-website-vs-instagram', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-facebook': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Website vs Facebook Page: Which Brings Customers?', 'description': 'Website vs Facebook page: an honest comparison of what brings customers — ownership, Google search, trust, selling, community and cost.', 'url': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/website-vs-facebook-page', 'datePublished': '2026-12-06', 'dateModified': '2026-12-06', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-direct-bookings': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Direct Bookings for Guesthouses & Hotels', 'description': 'A direct-booking checklist for guesthouses and hotels: prices, availability, one-tap WhatsApp booking, reviews, languages and Google.', 'url': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/direct-bookings-guesthouse-hotel', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'blog-google-profile': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Google Business Profile Checklist for Local Business', 'description': 'A Google Business Profile checklist: categories, hours, services, photos, honest reviews, consistent details — and how to measure calls and clicks.', 'url': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'mainEntityOfPage': 'https://obsidianhq.studio/blog/google-business-profile-checklist', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' },
+    'case-obsidian': { '@context': 'https://schema.org', '@type': 'Article', 'headline': 'Case Study: ObsidianHQ Website Rebuild for Speed', 'description': 'Case study: ObsidianHQ rebuilt its own website from 2.97 MB pages with duplicate meta to pre-rendered pages at 8.7–13.4 KB compressed.', 'url': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'mainEntityOfPage': 'https://obsidianhq.studio/case-studies/obsidianhq-website', 'datePublished': '2026-12-08', 'dateModified': '2026-12-08', 'author': AUTHOR, 'publisher': PUBLISHER, 'image': 'https://obsidianhq.studio/assets/img-b8acf09691.webp', 'inLanguage': 'en' }
   };
   function updateMeta(cur){
     var url = SITE + PATHS[cur];
@@ -1307,9 +872,9 @@
   if (!gate || !app) return;
   var STAGES = ['Order confirmed','Design','Development','Your review','Launch & handover'];
   var ORDERS = {
-    'OBS-2026-014': {project:'Trading House Website', client:'Mahi International', pkg:'Premium · $450', progress:62, stage:2, eta:'Delivery Fri 12 Dec 2026', next:'We are in Development. Next step: your preview link arrives Wed 10 Dec — nothing is needed from you until then.'},
-    'OBS-2026-021': {project:'Restaurant Website', client:'Spice Route Restaurant', pkg:'Standard · $250', progress:38, stage:1, eta:'Delivery Thu 18 Dec 2026', next:'We are in Design. Next step: your first design preview arrives this week — approve it or send changes to the studio.'},
-    'OBS-2026-027': {project:'Dental Clinic Website', client:'BrightSmile Dental Clinic', pkg:'Landing Pilot · $80', progress:100, stage:5, eta:'Delivered Mon 1 Dec 2026', next:'Delivered and live. Your support window runs until Mon 8 Dec 2026 — contact the studio any time before then for free fixes.'}
+    'OBS-2026-014': {project:'Trading House Website', client:'Mahi International', pkg:'Premium · $360', progress:62, stage:2, eta:'Delivery Fri 12 Dec 2026', next:'We are in Development. Next step: your preview link arrives Wed 10 Dec — nothing is needed from you until then.'},
+    'OBS-2026-021': {project:'Restaurant Website', client:'Spice Route Restaurant', pkg:'Standard · $200', progress:38, stage:1, eta:'Delivery Thu 18 Dec 2026', next:'We are in Design. Next step: your first design preview arrives this week — approve it or send changes to the studio.'},
+    'OBS-2026-027': {project:'Dental Clinic Website', client:'BrightSmile Dental Clinic', pkg:'Landing Pilot · $64', progress:100, stage:5, eta:'Delivered Mon 1 Dec 2026', next:'Delivered and live. Your support window runs until Mon 8 Dec 2026 — contact the studio any time before then for free fixes.'}
   };
   var projectsBox = document.getElementById('portalProjects');
   Object.keys(ORDERS).forEach(function(id){
@@ -1428,9 +993,9 @@
   }
 
   var waCh = document.getElementById('waChannel');
-  if (waCh) waCh.href = waUrl('Hi Obsidian Studio, I want a website for my business.');
+  if (waCh) waCh.href = waUrl('Hi ObsidianHQ, I want a website for my business.');
   var mailCh = document.getElementById('mailChannel');
-  if (mailCh) mailCh.href = mailUrl('Enquiry for Obsidian Studio', 'Hello Obsidian Studio,\n\n');
+  if (mailCh) mailCh.href = mailUrl('Enquiry for ObsidianHQ', 'Hello ObsidianHQ,\n\n');
 
   function wire(opts){
     var form = document.getElementById(opts.form);
@@ -1449,7 +1014,11 @@
       }
       err.classList.remove('show');
       last = built;
-      if (window.__obsSave) window.__obsSave(opts.form, built.subject, built.text);
+      var okEl=document.getElementById(opts.ok);
+      if(okEl){okEl.textContent='Saving your request…';}
+      if (window.__obsSave) window.__obsSave(opts.form, built.subject, built.text).then(function(res){
+        if(okEl) okEl.textContent=(res&&res.ok)?'Your request is saved to our inbox. WhatsApp should now open with it filled in — just press send there too. We confirm the exact time within 24 hours. If WhatsApp did not open, use one of these instead:':'We could not save it to our inbox just now — please press send on WhatsApp (it should be open, filled in) or use one of these instead, so nothing is lost:';
+      });
       var waBtn = document.getElementById(opts.wa);
       if (waBtn) waBtn.href = waUrl(built.text);
       var mailBtn = document.getElementById(opts.mail);
@@ -1473,8 +1042,8 @@
       var msg = document.getElementById('fbMsg').value.trim();
       if (!msg) return null;
       return {
-        subject:'Feedback for Obsidian Studio',
-        text:'FEEDBACK — for Obsidian Studio\n\n' + msg + (name ? '\n\n— ' + name : '')
+        subject:'Feedback for ObsidianHQ',
+        text:'FEEDBACK — for ObsidianHQ\n\n' + msg + (name ? '\n\n— ' + name : '')
       };
     }
   });
@@ -1494,7 +1063,7 @@
     }
     err.classList.remove('show');
     var subject = 'Website enquiry' + (biz ? ' — ' + biz : '');
-    var text = 'WEBSITE ENQUIRY — for Obsidian Studio\n\nName: ' + name + (biz ? '\nBusiness: ' + biz : '') + '\n\n' + msg;
+    var text = 'WEBSITE ENQUIRY — for ObsidianHQ\n\nName: ' + name + (biz ? '\nBusiness: ' + biz : '') + '\n\n' + msg;
     if (window.__obsSave) window.__obsSave('enquiryForm', subject, text);
     document.getElementById('enqOk').classList.add('show');
     openExternal(mailUrl(subject, text));
@@ -1525,7 +1094,7 @@
       var contact = document.getElementById('bookContact').value.trim();
       var note = document.getElementById('bookNote').value.trim();
       if (!name || !date || !time || !contact) return null;
-      var lines = ['BOOKING REQUEST — Obsidian Studio','',
+      var lines = ['BOOKING REQUEST — ObsidianHQ','',
         'Call type: ' + type,
         'Name: ' + name];
       if (biz) lines.push('Business: ' + biz);
@@ -1546,8 +1115,8 @@
       var note = document.getElementById('cbNote').value.trim();
       if (!detail) return null;
       return {
-        subject:'Please contact me — Obsidian Studio',
-        text:'PLEASE CONTACT ME — from the Obsidian Studio website\n\nContact me on: ' + detail + (note ? '\nWhat I need: ' + note : '') + '\n\nPlease get in touch when you can.'
+        subject:'Please contact me — ObsidianHQ',
+        text:'PLEASE CONTACT ME — from the ObsidianHQ website\n\nContact me on: ' + detail + (note ? '\nWhat I need: ' + note : '') + '\n\nPlease get in touch when you can.'
       };
     }
   });
@@ -1611,7 +1180,7 @@
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
     } catch (e) { return; }
     if (!renderer) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.6 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.25 : 1.5)); /* smoothness: soft 3D reads the same, far fewer pixels to shade */
     renderer.outputEncoding = THREE.sRGBEncoding;
     if (THREE.ACESFilmicToneMapping) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1635,7 +1204,7 @@
     var key = new THREE.DirectionalLight(0xffe6b3, 1.1);
     key.position.set(4.5, 6, 5);
     key.castShadow = true;
-    key.shadow.mapSize.set(isSmallScreen ? 512 : 1024, isSmallScreen ? 512 : 1024);
+    key.shadow.mapSize.set(512, 512); /* smoothness: soft shadow, half the shadow-pass cost */
     key.shadow.camera.left = -4.5; key.shadow.camera.right = 4.5;
     key.shadow.camera.top = 4.5; key.shadow.camera.bottom = -4.5;
     key.shadow.camera.near = 1; key.shadow.camera.far = 22;
@@ -1990,7 +1559,7 @@
     });
     hero.addEventListener('mouseleave', function(){ tx = 0; ty = 0; });
 
-    var running = true, inView = true, raf = null, last = performance.now(), shown = false;
+    var running = true, inView = true, scrolling = false, raf = null, last = performance.now(), shown = false;
     var born = performance.now();
     function loop(now){
       raf = requestAnimationFrame(loop);
@@ -2039,7 +1608,7 @@
       if (!shown) { shown = true; frame.classList.add('webgl-on'); }
     }
     function sync(){
-      if (running && inView && !document.hidden) {
+      if (running && inView && !scrolling && !document.hidden) {
         if (raf === null) { last = performance.now(); raf = requestAnimationFrame(loop); }
       } else if (raf !== null) {
         cancelAnimationFrame(raf);
@@ -2057,6 +1626,14 @@
       sync();
     });
     document.addEventListener('visibilitychange', sync);
+    /* Smoothness: while the page is scrolling, hand the GPU to the
+       scroll itself; the slow turntable resumes right after. */
+    var scrollTimer = null;
+    window.addEventListener('scroll', function(){
+      if (!scrolling) { scrolling = true; sync(); }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function(){ scrolling = false; sync(); }, 140);
+    }, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function(entries){
         entries.forEach(function(e){ inView = e.isIntersecting; });
@@ -2065,4 +1642,18 @@
     }
     sync();
   }
+})();
+
+/* Smoothness: pause looping CSS animations while off-screen so they
+   never compete with scrolling. */
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.marquee-track,.hero-chip,.brand-mark,.mascot-bob,.mascot .eyes,.mascot .spark');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused';
+    });
+  }, { rootMargin: '80px' });
+  els.forEach(function(el){ io.observe(el); });
 })();
