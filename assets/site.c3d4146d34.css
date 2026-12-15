@@ -1946,3 +1946,198 @@ header,.chat-fab,.wa-fab,body::before,body::after{transform:translateZ(0)}
     .chat-body{min-height:180px}
     .chat-chips{max-height:84px}
   }
+
+/* ============================================================
+   OBSIDIAN EDITORIAL — Dec 15 redesign preview
+   (branch redesign-preview-dec15)
+   Applies ONLY to pages whose <body> carries class="ed", so
+   pages not yet redesigned keep the old system exactly.
+   Solid colours only: NO gradients, NO glassmorphism, NO
+   backdrop blur anywhere in this block.
+   Paper #f5f1e8 · Ink #141210 · Black #0b0a09 ·
+   Gold #b98d3e / #dcb26e (accent only).
+   ============================================================ */
+body.ed{
+  --bg:#f5f1e8;--bg-2:#efe8d8;--panel:#fffdf7;--panel-2:#faf4e4;
+  --line:rgba(20,18,16,.20);--line-soft:rgba(20,18,16,.11);
+  --ink:#141210;--ink-2:#4c4636;--muted:#6b655a;
+  --gold:#b98d3e;--gold-2:#8a6414;--gold-deep:#8a6414;
+  background:#f5f1e8;color:#141210;
+}
+body.ed::before,body.ed::after{display:none}
+body.ed section{padding:104px 0}
+body.ed .page section{padding:64px 0 80px}
+body.ed section + section{border-top:1px solid rgba(20,18,16,.11)}
+
+/* --- Type scale --- */
+body.ed .sec-head{margin-bottom:56px}
+body.ed .sec-head h2{font-size:clamp(34px,4.5vw,58px);font-weight:700;line-height:1.1}
+body.ed .kicker{color:#b98d3e;font-size:12px;letter-spacing:.22em}
+body.ed .kicker::before{background:#b98d3e}
+body.ed .statement{font-weight:600;font-size:clamp(28px,3.9vw,46px);line-height:1.28}
+body.ed .statement em{font-style:italic;color:#b98d3e}
+
+/* --- Black sections (local palette flip) --- */
+body.ed .hero,body.ed .page-banner,body.ed footer,body.ed .deliver,body.ed .process,body.ed #security,body.ed .cta-band,body.ed .audit-band{
+  --ink:#f4f1ea;--ink-2:#c9c4b8;--muted:#9a958a;
+  --gold:#dcb26e;--gold-2:#dcb26e;--gold-deep:#b98d3e;
+  --line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.10);
+  --panel:#17130c;--panel-2:#1e190f;
+  background:#0b0a09;color:#f4f1ea;
+}
+body.ed .hero::before,body.ed .hero::after{display:none}
+body.ed .hero .wrap::before,body.ed .hero .wrap::after,
+body.ed .page-banner .wrap::before,body.ed .page-banner .wrap::after{display:none}
+
+/* --- Ivory sections --- */
+body.ed .ivory{
+  --panel:#fffdf7;--panel-2:#faf4e4;
+  --line:rgba(20,18,16,.20);--line-soft:rgba(20,18,16,.11);
+  --ink:#141210;--ink-2:#4c4636;--muted:#6b655a;
+  --gold:#b98d3e;--gold-2:#8a6414;--gold-deep:#8a6414;
+  background:#f5f1e8;color:#141210;
+}
+
+/* --- Solid ivory nav (glass pill removed) --- */
+body.ed .nav-inner{background:#f5f1e8;border:1px solid rgba(20,18,16,.16);border-radius:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ed .brand{color:#141210}
+body.ed .brand-mark{animation:none}
+body.ed .brand-sub{color:#6b655a}
+body.ed .nav-links a{color:#4c4636;background:transparent;border:1px solid transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ed .nav-links a:hover{color:#141210;background:rgba(20,18,16,.06);border-color:transparent;box-shadow:none}
+body.ed .nav-links a.active{color:#8a6414;background:rgba(185,141,62,.12);border-color:rgba(185,141,62,.45);box-shadow:none}
+body.ed .nav-links a[data-nav="portal"]{color:#8a6414 !important;border-color:rgba(185,141,62,.5) !important}
+body.ed .menu-btn{background:#fffdf7;color:#141210;border:1px solid rgba(20,18,16,.2);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ed .mobile-menu{background:#f5f1e8;border:1px solid rgba(20,18,16,.16);box-shadow:0 18px 40px rgba(20,18,16,.18);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ed .mobile-menu a{color:#4c4636;border:1px solid transparent}
+body.ed .mobile-menu a:hover{color:#141210;background:rgba(20,18,16,.06)}
+body.ed .mobile-menu a.active{color:#8a6414;background:rgba(185,141,62,.12);border-color:rgba(185,141,62,.45)}
+body.ed .mobile-menu a:first-child{color:#8a6414 !important;background:rgba(185,141,62,.14) !important}
+
+/* --- Buttons: solid gold primary, ink ghost, quiet underline --- */
+body.ed .btn{border-radius:6px;font-family:var(--font-b);font-weight:700}
+body.ed .btn-gold{background:#dcb26e;color:#141210;box-shadow:none}
+body.ed .btn-gold:hover{background:#e9cd8f;transform:translateY(-1px);box-shadow:0 10px 24px rgba(20,18,16,.18)}
+body.ed .btn-ghost{background:transparent;color:#141210;border-color:rgba(20,18,16,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ed .btn-ghost:hover{background:rgba(20,18,16,.05);transform:translateY(-1px)}
+body.ed .cta-band .btn-ghost,body.ed .audit-band .btn-ghost{color:#f4f1ea;border-color:rgba(255,255,255,.4)}
+body.ed .cta-band .btn-ghost:hover,body.ed .audit-band .btn-ghost:hover{background:rgba(255,255,255,.08)}
+body.ed .btn-audit{background:transparent;border:1px solid #dcb26e;color:#dcb26e;box-shadow:none}
+body.ed .btn-audit:hover{background:rgba(220,178,110,.12)}
+body.ed .btn-audit .free-pill{background:#dcb26e;color:#141210}
+body.ed .pager{background:#f5f1e8;border-top:1px solid rgba(20,18,16,.14)}
+body.ed .pager a{background:#fffdf7;border:1px solid rgba(20,18,16,.2);color:#4c4636;border-radius:6px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.ed .pager a:hover{color:#141210;border-color:rgba(185,141,62,.55)}
+body.ed .pager a.next{background:#dcb26e;color:#141210;border-color:transparent;box-shadow:none}
+
+/* --- Hero (black band, no 3D) --- */
+body.ed .page .hero{padding:204px 0 96px}
+body.ed .hero h1{font-size:clamp(54px,8.5vw,118px);font-weight:700;line-height:1.04;letter-spacing:-.02em;color:#f4f1ea}
+body.ed .hero h1 em{font-style:italic;color:#dcb26e}
+body.ed .hero-lede{color:#c9c4b8;font-size:19px;max-width:560px}
+body.ed .hero-ctas .btn-ghost{background:transparent;border-color:transparent;border-bottom:1px solid rgba(220,178,110,.65);border-radius:0;padding-left:6px;padding-right:6px;color:#f4f1ea}
+body.ed .hero-ctas .btn-ghost:hover{background:transparent;color:#dcb26e;transform:none}
+body.ed .hero-proof{border-top:1px solid rgba(255,255,255,.12)}
+body.ed .proof-item strong{color:#f4f1ea}
+body.ed .proof-item span{color:#9a958a}
+body.ed .hero-shot{margin:0;transform:translateY(30px)}
+body.ed .hero-shot img{width:100%;height:auto;border:1px solid rgba(220,178,110,.55);border-radius:6px;display:block}
+body.ed .hero-shot figcaption{margin-top:14px;font-size:13.5px;line-height:1.55;color:#9a958a}
+body.ed .hero-shot figcaption a{color:#dcb26e;font-weight:700}
+
+/* --- Marquee ribbon: serif gold on black --- */
+body.ed .marquee{background:#0b0a09;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);-webkit-mask-image:none;mask-image:none}
+body.ed .marquee span{font-family:var(--font-d);font-style:italic;font-weight:600;font-size:20px;letter-spacing:.02em;text-transform:none;color:#dcb26e}
+
+/* --- Page banners --- */
+body.ed .page-banner h1,body.ed .page-banner h2{font-weight:700;font-size:clamp(38px,5.2vw,62px)}
+body.ed .page-banner h1 em,body.ed .page-banner h2 em{font-style:italic;color:#dcb26e}
+body.ed .page-banner p{color:#c9c4b8}
+
+/* --- Cards & panels: flat, 1px hairline, 6px radii --- */
+body.ed .work-card,body.ed .demo-card,body.ed .svc,body.ed .skill,body.ed .step,body.ed .pkg,body.ed .order-card,body.ed .review-card,body.ed .channel-card,body.ed .teaser-card,body.ed .deliver-card,body.ed .portal-stat,body.ed .portal-proj,body.ed details.faq,body.ed .guarantee,body.ed .sdlc-strip,body.ed .sdlc-note,body.ed .founder{
+  border-radius:6px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.ed .work-card,body.ed .demo-card,body.ed .svc,body.ed .teaser-card,body.ed .review-card,body.ed .pkg,body.ed details.faq,body.ed .guarantee,body.ed .sdlc-strip,body.ed .sdlc-note{
+  background:#fffdf7;border:1px solid rgba(20,18,16,.14);
+}
+body.ed .work-card:hover,body.ed .demo-card:hover,body.ed .teaser-card:hover{transform:translateY(-3px);border-color:rgba(185,141,62,.55);box-shadow:0 16px 32px rgba(20,18,16,.10)}
+body.ed .step,body.ed .deliver-card{background:var(--panel);border:1px solid var(--line-soft)}
+body.ed .svc-icon,body.ed .ch-icon{border-radius:4px}
+body.ed .guarantee{border:1px solid rgba(185,141,62,.5)}
+body.ed .sdlc-strip,body.ed .sdlc-note{border:1px solid rgba(20,18,16,.14)}
+body.ed .sdlc-dot{background:#0b0a09;color:#dcb26e;border:1px solid rgba(185,141,62,.55);box-shadow:none}
+body.ed .sdlc-track::before{background:rgba(185,141,62,.45)}
+body.ed .founder{background:#fffdf7;border:1px solid rgba(185,141,62,.45)}
+
+/* --- Packages --- */
+body.ed .pkg.featured{border-color:#b98d3e;background:#fffdf7;box-shadow:none}
+body.ed .elite-card,body.ed .pkg.elite{border:1px solid #b98d3e;background:#fffdf7;box-shadow:none}
+body.ed .pkg-flag{background:#dcb26e;color:#141210}
+body.ed .pkg-off{background:#dcb26e;color:#141210}
+body.ed .pkg-shot{border-radius:6px}
+body.ed .pkg-shot-cap a{color:#8a6414}
+body.ed .pkg-details summary{color:#8a6414}
+body.ed .compare{border:1px solid rgba(20,18,16,.2)}
+body.ed .compare-row:first-child>div{background:rgba(20,18,16,.05)}
+body.ed .compare-row .us{color:#8a6414;background:rgba(185,141,62,.08)}
+body.ed .market-note{border-left-color:rgba(185,141,62,.5)}
+
+/* --- Audit band: solid black, gold hairline (content unchanged) --- */
+body.ed .audit-band{border:2px solid rgba(220,178,110,.85);box-shadow:none}
+body.ed .audit-band .kicker{background:#dcb26e;color:#141210}
+body.ed .audit-band .kicker::before{background:#141210}
+body.ed .audit-free-badge{background:#dcb26e;color:#141210;box-shadow:0 10px 22px rgba(0,0,0,.35);animation:none}
+body.ed .audit-actions .btn-wa{background:#25d366;color:#052e16}
+
+/* --- Filters --- */
+body.ed .chip{background:#fffdf7;border:1px solid rgba(20,18,16,.2);color:#4c4636;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.ed .chip:hover{color:#141210;border-color:rgba(185,141,62,.55)}
+body.ed .chip.active{background:#dcb26e;border-color:#dcb26e;color:#141210;box-shadow:none}
+
+/* --- Asymmetric grids --- */
+body.ed .work-grid{grid-template-columns:1.15fr .85fr}
+body.ed .work-card:first-child{grid-column:1 / -1}
+body.ed .teaser-card:first-child{grid-column:1 / -1}
+body.ed .deliver-card:first-child{grid-column:span 2}
+body.ed .deliver-card:last-child{grid-column:span 2}
+body.ed .svc-grid{grid-template-columns:1.15fr .85fr}
+
+/* --- Editorial index (replaces the glass coverflow chooser) --- */
+body.ed .ed-index{padding:96px 0}
+body.ed .ed-index-list{border-top:1px solid rgba(20,18,16,.14)}
+body.ed .ed-index-row{display:grid;grid-template-columns:72px 1fr auto;gap:24px;align-items:baseline;padding:26px 4px;border-bottom:1px solid rgba(20,18,16,.14);text-decoration:none;color:#141210}
+body.ed .ed-index-row:hover{background:rgba(185,141,62,.06)}
+body.ed .ed-index-num{font-family:var(--font-n);font-weight:800;font-size:15px;color:#b98d3e;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+body.ed .ed-index-row h3{font-family:var(--font-d);font-size:clamp(24px,3vw,32px);font-weight:700;margin:0;letter-spacing:-.015em}
+body.ed .ed-index-row p{color:#6b655a;font-size:15.5px;margin:6px 0 0;max-width:640px}
+body.ed .ed-index-arrow{font-family:var(--font-d);font-size:22px;color:#b98d3e;white-space:nowrap}
+
+/* --- Footer: black band --- */
+body.ed footer{background:#0b0a09;border-top:1px solid rgba(220,178,110,.28);--ink:#f4f1ea;--ink-2:#c9c4b8;--muted:#9a958a;--gold:#dcb26e;--gold-2:#dcb26e}
+body.ed .foot-links a{color:#c9c4b8}
+body.ed .foot-links a:hover{color:#f4f1ea;background:rgba(255,255,255,.06)}
+body.ed .foot-logo{transition:none}
+body.ed a.brand:hover .foot-logo{transform:none}
+
+/* --- Blog rows on paper --- */
+body.ed .post-row:hover{background:rgba(185,141,62,.06)}
+body.ed .post-arrow{border-color:rgba(185,141,62,.5);color:#8a6414}
+body.ed .post-row:hover .post-arrow{background:rgba(185,141,62,.12)}
+
+@media (max-width:960px){
+  body.ed .work-grid,body.ed .svc-grid{grid-template-columns:1fr}
+  body.ed .work-card:first-child{grid-column:auto}
+  body.ed .teaser-card:first-child{grid-column:auto}
+  body.ed .deliver-card:first-child,body.ed .deliver-card:last-child{grid-column:auto}
+  body.ed section{padding:72px 0}
+}
+@media (max-width:620px){
+  body.ed .page .hero{padding-top:164px;padding-bottom:72px}
+  body.ed .hero h1{font-size:clamp(44px,11vw,54px)}
+  body.ed .hero-shot{transform:none;margin-top:8px}
+  body.ed .ed-index{padding:64px 0}
+  body.ed .ed-index-row{grid-template-columns:44px 1fr auto;gap:14px;padding:20px 2px}
+  body.ed .ed-index-arrow{font-size:18px}
+  body.ed .marquee span{font-size:17px}
+}
