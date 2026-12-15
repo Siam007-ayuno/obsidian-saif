@@ -194,6 +194,8 @@
 }
 </script>
 <link rel="preload" as="image" href="/assets/pawstay-website.webp" fetchpriority="high" />
+<script type="importmap">{"imports":{"three":"/assets/three.module.min.js","three/addons/":"/assets/"}}</script>
+<noscript><style>.hero-slide:not(.is-active){display:none}.hero-controls{display:none}</style></noscript>
 <title>ObsidianHQ — Web Design Agency for Business Websites</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -279,8 +281,16 @@ html{scroll-padding-top:212px}
 <div class="page active" data-page="home">
 <!-- HERO -->
   <div class="hero">
+    <div class="hero-mono" id="heroMono" aria-hidden="true">
+      <canvas id="monoCanvas"></canvas>
+      <svg class="mono-static" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="none" stroke="#4a4438" stroke-width="2"/><circle cx="100" cy="100" r="76" fill="none" stroke="#c9a227" stroke-width="30"/></svg>
+    </div>
     <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><span>Home</span></nav></div>
-    <div class="wrap hero-grid">
+    <div class="wrap">
+      <div class="hero-rotator" id="heroRotator" role="region" aria-roledescription="carousel" aria-label="Featured — what Obsidian does, our client work, and current offers">
+        <!-- Slide 1: what Obsidian does (visible immediately, also without JS) -->
+        <article class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 5 — What Obsidian does">
+          <div class="hero-grid">
       <div>
         <span class="kicker">Web Design &amp; Software Studio — Working Worldwide</span>
         <h1>Websites that turn visitors into <em>WhatsApp enquiries</em>.</h1>
@@ -303,6 +313,113 @@ html{scroll-padding-top:212px}
         <img src="/assets/pawstay-website.webp" alt="PawStay homepage — a UK dog-boarding directory designed and built by ObsidianHQ for its client" width="1440" height="900" fetchpriority="high" decoding="async" />
         <figcaption>PawStay — our client directory, live at <a href="https://pawstay.me" target="_blank" rel="noopener">pawstay.me</a></figcaption>
       </figure>
+          </div>
+        </article>
+        <!-- Slide 2: PawStay premium proof + SEO ranking wins -->
+        <article class="hero-slide" aria-roledescription="slide" aria-label="2 of 5 — PawStay, our client, ranking on Google" aria-hidden="true">
+          <div class="hero-grid">
+      <div>
+        <span class="kicker">Our Client — Live &amp; Ranking</span>
+        <h2 class="hero-title">A directory we built, now <em>ranking on Google</em>.</h2>
+        <p class="hero-lede">PawStay is our client — a UK dog-boarding directory with <b>400 towns, 5,000+ listings and 700+ guides</b>. Its guides now rank on Google, including #2 for “dog nail trimming cost UK”. The same SEO engine we build for clients.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://pawstay.me" target="_blank" rel="noopener">Visit pawstay.me ↗</a>
+          <a class="btn btn-ghost" href="/services/seo-services">See how our SEO works</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="hero-panel">
+          <p class="hero-panel-kicker">PawStay on Google — observed Dec 2026</p>
+          <div class="hero-panel-row"><span>“dog nail trimming cost UK”</span><b>#2</b></div>
+          <div class="hero-panel-row"><span>“dog boarding cost UK”</span><b>#4</b></div>
+          <div class="hero-panel-row"><span>“puppy boarding age”</span><b>#1 &amp; #2</b></div>
+          <p class="hero-panel-note">Google results vary by device and location — no ranking is ever guaranteed.</p>
+        </div>
+        <p class="hero-panel-cap">Real positions, checked Dec 2026 — <a href="https://pawstay.me" target="_blank" rel="noopener">pawstay.me</a></p>
+      </div>
+          </div>
+        </article>
+        <!-- Slide 3: HomeWatt, our UK client -->
+        <article class="hero-slide" aria-roledescription="slide" aria-label="3 of 5 — HomeWatt, our UK home-energy client" aria-hidden="true">
+          <div class="hero-grid">
+      <div>
+        <span class="kicker">Our Client — UK Home Energy</span>
+        <h2 class="hero-title">HomeWatt: solar costs, <em>town by town</em>.</h2>
+        <p class="hero-lede">Our client HomeWatt is a UK home-energy site — 400 town pages for solar panels, batteries, heat pumps and EV chargers, with live quote capture at homewatt.tech. Built to rank, built to bring in enquiries.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://homewatt.tech" target="_blank" rel="noopener">Visit homewatt.tech ↗</a>
+          <a class="btn btn-ghost" href="/services/directory-website-development">Build a directory like this</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="/assets/homewatt-website.webp" alt="HomeWatt homepage — a UK home-energy site designed and built by ObsidianHQ for its client" width="1440" height="900" loading="lazy" decoding="async" />
+        <figcaption>HomeWatt — our client site, live at <a href="https://homewatt.tech" target="_blank" rel="noopener">homewatt.tech</a></figcaption>
+      </figure>
+          </div>
+        </article>
+        <!-- Slide 4: free audit -->
+        <article class="hero-slide" aria-roledescription="slide" aria-label="4 of 5 — Free website audit" aria-hidden="true">
+          <div class="hero-grid">
+      <div>
+        <span class="kicker">Free — No Obligation</span>
+        <h2 class="hero-title">A free audit of your website. <em>$0.</em></h2>
+        <p class="hero-lede">Send us your site and we check speed, mobile, SEO basics, Google presence and your WhatsApp enquiry flow — then tell you your top 5 fixes in 24–48 hours. No card, no pressure.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://wa.me/8801581979780?text=Hi%20ObsidianHQ%2C%20I%20want%20a%20free%20Website%20%26%20Business%20Audit.%20My%20website%20is%3A%20" target="_blank" rel="noopener">Claim free audit on WhatsApp</a>
+          <a class="btn btn-ghost" href="#free-audit">See what&rsquo;s checked</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="hero-panel">
+          <p class="hero-panel-kicker">Free Website &amp; Business Audit</p>
+          <div class="hero-panel-row"><span>Your top 5 fixes</span><b>in priority order</b></div>
+          <div class="hero-panel-row"><span>Delivered in</span><b>24–48 hours</b></div>
+          <div class="hero-panel-row"><span>Price</span><b>$0</b></div>
+          <div class="hero-panel-row"><span>Obligation</span><b>None</b></div>
+          <p class="hero-panel-note">Fix them with us or anyone else — the audit is yours either way.</p>
+        </div>
+        <p class="hero-panel-cap">The full audit — what&rsquo;s checked and how it works — is further down this page.</p>
+      </div>
+          </div>
+        </article>
+        <!-- Slide 5: Christmas Sale, 20% off -->
+        <article class="hero-slide" aria-roledescription="slide" aria-label="5 of 5 — Christmas Sale, 20% off every package" aria-hidden="true">
+          <div class="hero-grid">
+      <div>
+        <span class="kicker">Christmas Sale — 20% Off</span>
+        <h2 class="hero-title">20% off every package, <em>this Christmas</em>.</h2>
+        <p class="hero-lede">Prices you can read before the call — agreed in writing before work starts. Standard $200 · Premium $360 · SEO Growth $79.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="/packages">See packages →</a>
+          <a class="btn btn-ghost" href="/studio">Start the 2-min brief</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="hero-panel">
+          <p class="hero-panel-kicker">Christmas Sale — 20% off every package</p>
+          <div class="hero-panel-row"><span>Landing Pilot</span><b>$64 <s>$80</s></b></div>
+          <div class="hero-panel-row"><span>Standard</span><b>$200 <s>$250</s></b></div>
+          <div class="hero-panel-row"><span>Premium</span><b>$360 <s>$450</s></b></div>
+          <div class="hero-panel-row"><span>SEO Growth</span><b>$79 <s>$99</s></b></div>
+          <p class="hero-panel-note">Crossed-out price is the regular price.</p>
+        </div>
+        <p class="hero-panel-cap">Every package, this Christmas — <a href="/packages">see all packages &amp; prices</a></p>
+      </div>
+          </div>
+        </article>
+      </div>
+      <div class="hero-controls">
+        <button class="hero-arrow" type="button" data-rotator-prev aria-label="Previous banner">‹</button>
+        <div class="hero-dots" role="tablist" aria-label="Choose banner">
+          <button class="hero-dot is-active" type="button" role="tab" aria-label="Banner 1 — What Obsidian does" aria-current="true"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Banner 2 — PawStay ranking on Google"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Banner 3 — HomeWatt, our UK client"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Banner 4 — Free website audit"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Banner 5 — Christmas Sale, 20% off"></button>
+        </div>
+        <button class="hero-arrow" type="button" data-rotator-next aria-label="Next banner">›</button>
+        <button class="hero-pause" type="button" data-rotator-pause aria-label="Pause banner rotation" aria-pressed="false">Pause</button>
+      </div>
     </div>
   </div>
 <!-- MARQUEE -->
@@ -435,7 +552,49 @@ html{scroll-padding-top:212px}
   <section style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">02 — How We Work</span>
+        <span class="kicker">02 — SEO, proven on our own client</span>
+        <h2>SEO that ranks — shown, not promised</h2>
+        <p>PawStay is our client, and its guides rank on Google. No traffic screenshots we cannot prove — just the searches, the positions, and the date we saw them.</p>
+      </div>
+      <ul class="ed-seo-rows reveal">
+        <li><span class="seo-kw">“dog nail trimming cost UK”</span><span class="seo-pos">#2 on Google</span></li>
+        <li><span class="seo-kw">“dog boarding cost UK”</span><span class="seo-pos">#4 on Google</span></li>
+        <li><span class="seo-kw">“puppy boarding age”</span><span class="seo-pos">#1 &amp; #2 on Google</span></li>
+      </ul>
+      <p class="ed-seo-note">Positions observed Dec 2026. Google results vary by device and location, and rankings take weeks to months — we never guarantee a position, we show you real ones.</p>
+      <p class="ed-seo-price reveal"><b>SEO Growth — $79 one-time (was $99):</b> on-page fixes for up to 10 pages, plus 1 Google Business Profile set up or fixed. For websites that already exist.</p>
+      <p style="margin-top:22px"><a class="btn btn-gold" href="/packages">See SEO Growth — $79 →</a>&nbsp;&nbsp;<a class="btn btn-ghost" href="/services/seo-services">How our SEO works →</a></p>
+    </div>
+  </section>
+
+  <section class="ed-stacks" aria-label="Technologies we build with" style="padding-top:0">
+    <div class="wrap">
+      <div class="stacks-head reveal">
+        <span class="kicker">Technologies we build with</span>
+        <p>The stacks behind our client sites — the tools we reach for on every build, from directory platforms to online stores.</p>
+      </div>
+      <ul class="stacks-row">
+        <li class="stack-chip" style="--i:0"><img src="/assets/stack-logos/html5.svg" alt="" width="22" height="22"><span>HTML</span></li>
+        <li class="stack-chip" style="--i:1"><img src="/assets/stack-logos/css.svg" alt="" width="22" height="22"><span>CSS</span></li>
+        <li class="stack-chip" style="--i:2"><img src="/assets/stack-logos/javascript.svg" alt="" width="22" height="22"><span>JavaScript</span></li>
+        <li class="stack-chip" style="--i:3"><img src="/assets/stack-logos/typescript.svg" alt="" width="22" height="22"><span>TypeScript</span></li>
+        <li class="stack-chip" style="--i:4"><img src="/assets/stack-logos/react.svg" alt="" width="22" height="22"><span>React</span></li>
+        <li class="stack-chip" style="--i:5"><img src="/assets/stack-logos/nextdotjs.svg" alt="" width="22" height="22"><span>Next.js</span></li>
+        <li class="stack-chip" style="--i:6"><img src="/assets/stack-logos/nodedotjs.svg" alt="" width="22" height="22"><span>Node.js</span></li>
+        <li class="stack-chip" style="--i:7"><img src="/assets/stack-logos/tailwindcss.svg" alt="" width="22" height="22"><span>Tailwind CSS</span></li>
+        <li class="stack-chip" style="--i:8"><img src="/assets/stack-logos/wordpress.svg" alt="" width="22" height="22"><span>WordPress</span></li>
+        <li class="stack-chip" style="--i:9"><img src="/assets/stack-logos/shopify.svg" alt="" width="22" height="22"><span>Shopify</span></li>
+        <li class="stack-chip" style="--i:10"><img src="/assets/stack-logos/postgresql.svg" alt="" width="22" height="22"><span>PostgreSQL</span></li>
+        <li class="stack-chip" style="--i:11"><img src="/assets/stack-logos/vercel.svg" alt="" width="22" height="22"><span>Vercel</span></li>
+      </ul>
+      <p class="stacks-note reveal">The shortlist we actually use — no stack here just for show.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">03 — How We Work</span>
         <h2>From first call to live site, without the chaos</h2>
         <p>A fixed four-step process on every project — fully remote and async-friendly, so it runs smoothly across time zones.</p>
       </div>
@@ -467,7 +626,7 @@ html{scroll-padding-top:212px}
   <section id="security">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">03 — Security, built in</span>
+        <span class="kicker">04 — Security, built in</span>
         <h2>Your site, protected from day one</h2>
         <p>No website is hack-proof, and we will never claim otherwise. What we do is remove the easy ways in — for our own site and every client site we build.</p>
       </div>
@@ -485,7 +644,7 @@ html{scroll-padding-top:212px}
   <section style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">04 — From the Insights Journal</span>
+        <span class="kicker">05 — From the Insights Journal</span>
         <h2>Straight answers, before you spend anything</h2>
         <p>What a website really costs, whether you still need one in the Instagram age, and what actually brings customers — written honestly, with our own prices on the table.</p>
       </div>
@@ -631,6 +790,9 @@ html{scroll-padding-top:212px}
 
 
 <script src="/assets/site.881275cb4f.js" defer></script>
+<script src="/assets/hero-rotator.js" defer></script>
+<script src="/assets/intro.js" defer></script>
+<script type="module" src="/assets/monogram.js"></script>
 <script src="/assets/audit-popup.js" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>

@@ -2156,3 +2156,125 @@ body.ed section[aria-label="Service pages"] ul{list-style:none;margin:0;padding:
 body.ed section[aria-label="Service pages"] li{border-bottom:1px solid rgba(20,18,16,.14)}
 body.ed section[aria-label="Service pages"] a{display:block;padding:16px 4px;text-decoration:none;color:#141210;font-family:var(--font-d);font-size:19px;font-weight:700}
 body.ed section[aria-label="Service pages"] a:hover{color:#8a6414}
+
+/* --- Homepage hero rotator: 5 banners, stacked in one grid cell so the
+     hero height stays stable; slide 1 is visible in the HTML itself --- */
+body.ed .hero-rotator{display:grid;align-items:start;transition:height .55s ease}
+body.ed .hero-slide{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease,visibility 0s linear .55s}
+body.ed .hero-slide.is-active{visibility:visible;opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){body.ed .hero-slide{transition:none}}
+body.ed .hero .hero-title{font-family:var(--font-d);font-size:clamp(54px,8.5vw,118px);font-weight:700;line-height:1.04;letter-spacing:-.02em;color:#f4f1ea;margin:0 0 18px}
+body.ed .hero .hero-title em{font-style:italic;color:#dcb26e}
+body.ed .hero-controls{display:flex;align-items:center;gap:16px;margin-top:36px}
+body.ed .hero-dots{display:flex;gap:10px;align-items:center}
+body.ed .hero-dot{width:11px;height:11px;min-width:0;min-height:0;border-radius:50%;border:1px solid #dcb26e;background:transparent;cursor:pointer;padding:0}
+body.ed .hero-dot.is-active{background:#dcb26e}
+body.ed .hero-arrow{width:42px;height:42px;min-width:0;min-height:0;flex:none;border-radius:50%;border:1px solid rgba(220,178,110,.55);background:transparent;color:#dcb26e;font-size:19px;line-height:1;cursor:pointer}
+body.ed .hero-arrow:hover{background:rgba(220,178,110,.12)}
+body.ed .hero-pause{display:inline-flex;position:static;align-items:center;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.25);color:#c9c4b8;border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+body.ed .hero-pause:hover{color:#f4f1ea;border-color:#dcb26e}
+body.ed .hero-dot:focus-visible,body.ed .hero-arrow:focus-visible,body.ed .hero-pause:focus-visible{outline:2px solid #dcb26e;outline-offset:2px}
+/* Ivory proof panel inside the black hero (rankings, audit, prices) */
+body.ed .hero-panel{background:#f5f1e8;border:1px solid rgba(220,178,110,.55);border-radius:6px;padding:26px 28px;color:#141210}
+body.ed .hero-panel-kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8a6414;margin:0 0 8px;font-weight:700}
+body.ed .hero-panel-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(20,18,16,.14);font-size:16.5px;line-height:1.4}
+body.ed .hero-panel-row b{font-family:var(--font-d);font-size:30px;color:#8a6414;white-space:nowrap;font-weight:700}
+body.ed .hero-panel-row b s{font-size:18px;color:#6b655a;font-weight:400}
+body.ed .hero-panel-note{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:#6b655a}
+body.ed .hero-panel-cap{margin-top:14px;font-size:13.5px;line-height:1.55;color:#9a958a}
+body.ed .hero-panel-cap a{color:#dcb26e;font-weight:700}
+/* --- Homepage SEO proof section: real rankings as hairline rows --- */
+body.ed .ed-seo-rows{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid rgba(20,18,16,.14)}
+body.ed .ed-seo-rows li{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:baseline;padding:20px 2px;border-bottom:1px solid rgba(20,18,16,.14)}
+body.ed .ed-seo-rows .seo-kw{font-family:var(--font-d);font-size:21px;font-weight:700;color:#141210}
+body.ed .ed-seo-rows .seo-pos{font-family:var(--font-d);font-size:32px;font-weight:700;color:#8a6414;white-space:nowrap}
+body.ed .ed-seo-note{color:#6b655a;font-size:14.5px;line-height:1.6;margin-top:20px;max-width:720px}
+body.ed .ed-seo-price{margin-top:26px;font-size:17px;line-height:1.6}
+body.ed .ed-seo-price b{color:#141210}
+@media (max-width:620px){
+  body.ed .hero .hero-title{font-size:clamp(36px,10vw,54px);margin:0 0 12px}
+  body.ed .hero-controls{margin-top:22px;gap:12px}
+  body.ed .hero-arrow{width:38px;height:38px;font-size:17px}
+  body.ed .hero-panel{padding:20px}
+  body.ed .hero-panel-row{font-size:14.5px;padding:11px 0}
+  body.ed .hero-panel-row b{font-size:24px}
+  body.ed .hero-panel-row b s{font-size:15px}
+  body.ed .ed-seo-rows .seo-kw{font-size:17px}
+  body.ed .ed-seo-rows .seo-pos{font-size:24px}
+}
+
+/* --- Gold monogram (concept 02): the "O" behind the hero words. ---
+   Watermark, left of the headline — dim enough that ivory type stays
+   instantly readable. The static gold SVG is visible by default; the
+   live WebGL canvas only replaces it once .mono-live is set after a
+   successful first frame. On phones the SVG is the whole show. */
+body.ed .hero{position:relative;overflow:hidden}
+body.ed .hero-mono{position:absolute;left:-130px;top:50%;width:620px;height:620px;margin-top:-310px;z-index:0;pointer-events:none;opacity:.3}
+body.ed .hero-mono canvas{width:100%;height:100%;display:none}
+body.ed .hero-mono .mono-static{display:block;width:100%;height:100%}
+body.ed .mono-live .hero-mono canvas{display:block}
+body.ed .mono-live .hero-mono .mono-static{display:none}
+@media (max-width:620px){
+  body.ed .hero-mono{left:auto;right:-70px;top:26px;width:210px;height:210px;margin-top:0;opacity:.26}
+}
+
+/* --- Page-open intro: headline words blend in, monogram settles,
+   hero pieces fade up — all under ~1s. Nothing is hidden in CSS:
+   these rules only apply when JS adds .intro-on, so a JS failure
+   leaves the full page visible immediately. --- */
+/* The headline builds like code being written: each word starts as
+   mono gold "code", blurred, and resolves mid-fade into sharp serif
+   type. The font/color switch happens at 50% of the keyframes, so the
+   final state is always the headline's natural style (ivory — and
+   gold inside <em>). */
+.intro-on .hero h1 .w,.intro-on .hero .hero-title .w{display:inline-block;position:relative;opacity:0;transform:translateY(.32em);filter:blur(6px);animation:wIn .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes wIn{
+  0%{opacity:0;transform:translateY(.32em);filter:blur(6px);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dcb26e}
+  49%{opacity:.85;transform:translateY(.05em);filter:blur(2px);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dcb26e}
+  50%{opacity:.9;transform:translateY(.02em);filter:blur(1px)}
+  100%{opacity:1;transform:none;filter:blur(0)}
+}
+/* The kicker, while it types itself as one line of code. */
+.intro-on .hero .kicker.code-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:none;letter-spacing:.04em;color:#dcb26e}
+/* Blinking caret at the end of the headline while it resolves. */
+.intro-caret{position:absolute;right:-9px;top:10%;height:80%;width:3px;background:#dcb26e;border-radius:2px;animation:caretBlink .5s steps(1,end) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.intro-done .intro-caret{display:none}
+.intro-on [data-intro]{opacity:0;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro-on [data-intro-fade]{opacity:0;animation:fadeIn .6s ease forwards;animation-delay:var(--d,0ms)}
+@keyframes fadeIn{to{opacity:1}}
+.intro-done [data-intro],.intro-done [data-intro-fade],.intro-done .hero h1 .w,.intro-done .hero .hero-title .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+@media (min-width:621px){
+  .intro-on .hero-mono{opacity:0;transform:translateY(-50%) scale(1.06);animation:monoIn .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
+  @keyframes monoIn{to{opacity:.3;transform:translateY(-50%) scale(1)}}
+  .intro-done .hero-mono{animation:none!important;opacity:.3!important;transform:translateY(-50%)!important}
+}
+@media (max-width:620px){
+  .intro-on .hero-mono{opacity:0;animation:monoInPhone .7s ease-out .1s forwards}
+  @keyframes monoInPhone{to{opacity:.26}}
+  .intro-done .hero-mono{animation:none!important;opacity:.26!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro-on [data-intro],.intro-on [data-intro-fade],.intro-on .hero h1 .w,.intro-on .hero .hero-title .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  .intro-on .hero-mono{animation:none!important;opacity:.3!important}
+}
+
+/* --- Technologies we build with: floating stack chips. ---
+   Clean outlined pills on the ivory page, real brand marks, gentle
+   bob (staggered), paused while the visitor hovers the row. */
+body.ed .ed-stacks{padding-top:0}
+body.ed .stacks-head{max-width:640px}
+body.ed .stacks-head p{color:var(--muted);font-size:17px;line-height:1.6;margin-top:10px}
+body.ed .stacks-row{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+body.ed .stack-chip{display:inline-flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid rgba(20,18,16,.16);border-radius:999px;padding:10px 18px 10px 14px;font-family:var(--font-b);font-weight:600;font-size:15px;color:var(--ink);box-shadow:0 2px 10px rgba(20,18,16,.06);animation:floatY 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*.4s)}
+body.ed .stack-chip img{width:22px;height:22px;display:block}
+body.ed .stacks-row:hover .stack-chip{animation-play-state:paused}
+@keyframes floatY{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+body.ed .stacks-note{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){body.ed .stack-chip{animation:none}}
+@media (max-width:620px){
+  body.ed .stacks-row{gap:9px}
+  body.ed .stack-chip{padding:8px 13px 8px 11px;font-size:14px}
+  body.ed .stack-chip img{width:19px;height:19px}
+}
