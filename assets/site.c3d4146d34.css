@@ -2141,3 +2141,12 @@ body.ed .post-row:hover .post-arrow{background:rgba(185,141,62,.12)}
   body.ed .ed-index-arrow{font-size:18px}
   body.ed .marquee span{font-size:17px}
 }
+
+/* --- Services hub: trailing "Explore our services" index (sits after
+     the footer in the markup) — style it as a flat editorial list --- */
+body.ed section[aria-label="Service pages"]{max-width:1400px;margin:0 auto;padding:64px 32px 80px;border-top:1px solid rgba(20,18,16,.14)}
+body.ed section[aria-label="Service pages"] h2{font-family:var(--font-d);font-size:clamp(28px,3.5vw,40px);font-weight:700;letter-spacing:-.015em;margin:0 0 18px}
+body.ed section[aria-label="Service pages"] ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,18,16,.14)}
+body.ed section[aria-label="Service pages"] li{border-bottom:1px solid rgba(20,18,16,.14)}
+body.ed section[aria-label="Service pages"] a{display:block;padding:16px 4px;text-decoration:none;color:#141210;font-family:var(--font-d);font-size:19px;font-weight:700}
+body.ed section[aria-label="Service pages"] a:hover{color:#8a6414}
