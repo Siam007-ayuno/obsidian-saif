@@ -1,13 +1,13 @@
 /* Page-open intro — themed on web development: the hero headline builds
    like code being written. The kicker types itself as a line of code,
    the headline words resolve from mono gold "code" into sharp serif
-   type, a caret blinks at the end of the line, and the gold monogram
-   settles in. Under ~1s total.
+   type, and a caret blinks at the end of the line. Under ~1s total.
+   The intro plays on EVERY page load (no returning-visitor skip),
+   so it is always visible when the page is opened.
    Safety rules, in order:
    1. Nothing is hidden in CSS. The intro only exists when this script
       adds .intro-on — if JS fails, the page is fully visible, instantly.
-   2. prefers-reduced-motion, or a returning visitor in this session,
-      gets no animation at all (intro-done straight away).
+   2. prefers-reduced-motion gets no animation at all (intro-done straight away).
    3. Any click/keypress during the intro skips it instantly (and
       restores the kicker text), and a 1200ms timer guarantees the
       final state even if an animation stalls.
@@ -15,8 +15,6 @@
 (function () {
   var doc = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen = false;
-  try { seen = !!sessionStorage.getItem('obs-intro'); } catch (e) {}
 
   var kicker1 = null;
   var kickerOrig = '';
@@ -34,9 +32,8 @@
     restoreKicker();
     doc.classList.add('intro-done');
     doc.classList.remove('intro-on');
-    try { sessionStorage.setItem('obs-intro', '1'); } catch (e) {}
   }
-  if (reduced || seen) { done(); return; }
+  if (reduced) { done(); return; }
 
   function splitWords(el) {
     var nodes = Array.prototype.slice.call(el.childNodes);

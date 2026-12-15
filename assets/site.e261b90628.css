@@ -2044,6 +2044,20 @@ body.ed .hero-shot{margin:0;transform:translateY(30px)}
 body.ed .hero-shot img{width:100%;height:auto;border:1px solid rgba(220,178,110,.55);border-radius:6px;display:block}
 body.ed .hero-shot figcaption{margin-top:14px;font-size:13.5px;line-height:1.55;color:#9a958a}
 body.ed .hero-shot figcaption a{color:#dcb26e;font-weight:700}
+/* --- Browser-frame hero visual: the real client site in a clean
+   browser window — replaces the removed 3D monogram. No WebGL, no
+   heavy animation; a soft shadow and a gentle float only. --- */
+body.ed .browser-frame{background:#141210;border:1px solid rgba(220,178,110,.45);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:frameFloat 7s ease-in-out infinite alternate}
+body.ed .browser-frame:hover{animation-play-state:paused}
+@keyframes frameFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+body.ed .browser-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1e1a17}
+body.ed .browser-bar i{width:9px;height:9px;border-radius:50%;display:block}
+body.ed .browser-bar i:nth-child(1){background:#e0655f}
+body.ed .browser-bar i:nth-child(2){background:#e8c15a}
+body.ed .browser-bar i:nth-child(3){background:#6fbf73}
+body.ed .browser-url{margin-left:4px;flex:1;min-width:0;background:#0c0a09;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:12px;color:#c9c4b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+body.ed .browser-frame img{border:0!important;border-radius:0!important}
+@media (prefers-reduced-motion:reduce){body.ed .browser-frame{animation:none}}
 
 /* --- Marquee ribbon: serif gold on black --- */
 body.ed .marquee{background:#0b0a09;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);-webkit-mask-image:none;mask-image:none}
@@ -2203,25 +2217,10 @@ body.ed .ed-seo-price b{color:#141210}
   body.ed .ed-seo-rows .seo-pos{font-size:24px}
 }
 
-/* --- Gold monogram (concept 02): the "O" behind the hero words. ---
-   Watermark, left of the headline — dim enough that ivory type stays
-   instantly readable. The static gold SVG is visible by default; the
-   live WebGL canvas only replaces it once .mono-live is set after a
-   successful first frame. On phones the SVG is the whole show. */
-body.ed .hero{position:relative;overflow:hidden}
-body.ed .hero-mono{position:absolute;left:-130px;top:50%;width:620px;height:620px;margin-top:-310px;z-index:0;pointer-events:none;opacity:.3}
-body.ed .hero-mono canvas{width:100%;height:100%;display:none}
-body.ed .hero-mono .mono-static{display:block;width:100%;height:100%}
-body.ed .mono-live .hero-mono canvas{display:block}
-body.ed .mono-live .hero-mono .mono-static{display:none}
-@media (max-width:620px){
-  body.ed .hero-mono{left:auto;right:-70px;top:26px;width:210px;height:210px;margin-top:0;opacity:.26}
-}
-
-/* --- Page-open intro: headline words blend in, monogram settles,
-   hero pieces fade up — all under ~1s. Nothing is hidden in CSS:
-   these rules only apply when JS adds .intro-on, so a JS failure
-   leaves the full page visible immediately. --- */
+/* --- Page-open intro: headline words blend in, hero pieces fade up —
+   all under ~1s. Nothing is hidden in CSS: these rules only apply
+   when JS adds .intro-on, so a JS failure leaves the full page
+   visible immediately. --- */
 /* The headline builds like code being written: each word starts as
    mono gold "code", blurred, and resolves mid-fade into sharp serif
    type. The font/color switch happens at 50% of the keyframes, so the
@@ -2245,19 +2244,8 @@ body.ed .mono-live .hero-mono .mono-static{display:none}
 .intro-on [data-intro-fade]{opacity:0;animation:fadeIn .6s ease forwards;animation-delay:var(--d,0ms)}
 @keyframes fadeIn{to{opacity:1}}
 .intro-done [data-intro],.intro-done [data-intro-fade],.intro-done .hero h1 .w,.intro-done .hero .hero-title .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
-@media (min-width:621px){
-  .intro-on .hero-mono{opacity:0;transform:translateY(-50%) scale(1.06);animation:monoIn .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
-  @keyframes monoIn{to{opacity:.3;transform:translateY(-50%) scale(1)}}
-  .intro-done .hero-mono{animation:none!important;opacity:.3!important;transform:translateY(-50%)!important}
-}
-@media (max-width:620px){
-  .intro-on .hero-mono{opacity:0;animation:monoInPhone .7s ease-out .1s forwards}
-  @keyframes monoInPhone{to{opacity:.26}}
-  .intro-done .hero-mono{animation:none!important;opacity:.26!important}
-}
 @media (prefers-reduced-motion:reduce){
   .intro-on [data-intro],.intro-on [data-intro-fade],.intro-on .hero h1 .w,.intro-on .hero .hero-title .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
-  .intro-on .hero-mono{animation:none!important;opacity:.3!important}
 }
 
 /* --- Technologies we build with: floating stack chips. ---
