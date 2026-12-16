@@ -159,7 +159,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/site.d19df8de35.css" />
+<link rel="stylesheet" href="/assets/site.1b7084e6ba.css" />
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ObsidianHQ", "item": "https://obsidianhq.studio/"}, {"@type": "ListItem", "position": 2, "name": "Website Design Portfolio — Our Work", "item": "https://obsidianhq.studio/work"}]}</script>
 </head>
@@ -241,7 +241,7 @@
       <div class="work-grid">
 
         <article class="work-card reveal" data-cat="directory">
-          <div class="work-shot"><img src="/assets/pawstay-work.webp" alt="PawStay — UK dog boarding and grooming directory built by ObsidianHQ" loading="lazy" width="864" height="540" decoding="async" /></div>
+          <div class="work-shot"><img src="/assets/pawstay-work.webp" alt="PawStay — UK dog boarding and grooming directory built by ObsidianHQ" loading="lazy" width="600" height="450" decoding="async" /></div>
           <div class="work-body">
             <div class="work-tags"><span>Client</span><span>Directory</span><span>Blogging</span><span>SEO</span><span>Backend</span></div>
             <h3>PawStay — UK Dog Boarding Directory &amp; Blog</h3>
@@ -546,5 +546,9 @@
 
 <script src="/assets/site.d357c9f84f.js" defer></script>
 <script src="/assets/track.js" defer></script>
+<script>
+// Compact header on scroll (Dec 16 /work fix): hide the audit topbar once scrolled so the tall fixed header no longer slices section headings in half.
+(function(){var h=document.querySelector('header');if(!h)return;var on=function(){h.classList.toggle('scrolled',window.scrollY>24)};window.addEventListener('scroll',on,{passive:true});on();})();
+</script>
 </body>
 </html>
