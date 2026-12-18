@@ -562,6 +562,136 @@ html{scroll-padding-top:212px}
 
 
 
+<!-- OBSIDIAN ISLAND — floating car + popup (18 Dec) -->
+<style>
+/* Floating island car: small gold car bubble, bottom-left (opposite the
+   WhatsApp FAB). Pops in periodically, bobs gently, never blocks content. */
+.isl-car{position:fixed;left:20px;bottom:24px;z-index:95;display:flex;align-items:center;gap:10px;
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.85);pointer-events:none;
+  transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+.isl-car.isl-show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.isl-car-btn{position:relative;width:66px;height:66px;flex:none;border-radius:50%;border:1.5px solid rgba(201,162,39,.75);
+  background:radial-gradient(120% 120% at 30% 20%,#1a1a20 0%,#0b0b0d 70%);cursor:pointer;padding:0;
+  box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 4px rgba(201,162,39,.08),0 0 26px rgba(201,162,39,.22);
+  display:grid;place-items:center}
+.isl-car-btn:hover{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 4px rgba(201,162,39,.14),0 0 34px rgba(201,162,39,.34)}
+.isl-car-btn svg{width:44px;height:30px;display:block;animation:islBob 2.8s ease-in-out infinite}
+@keyframes islBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.isl-car-tag{display:inline-flex;align-items:center;gap:7px;background:#0b0b0d;color:#e8c98a;
+  border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:8px 13px;
+  font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.isl-car-tag i{width:7px;height:7px;border-radius:50%;background:#c9a227;box-shadow:0 0 10px rgba(201,162,39,.9);flex:none}
+.isl-car-x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(201,162,39,.6);
+  background:#171208;color:#e8c98a;font-size:12px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.isl-paused .isl-car-btn svg{animation-play-state:paused}
+@media (max-width:760px){
+  .isl-car{left:14px;bottom:88px}
+  .isl-car-btn{width:58px;height:58px}
+  .isl-car-btn svg{width:38px;height:26px}
+  .isl-car-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .isl-car{transition:none}
+  .isl-car-btn svg{animation:none}
+}
+/* Island popup */
+.isl-overlay{position:fixed;inset:0;z-index:300;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(5,5,5,.78);padding:20px}
+.isl-overlay.isl-open{display:flex}
+.isl-card{position:relative;width:min(430px,100%);background:#0b0b0d;border:1px solid rgba(201,162,39,.55);
+  border-radius:18px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.7);text-align:left;
+  animation:islCardIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes islCardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.isl-kicker{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.26em;
+  text-transform:uppercase;color:#e8c98a;margin-bottom:12px}
+.isl-kicker i{width:8px;height:8px;background:#c9a227;transform:rotate(45deg);box-shadow:0 0 12px rgba(201,162,39,.9)}
+.isl-card h2{margin:0 0 10px;font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1.15;color:#f2ede3}
+.isl-card p{margin:0 0 20px;font-size:15px;line-height:1.6;color:#cfc8b8}
+.isl-card .btn{display:inline-flex}
+.isl-later{display:inline-block;margin-left:14px;background:none;border:0;padding:0;color:#a79e8c;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.isl-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(201,162,39,.4);background:transparent;color:#e8c98a;font-size:17px;line-height:1;cursor:pointer}
+@media (min-width:761px){.isl-overlay{align-items:center}}
+@media (prefers-reduced-motion:reduce){.isl-card{animation:none}}
+</style>
+<div class="isl-car" id="islCar" hidden>
+  <button class="isl-car-btn" id="islCarBtn" type="button" aria-label="Visit Obsidian Island — drive a car around our island">
+    <svg viewBox="0 0 64 32" fill="none" aria-hidden="true">
+      <path d="M5 21.5c0-2.2 1.4-3.6 3.6-4.1l5.4-1.2 4.6-6.4c1-1.4 2.4-2.1 4.1-2.1h12.6c1.7 0 3.1.7 4.2 2l3.6 4.3 7.6 1.2c2.6.4 4.3 1.9 4.3 4.4v1.9c0 1.4-1 2.4-2.4 2.4h-2.3c-.6 2.4-2.6 4-5.1 4s-4.5-1.6-5.1-4H24.6c-.6 2.4-2.6 4-5.1 4s-4.5-1.6-5.1-4H7.4c-1.4 0-2.4-1-2.4-2.4v-1.9z" fill="#c9a227"/>
+      <path d="M21.5 14.6l3.2-4.4c.4-.6 1-1 1.8-1h8.4c.8 0 1.5.4 2 1l2.4 3.2c.3.4.1 1.2-.5 1.2H22c-.5 0-.8-.6-.5-1z" fill="#0b0b0d" opacity=".6"/>
+      <circle cx="19.5" cy="23.9" r="4.4" fill="#0b0b0d" stroke="#e8c65a" stroke-width="1.4"/>
+      <circle cx="19.5" cy="23.9" r="1.6" fill="#e8c65a"/>
+      <circle cx="45.2" cy="23.9" r="4.4" fill="#0b0b0d" stroke="#e8c65a" stroke-width="1.4"/>
+      <circle cx="45.2" cy="23.9" r="1.6" fill="#e8c65a"/>
+    </svg>
+    <span class="isl-car-x" id="islCarX" role="button" tabindex="0" aria-label="Hide the island car for this visit">×</span>
+  </button>
+  <span class="isl-car-tag"><i></i>Visit our Island</span>
+</div>
+<div class="isl-overlay" id="islOverlay" role="dialog" aria-modal="true" aria-labelledby="islTitle" hidden>
+  <div class="isl-card">
+    <button class="isl-close" id="islClose" type="button" aria-label="Close">×</button>
+    <div class="isl-kicker"><i></i>Obsidian Island</div>
+    <h2 id="islTitle">Experience our Island</h2>
+    <p>Drive a little car around our island — visit the studio, see our work, check the packages, and hunt for 12 hidden gold crystals along the roads.</p>
+    <a class="btn btn-gold" href="/island/">Drive the island
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="isl-later" id="islLater" type="button">Not now</button>
+  </div>
+</div>
+<script>
+(function(){
+  var car=document.getElementById('islCar'),btn=document.getElementById('islCarBtn'),
+      x=document.getElementById('islCarX'),ov=document.getElementById('islOverlay'),
+      closeBtn=document.getElementById('islClose'),later=document.getElementById('islLater'),
+      cta=ov.querySelector('.btn-gold');
+  if(!car||!ov) return;
+  var dismissed=false; try{dismissed=sessionStorage.getItem('isl-car-dismissed')==='1';}catch(e){}
+  var showT=null,hideT=null,shown=false,modalOpen=false;
+  function clearTimers(){if(showT){clearTimeout(showT);showT=null;}if(hideT){clearTimeout(hideT);hideT=null;}}
+  function showCar(){
+    if(dismissed||modalOpen||document.hidden) {schedule(12000);return;}
+    car.hidden=false;
+    requestAnimationFrame(function(){car.classList.add('isl-show');});
+    shown=true;
+    hideT=setTimeout(hideCar,25000);
+  }
+  function hideCar(){
+    car.classList.remove('isl-show');shown=false;
+    setTimeout(function(){if(!shown)car.hidden=true;},500);
+    schedule(45000);
+  }
+  function schedule(ms){clearTimers();if(dismissed)return;showT=setTimeout(showCar,ms);}
+  function openModal(){
+    modalOpen=true;clearTimers();hideCarNow();
+    ov.hidden=false;requestAnimationFrame(function(){ov.classList.add('isl-open');});
+    if(cta)cta.focus();
+  }
+  function hideCarNow(){car.classList.remove('isl-show');shown=false;car.hidden=true;}
+  function closeModal(){
+    ov.classList.remove('isl-open');modalOpen=false;
+    setTimeout(function(){if(!modalOpen)ov.hidden=true;},200);
+    if(btn)btn.focus();
+    schedule(60000);
+  }
+  btn.addEventListener('click',function(){openModal();});
+  function dismiss(e){if(e)e.stopPropagation();dismissed=true;try{sessionStorage.setItem('isl-car-dismissed','1');}catch(err){}clearTimers();hideCarNow();}
+  x.addEventListener('click',dismiss);
+  x.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dismiss();}});
+  closeBtn.addEventListener('click',closeModal);
+  later.addEventListener('click',closeModal);
+  ov.addEventListener('click',function(e){if(e.target===ov)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modalOpen)closeModal();});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){document.body.classList.add('isl-paused');clearTimers();}
+    else{document.body.classList.remove('isl-paused');if(!dismissed&&!modalOpen&&!shown)schedule(8000);}
+  });
+  schedule(6000);
+})();
+</script>
 <script src="/assets/site.d357c9f84f.js" defer></script>
 <script src="/assets/intro.js?v=3" defer></script>
 <script src="/assets/audit-popup.js" defer></script>
