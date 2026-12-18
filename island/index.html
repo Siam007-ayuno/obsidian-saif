@@ -154,6 +154,16 @@
   }
   /* killed instantly when a station panel opens — no fade lingering over the rows */
   #toast.killed{opacity:0;visibility:hidden;transition:none}
+  /* WebGL context lost mid-session: tap-to-retry banner, never a frozen frame */
+  #glPaused{
+    position:fixed;left:50%;bottom:calc(118px + var(--safe-b));transform:translateX(-50%) translateY(8px);
+    z-index:55;width:max-content;max-width:min(90vw,520px);text-align:center;
+    padding:12px 20px;border-radius:999px;border:1px solid var(--gold);
+    background:rgba(9,9,12,.88);color:#e9e2d0;font-size:13.5px;font-weight:700;line-height:1.45;
+    opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;
+    transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;
+  }
+  #glPaused.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto;transition:opacity .3s ease,transform .3s ease,visibility 0s;}
   #minimap{
     position:absolute;right:16px;bottom:calc(16px + var(--safe-b));
     width:104px;height:104px;border-radius:50%;
@@ -387,6 +397,8 @@
   </div>
 </div>
 
+<button id="glPaused" type="button">3D paused — tap to retry</button>
+
 <div id="errbar" role="alert"></div>
 
 <script src="assets/three.min.js"></script>
@@ -473,11 +485,18 @@ var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matche
 if(isTouch || window.innerWidth < 820) document.body.classList.add('touch');
 var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* One shared probe context for the capability checks: webglOK() creates it,
+   init() reuses it for the software-GL check and then frees it, so the page
+   never holds three live contexts before the renderer exists. Under GPU
+   memory pressure each live context is a chance for the next one to fail. */
+var glProbe = null;
 function webglOK(){
   try{
     var c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext &&
-      (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+    var ctx = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+    if(!(window.WebGLRenderingContext && ctx)) return false;
+    glProbe = ctx;
+    return true;
   }catch(e){ return false; }
 }
 var veryLowEnd = isTouch && (navigator.hardwareConcurrency||8) <= 2 &&
@@ -504,24 +523,43 @@ document.getElementById('forceBtn').addEventListener('click', function(){
   boot();
 });
 
-if(typeof THREE === 'undefined' || !webglOK()){
-  showFallback(false);
+function startWhenReady(){
+  if(document.readyState === 'complete'){
+    setTimeout(boot, 30);
+  }else{
+    window.addEventListener('load', function(){ setTimeout(boot, 30); });
+  }
+}
+/* The fallback always offers the "Try the 3D drive anyway" button now —
+   it used to be a one-way dead end. A failed check is retried a few
+   times first: under GPU memory pressure (many tabs open) the GPU
+   process may free memory a moment later and the next check passes. */
+var glCheckAttempts = 0;
+function checkGL(){
+  if(webglOK()){ startWhenReady(); return; }
+  glCheckAttempts++;
+  if(glCheckAttempts < 3){
+    setTimeout(checkGL, 1500);
+  }else{
+    showFallback(true);
+  }
+}
+if(typeof THREE === 'undefined'){
+  /* three.min.js failed to load — no re-check can fix a missing script,
+     but the fallback still offers the force button, which re-tries boot */
+  showFallback(true);
   return;
 }
 if(veryLowEnd){
   showFallback(true);
   return;
 }
-if(document.readyState === 'complete'){
-  setTimeout(boot, 30);
-}else{
-  window.addEventListener('load', function(){ setTimeout(boot, 30); });
-}
+checkGL();
 
 function boot(){
 try{ init(); }
 catch(err){
-  showFallback(false);
+  showFallback(true);
   if(window.console) console.error(err);
 }
 }
@@ -531,13 +569,24 @@ function init(){
 /* ---------------- Renderer / scene ---------------- */
 var stage = document.getElementById('stage');
 var softwareGL = false;
+var probeCtx = glProbe; /* reuse the capability-check context, don't mint a third */
 try{
-  var probeCtx = document.createElement('canvas').getContext('webgl2') ||
-                 document.createElement('canvas').getContext('webgl');
+  if(!probeCtx){
+    var pc = document.createElement('canvas');
+    probeCtx = pc.getContext('webgl2') || pc.getContext('webgl');
+  }
   var dbg = probeCtx && probeCtx.getExtension('WEBGL_debug_renderer_info');
   var rname = dbg ? String(probeCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
   softwareGL = /swiftshader|llvmpipe|software|angle \(google/i.test(rname);
 }catch(e){}
+try{
+  /* free the probe context now — the renderer gets a clean slate */
+  if(probeCtx){
+    var lext = probeCtx.getExtension('WEBGL_lose_context');
+    if(lext) lext.loseContext();
+  }
+}catch(e){}
+glProbe = null;
 if(softwareGL) document.body.classList.add('lite');
 var renderer = new THREE.WebGLRenderer({
   antialias:!softwareGL, powerPreference:'high-performance'});
@@ -548,10 +597,16 @@ var isMobile = Math.min(window.innerWidth, window.innerHeight) < 820;
    and steps back up once parked (see the main loop). The composer MUST
    render at this same ratio — locking it to 1 rendered the whole scene
    at CSS resolution and upscaled it, which is what made the island look
-   soft and aliased on a high-DPR phone. */
+   soft and aliased on a high-DPR phone.
+   Soft start: the renderer boots at the LOWEST tier and the composer is
+   not built until the first frames render successfully (see frame()).
+   Booting straight at 1.75 DPR + 4x MSAA is the heaviest first
+   allocation the page makes, and under GPU memory pressure that first
+   allocation is the one most likely to fail and strand the visitor on
+   the text fallback. */
 var Q_TIERS = isMobile ? [1.75, 1.5, 1.35] : [2, 1.75, 1.5];
-var qTier = 0;       /* tier currently applied */
-var qDriveTier = 0;  /* lowest tier proven necessary while driving fast */
+var qTier = Q_TIERS.length - 1;       /* tier currently applied — lowest at boot */
+var qDriveTier = Q_TIERS.length - 1;  /* lowest tier proven necessary while driving fast */
 function effDPR(tier){
   return softwareGL ? 1 : Math.min(window.devicePixelRatio||1, Q_TIERS[tier]);
 }
@@ -567,6 +622,28 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 if('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
 stage.appendChild(renderer.domElement);
+
+/* Mid-session context loss: never die silently on a frozen frame — show a
+   tap-to-retry banner instead. THREE re-inits its GL state on restore, so
+   the banner hides itself then; tapping it asks for the context back. */
+var glPausedEl = document.getElementById('glPaused');
+function showGlPaused(){ if(glPausedEl) glPausedEl.classList.add('on'); }
+function hideGlPaused(){ if(glPausedEl) glPausedEl.classList.remove('on'); }
+renderer.domElement.addEventListener('webglcontextlost', function(e){
+  e.preventDefault();
+  showGlPaused();
+});
+renderer.domElement.addEventListener('webglcontextrestored', function(){
+  hideGlPaused();
+  onResize();
+});
+if(glPausedEl) glPausedEl.addEventListener('click', function(){
+  try{
+    var gl = renderer.getContext();
+    var ext = gl && gl.getExtension('WEBGL_lose_context');
+    if(ext) ext.restoreContext();
+  }catch(e){}
+});
 
 var scene = new THREE.Scene();
 scene.background = new THREE.Color(0x060607);
@@ -586,8 +663,15 @@ try{
    Threshold 0.9 keeps the road lines, trims and lamps crisp instead of
    flooding the frame gold when the camera sits low over the road network. */
 var composer = null;
-try{
-  if(!softwareGL && THREE.EffectComposer && THREE.UnrealBloomPass && THREE.OutputPass){
+var composerBuilt = false, composerFailed = false, bootFrames = 0;
+/* The composer (HalfFloat 4x-MSAA target) is the heaviest first allocation,
+   so it is NOT built at boot: the renderer starts at the lowest tier and
+   the composer is built only after the first frames render successfully
+   (see frame()). Until then the scene renders straight to the canvas. */
+function buildComposer(){
+  if(composer || composerFailed || softwareGL) return;
+  try{
+  if(THREE.EffectComposer && THREE.UnrealBloomPass && THREE.OutputPass){
     /* MSAA lives on the composer's render target: the canvas antialias
        flag does nothing once the scene renders into a target, so without
        samples here every gold crack and road edge aliases. 4x MSAA at
@@ -609,7 +693,8 @@ try{
     composer.addPass(bloom);
     composer.addPass(new THREE.OutputPass());
   }
-}catch(e){ composer = null; }
+  }catch(e){ composer = null; composerFailed = true; }
+}
 
 /* Apply a quality tier: renderer and composer always move together so
    the scene is never rendered below the canvas resolution again. */
@@ -2125,6 +2210,10 @@ function stepCamera(dt, t){
 /* ---------------- Main loop ---------------- */
 /* Crisp-first pipeline: phone renders at DPR cap 1.75 through a 4x-MSAA
    composer at the SAME ratio, 1024px shadow map, tight bloom unchanged.
+   But the first frames start soft — lowest tier, no composer — and step
+   up only after frames prove out (see the step-up in frame()): booting
+   straight at full quality is the heaviest first allocation, and under
+   GPU memory pressure it is the one most likely to fail.
    Smoothness is protected two ways that cost no parked quality: physics
    and camera advance in fixed 1/60s steps (max 3 per frame, backlog
    dropped instead of spiralling), and — only while driving fast with
@@ -2206,6 +2295,24 @@ function frame(){
     updateAdventure(dt, t);
     if(composer) composer.render();
     else renderer.render(scene, camera);
+    /* Soft-start step-up: once the first frames have rendered
+       successfully at the lowest tier, climb to full crispness and build
+       the composer. A failure here degrades gracefully to plain rendering
+       at the lowest tier — never a crash, never a fallback. */
+    if(!composerBuilt && !composerFailed && !softwareGL){
+      bootFrames++;
+      if(bootFrames >= 45){
+        try{
+          applyQuality(0);
+          buildComposer();
+          composerBuilt = true;
+          qDriveTier = 0;
+        }catch(err){
+          composer = null; composerFailed = true;
+          if(window.console) console.error(err);
+        }
+      }
+    }
     if(entered && (++mmTick % 5 === 0)) drawMinimap();
   }catch(err){
     if(window.console) console.error(err);
