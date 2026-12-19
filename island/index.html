@@ -104,7 +104,7 @@
   /* ---------- HUD ---------- */
   #hud{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s ease .15s,visibility .7s}
   #hud.on{opacity:1;visibility:visible}
-  #hud button{pointer-events:auto}
+  #hud button, #hud a{pointer-events:auto} /* the Back control is a link, not a button — without this the canvas swallows its clicks */
   .topbar{
     position:absolute;top:0;left:0;right:0;
     display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
