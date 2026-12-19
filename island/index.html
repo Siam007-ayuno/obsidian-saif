@@ -85,12 +85,14 @@
   }
   .btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(201,162,39,.45)}
   .btn-ghost{
-    min-height:54px;padding:0 26px;border:1px solid rgba(242,237,227,.4);border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;padding:0 26px;border:1px solid rgba(242,237,227,.4);border-radius:999px;
     background:rgba(8,8,10,.45);color:var(--ivory);font-size:15px;font-weight:700;
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     transition:border-color .18s ease,background .18s ease;
   }
   .btn-ghost:hover{border-color:var(--gold);background:rgba(20,18,10,.6)}
+  .backlink{display:inline-block;margin-top:18px;color:#d8d0bd;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(242,237,227,.35);padding-bottom:2px}
+  .backlink:hover{color:var(--gold-bright);border-color:var(--gold-bright)}
   #entry .stations{
     display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;padding-top:18px;
     border-top:1px solid rgba(242,237,227,.18);
@@ -115,7 +117,7 @@
   .wordmark span{color:var(--muted);font-weight:600;letter-spacing:.2em}
   .topbtns{display:flex;gap:8px}
   .hudbtn{
-    min-height:42px;padding:0 16px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:42px;padding:0 16px;border-radius:999px;
     border:1px solid var(--line);background:rgba(9,9,12,.72);color:var(--ivory);
     font-size:13px;font-weight:700;letter-spacing:.04em;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -308,7 +310,7 @@
     #panel .pcta:empty{display:none}
     .chips{top:calc(62px + env(safe-area-inset-top,0px));left:12px;right:12px}
     .topbar{padding-left:12px;padding-right:12px}
-    .hudbtn{padding:0 13px;font-size:12.5px}
+    .hudbtn{padding:0 10px;font-size:12.5px}
   }
   body.lite *{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
   body.lite #stage canvas{width:100% !important;height:100% !important}
@@ -334,6 +336,7 @@
       <button class="btn-gold" id="enterBtn" type="button">Enter the Island</button>
       <button class="btn-ghost" id="tourBtnEntry" type="button">Take the auto-tour</button>
     </div>
+    <a class="backlink" href="https://obsidianhq.studio/">← Back to obsidianhq.studio</a>
     <div class="stations" aria-label="Island stations">
       <span><b>01</b>Studio</span>
       <span><b>02</b>Work</span>
@@ -349,6 +352,7 @@
   <div class="topbar">
     <div class="wordmark"><span class="dia"></span> Obsidian <span>The Island</span></div>
     <div class="topbtns">
+      <a class="hudbtn" href="https://obsidianhq.studio/" aria-label="Back to the Obsidian website">← Back</a>
       <button class="hudbtn" id="tourBtn" type="button">Auto-tour</button>
       <button class="hudbtn" id="resetBtn" type="button">Reset car</button>
     </div>
@@ -392,6 +396,7 @@
     <p class="fsub">Drive around the island — explore our studio, work, packages and contact. The 3D drive needs WebGL, so here is the island in words instead.</p>
     <div class="fcta">
       <button class="btn-gold" id="forceBtn" type="button" style="display:none">Try the 3D drive anyway</button>
+      <a class="btn-ghost" href="https://obsidianhq.studio/">← Back to website</a>
     </div>
     <div id="fallbackBody"></div>
   </div>
