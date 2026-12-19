@@ -2036,8 +2036,8 @@ function stepCar(dt){
     manual = true;
     if(keys.up) throttle += 1;
     if(keys.down) throttle -= 1;
-    if(keys.left) steer -= 1;
-    if(keys.right) steer += 1;
+    if(keys.left) steer += 1; /* heading grows toward screen-left, so Left feeds positive steer */
+    if(keys.right) steer -= 1;
     /* joystick adds analog input on top of any keys held. Deadzones keep a
        straight-up drag truly straight, so the road auto-centering below
        still engages; past the deadzone the drag depth is the strength.
