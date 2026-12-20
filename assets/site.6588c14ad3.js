@@ -872,7 +872,7 @@
   if (!gate || !app) return;
   var STAGES = ['Order confirmed','Design','Development','Your review','Launch & handover'];
   var ORDERS = {
-    'OBS-2026-014': {project:'Trading House Website', client:'Mahi International', pkg:'Premium · $360', progress:62, stage:2, eta:'Delivery Fri 12 Dec 2026', next:'We are in Development. Next step: your preview link arrives Wed 10 Dec — nothing is needed from you until then.'},
+    'OBS-2026-014': {project:'Trading House Website', client:'Trading House', pkg:'Premium · $360', progress:62, stage:2, eta:'Delivery Fri 12 Dec 2026', next:'We are in Development. Next step: your preview link arrives Wed 10 Dec — nothing is needed from you until then.'},
     'OBS-2026-021': {project:'Restaurant Website', client:'Spice Route Restaurant', pkg:'Standard · $200', progress:38, stage:1, eta:'Delivery Thu 18 Dec 2026', next:'We are in Design. Next step: your first design preview arrives this week — approve it or send changes to the studio.'},
     'OBS-2026-027': {project:'Dental Clinic Website', client:'BrightSmile Dental Clinic', pkg:'Landing Pilot · $64', progress:100, stage:5, eta:'Delivered Mon 1 Dec 2026', next:'Delivered and live. Your support window runs until Mon 8 Dec 2026 — contact the studio any time before then for free fixes.'}
   };
