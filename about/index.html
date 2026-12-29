@@ -1,13 +1,305 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>ObsidianHQ &mdash; About</title>
-<meta http-equiv="refresh" content="0; url=/#/about">
-<link rel="canonical" href="https://obsidianhq.studio/#/about">
-<script>location.replace("/#/about");</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<script>
+/* Theme: the visitor's saved choice wins; otherwise it follows their
+   device light/dark setting. Runs before paint, so no flash. */
+(function () {
+  var KEY = "obsidianhq-theme";
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = null; }
+  var chosen = saved === "dark" || saved === "light";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  apply(chosen ? saved : (mq.matches ? "dark" : "light"));
+  if (mq.addEventListener) mq.addEventListener("change", function (e) { if (!chosen) apply(e.matches ? "dark" : "light"); });
+  window.__obsidianTheme = {
+    toggle: function () {
+      chosen = true;
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      apply(next);
+      try { window.localStorage.setItem(KEY, next); } catch (e) { /* private mode: theme still switches for this visit */ }
+      return next;
+    },
+    current: function () { return document.documentElement.getAttribute("data-theme") || "light"; }
+  };
+})();
+</script>
+<title>About ObsidianHQ — Web Design Studio in Dhaka, Bangladesh</title>
+<meta name="description" content="ObsidianHQ is a remote-first web design studio in Dhaka, working worldwide. Mobile-first builds, phone-tested, price agreed in writing before we start." />
+<link rel="canonical" href="https://obsidianhq.studio/about" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ObsidianHQ" />
+<meta property="og:title" content="About ObsidianHQ — Web Design Studio in Dhaka, Bangladesh" />
+<meta property="og:description" content="ObsidianHQ is a remote-first web design studio in Dhaka, working worldwide. Mobile-first builds, phone-tested, price agreed in writing before we start." />
+<meta property="og:url" content="https://obsidianhq.studio/about" />
+<meta property="og:image" content="https://obsidianhq.studio/assets/obsidian-logo-exact.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About ObsidianHQ — Web Design Studio in Dhaka, Bangladesh" />
+<meta name="twitter:description" content="ObsidianHQ is a remote-first web design studio in Dhaka, working worldwide. Mobile-first builds, phone-tested, price agreed in writing before we start." />
+<meta name="twitter:image" content="https://obsidianhq.studio/assets/obsidian-logo-exact.webp" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/redesign.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ObsidianHQ","url":"https://obsidianhq.studio/","logo":"https://obsidianhq.studio/assets/obsidian-logo-exact.webp","description":"ObsidianHQ is a web design agency in Dhaka, Bangladesh building premium business websites, Shopify stores and web apps for clients worldwide.","email":"hello@obsidianhq.studio","telephone":"+8801581979780","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://www.instagram.com/obsidianstudiohq/","https://www.linkedin.com/company/144206653/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://obsidianhq.studio/"},{"@type":"ListItem","position":2,"name":"About","item":"https://obsidianhq.studio/about"}]}]}</script>
 </head>
 <body>
-<p>Redirecting to <a href="/#/about">ObsidianHQ About</a>&hellip;</p>
+
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span>Dhaka <span class="tb-dot">—</span> working worldwide</span>
+    <span class="tb-right">
+      <a href="mailto:hello@obsidianhq.studio">hello@obsidianhq.studio</a>
+      <a href="https://wa.me/8801581979780" target="_blank" rel="noopener">WhatsApp +880 1581-979780</a>
+    </span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-in">
+      <a class="wordmark" href="/">Obsidian<em>HQ</em></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/" data-page="home">Home</a>
+        <a href="/services" data-page="services">Services</a>
+        <a href="/work" data-page="work">Work</a>
+        <a href="/about" data-page="about">About</a>
+        <a href="/contact" data-page="contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav-obsi" type="button" data-open-obsi><span class="obsi-orb" aria-hidden="true"></span>Ask Obsi</button>
+      <a class="btn btn-nav" href="/contact">Free audit</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="/" data-page="home">Home <span>01</span></a>
+      <a href="/services" data-page="services">Services <span>02</span></a>
+      <a href="/work" data-page="work">Work <span>03</span></a>
+      <a href="/about" data-page="about">About <span>04</span></a>
+      <a href="/contact" data-page="contact">Contact <span>05</span></a>
+      <a class="btn" href="/contact">Get a free website audit</a>
+    </nav>
+    <nav class="page-strip" aria-label="Pages">
+      <a href="/" data-page="home">Home</a>
+      <a href="/services" data-page="services">Services</a>
+      <a href="/work" data-page="work">Work</a>
+      <a href="/about" data-page="about">About</a>
+      <a href="/contact" data-page="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="hero-meta-row">
+        <p class="kicker">About ObsidianHQ</p>
+        <p class="hero-meta">Web design &amp; software studio</p>
+      </div>
+      <h1 class="page-title">A studio in Dhaka, <em>working worldwide.</em></h1>
+      <p class="page-lede">Premium websites, online stores and web apps for businesses — <strong>designed mobile-first, tested on real phones</strong>, with the price agreed in writing before we start. No surprises, no vague quotes.</p>
+    </div>
+  </div>
+
+  <!-- ============ SCALE STRIP ============ -->
+  <div class="scale-strip">
+    <div class="wrap">
+      <p class="scale-strip-head"><b>Live at scale</b> Client platforms we built and run</p>
+      <div class="scale-grid">
+        <div class="scale-num"><div class="n" aria-label="597"><span class="count" data-count="597" aria-hidden="true">597</span></div><p><strong>PawStay</strong> towns covered across the UK</p></div>
+        <div class="scale-num"><div class="n" aria-label="6,945"><em><span class="count" data-count="6945" aria-hidden="true">6,945</span></em></div><p><strong>PawStay</strong> real boarding &amp; grooming listings</p></div>
+        <div class="scale-num"><div class="n" aria-label="550"><span class="count" data-count="550" aria-hidden="true">550</span></div><p><strong>HomeWatt</strong> town pages live for home energy</p></div>
+        <div class="scale-num"><div class="n" aria-label="361"><em><span class="count" data-count="361" aria-hidden="true">361</span></em></div><p><strong>HomeWatt</strong> home-energy guides published</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HOW WE WORK ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-tag"><b>01</b> How we work</p>
+          <h2>Built on proof, <em>priced in writing</em></h2>
+        </div>
+        <p class="sec-intro">The same rules on every project — from a one-page WordPress Starter to a directory covering 597 towns.</p>
+      </div>
+
+      <article class="service principle lead">
+        <span class="num">/ 01</span>
+        <h3>Mobile-first, phone-tested</h3>
+        <div class="desc">
+          <p>Every build is designed mobile-first and tested on real phones — because most of your customers will meet you on one. Every button, form and WhatsApp link is checked by hand before launch.</p>
+        </div>
+      </article>
+
+      <article class="service principle">
+        <span class="num">/ 02</span>
+        <h3>The price in writing is the price you pay</h3>
+        <div class="desc">
+          <p>No surprises, no vague quotes. You pay a deposit to start and the balance only when your site launches — and after launch, a 14-day fix guarantee covers anything that breaks or does not match what we agreed.</p>
+        </div>
+      </article>
+
+      <article class="service principle">
+        <span class="num">/ 03</span>
+        <h3>Shown, not promised</h3>
+        <div class="desc">
+          <p>Every package shows its live demo or proof before you choose, and rankings are shown with the date we saw them — never guaranteed. We show you real ones.</p>
+        </div>
+      </article>
+
+      <article class="service principle">
+        <span class="num">/ 04</span>
+        <h3>You own your website</h3>
+        <div class="desc">
+          <p>Completely. On final payment you own the site, its content and your accounts. No lock-in, and no hostage situations.</p>
+        </div>
+      </article>
+
+      <article class="service principle">
+        <span class="num">/ 05</span>
+        <h3>Remote, across time zones</h3>
+        <div class="desc">
+          <p>Fully remote and async-friendly, so projects run smoothly across time zones. WhatsApp is fastest — replies land within 24 hours, in clear English.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-tag"><b>02</b> The process</p>
+          <h2>From first call to live site, <em>without the chaos</em></h2>
+        </div>
+        <p class="sec-intro">A clear four-step process on every project — fully remote and async-friendly, so it runs smoothly across time zones.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="n">01</span>
+          <h3>Discover</h3>
+          <p>Your business, your customers, and a written plan with your package price in writing — before anything is built.</p>
+          <span class="when">Day 1</span>
+        </article>
+        <article class="step">
+          <span class="n">02</span>
+          <h3>Design</h3>
+          <p>A real preview of your homepage — your name, your products, your colours — before we build anything else.</p>
+          <span class="when">You approve first</span>
+        </article>
+        <article class="step">
+          <span class="n">03</span>
+          <h3>Build</h3>
+          <p>The full site, built mobile-first and tested on real phones. Every button, form and link checked by hand.</p>
+          <span class="when">Phone-tested</span>
+        </article>
+        <article class="step">
+          <span class="n">04</span>
+          <h3>Launch &amp; Grow</h3>
+          <p>We launch, connect your search tools, and hand over a plain-language summary of what was built and how it works.</p>
+          <span class="when">Day 3 · 6 · 10 by package</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band">
+    <div class="wrap cta-band-in">
+      <div>
+        <p class="sec-tag"><b>Start here</b> Free, no pitch</p>
+        <h2>Tell us what you're building. <em>We'll reply with a plan.</em></h2>
+        <p class="cta-band-sub">Two ways in — both free, neither comes with a pitch. A free 15–30 minute discovery call, or a free website &amp; business audit ($0) with your top 5 fixes, in priority order, within 24–48 hours.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn btn-wa" href="https://wa.me/8801581979780" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          WhatsApp +880 1581-979780
+        </a>
+        <a class="btn btn-mail" href="/contact">Get the free audit</a>
+        <a class="cta-band-mail" href="mailto:hello@obsidianhq.studio">hello@obsidianhq.studio</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">Obsidian<em>HQ</em>
+        <p>Dhaka — working worldwide.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/" data-page="home">Home</a>
+        <a href="/services" data-page="services">Services</a>
+        <a href="/work" data-page="work">Work</a>
+        <a href="/about" data-page="about">About</a>
+        <a href="/contact" data-page="contact">Contact</a>
+        <a href="/contact">Free audit</a>
+        <a href="https://wa.me/8801581979780" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:hello@obsidianhq.studio">Email</a>
+      </nav>
+    </div>
+    <div class="foot-giant" id="footGiant" aria-hidden="true"><span class="fg-word"><span class="fg-glow"></span><span class="fg-shadow"></span><span class="fg-letter" style="--i:0"><span class="fg-face">O</span></span><span class="fg-letter" style="--i:1"><span class="fg-face">b</span></span><span class="fg-letter" style="--i:2"><span class="fg-face">s</span></span><span class="fg-letter" style="--i:3"><span class="fg-face">i</span></span><span class="fg-letter" style="--i:4"><span class="fg-face">d</span></span><span class="fg-letter" style="--i:5"><span class="fg-face">i</span></span><span class="fg-letter" style="--i:6"><span class="fg-face">a</span></span><span class="fg-letter" style="--i:7"><span class="fg-face">n</span></span><span class="fg-letter fg-gold" style="--i:8"><span class="fg-face">H</span></span><span class="fg-letter fg-gold" style="--i:9"><span class="fg-face">Q</span></span></span></div>
+    <div class="foot-note">
+      <span>© ObsidianHQ — web design &amp; software studio.</span>
+      
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/8801581979780" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp us
+</a>
+
+<!-- ============ OBSI CHATBOT ============ -->
+<button class="obsi-launcher" id="obsiLauncher" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="obsiPanel">
+  <span class="obsi-orb" aria-hidden="true"></span>
+  <span class="l-text">Ask Obsi<small>Prices · demos · order in chat</small></span>
+</button>
+<div class="obsi-panel" id="obsiPanel" role="dialog" aria-modal="false" aria-label="Obsi — ObsidianHQ assistant" aria-hidden="true">
+  <div class="obsi-head"><div class="obsi-head-in">
+    <span class="obsi-orb" aria-hidden="true"></span>
+    <div><h3>Obsi <em>· ObsidianHQ</em></h3><p class="obsi-status">Online — price, demo &amp; order help</p></div>
+    <div class="obsi-head-btns">
+      <button class="obsi-icon-btn" id="obsiVoiceToggle" type="button" aria-label="Speak replies aloud" aria-pressed="false" title="Speak replies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="obsi-icon-btn" id="obsiClose" type="button" aria-label="Close chat">✕</button>
+    </div>
+  </div></div>
+  <div class="obsi-msgs" id="obsiMsgs" aria-live="polite"></div>
+  <div class="obsi-chips" id="obsiChips" aria-label="Quick questions"></div>
+  <form class="obsi-form" id="obsiForm">
+    <button class="obsi-mic" id="obsiMic" type="button" aria-label="Ask by voice" title="Ask by voice">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <input class="obsi-input" id="obsiInput" type="text" autocomplete="off" placeholder="Price, demo, order…" aria-label="Ask Obsi a question" />
+    <button class="obsi-send" type="submit" aria-label="Send">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+  <p class="obsi-foot">Obsi can take your order brief here — you confirm it on WhatsApp.<br>Prefer a human? <a href="https://wa.me/8801581979780" target="_blank" rel="noopener">WhatsApp +880 1581-979780</a> · replies within 24 hours</p>
+</div>
+
+<script src="/assets/redesign-vendor.js"></script>
+<script src="/assets/redesign.js"></script>
 </body>
 </html>
