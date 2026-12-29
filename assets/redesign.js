@@ -1937,3 +1937,53 @@ window.OBSIDIAN_CHAT_ENDPOINT = ""; /* e.g. "https://obsi.your-worker.workers.de
   btn.addEventListener("click", function () { window.__obsidianTheme.toggle(); label(); });
   label();
 })();
+
+/* Project detail slider: auto-advance, dots, arrows, swipe, keyboard. */
+(function () {
+  var track = document.getElementById("detailTrack");
+  if (!track) return;
+  var slides = track.querySelectorAll("[data-detail-slide]");
+  var dotsWrap = document.getElementById("detailDots");
+  var slider = document.getElementById("detailSlider");
+  if (!slides.length || !dotsWrap || !slider) return;
+  var index = 0, timer = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = "translateX(-" + index * 100 + "%)";
+    var dots = dotsWrap.querySelectorAll("button");
+    dots.forEach(function (d, j) { d.setAttribute("aria-selected", j === index ? "true" : "false"); });
+  }
+  slides.forEach(function (_, j) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "Show project " + (j + 1));
+    b.setAttribute("aria-selected", j === 0 ? "true" : "false");
+    b.addEventListener("click", function () { go(j); restart(); });
+    dotsWrap.appendChild(b);
+  });
+  function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+  function restart() { stop(); if (!reduce) timer = window.setInterval(function () { go(index + 1); }, 6000); }
+  var prev = slider.querySelector("[data-detail-prev]");
+  var next = slider.querySelector("[data-detail-next]");
+  if (prev) prev.addEventListener("click", function () { go(index - 1); restart(); });
+  if (next) next.addEventListener("click", function () { go(index + 1); restart(); });
+  slider.addEventListener("mouseenter", stop);
+  slider.addEventListener("mouseleave", restart);
+  slider.addEventListener("focusin", stop);
+  slider.addEventListener("focusout", restart);
+  var startX = null;
+  track.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+  track.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    startX = null; restart();
+  }, { passive: true });
+  slider.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { go(index - 1); restart(); }
+    if (e.key === "ArrowRight") { go(index + 1); restart(); }
+  });
+  restart();
+})();
