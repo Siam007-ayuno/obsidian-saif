@@ -49,6 +49,56 @@
       "source": "/case-studies/obsidian-studio-website",
       "destination": "/case-studies/obsidianhq-website",
       "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/care",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/reviews",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-design",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/restaurant-website-design",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo-services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/clinic-website-design",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/directory-website-development",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/guesthouse-website-design",
+      "destination": "/services",
+      "permanent": true
     }
   ]
 }
