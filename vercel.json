@@ -53,61 +53,51 @@
     {
       "source": "/packages",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/care",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/reviews",
       "destination": "/work",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/studio",
       "destination": "/about",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/web-design",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/restaurant-website-design",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/seo-services",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/clinic-website-design",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/directory-website-development",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     },
     {
       "source": "/services/guesthouse-website-design",
       "destination": "/services",
-      "permanent": true,
       "statusCode": 301
     }
   ]
