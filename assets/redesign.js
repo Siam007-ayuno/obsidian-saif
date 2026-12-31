@@ -952,7 +952,7 @@
    Until then Obsi answers instantly from the built-in knowledge
    below — free, private, no API cost, works offline of any key.
    ============================================================ */
-window.OBSIDIAN_CHAT_ENDPOINT = ""; /* e.g. "https://obsi.your-worker.workers.dev/chat" */
+window.OBSIDIAN_CHAT_ENDPOINT = "https://obsidian-leads.pawstay.workers.dev/chat"; /* e.g. "https://obsi.your-worker.workers.dev/chat" */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
